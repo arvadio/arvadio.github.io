@@ -179,7 +179,7 @@ Define the audience, permitted actions, identity provider, data region, retentio
 
 ## Brand a pilot
 
-Use the [0.9 development checkout](https://arvadio.github.io/versions/). This example is private and works without external APIs.
+Use the [0.9.0 package](https://arvadio.github.io/versions/). This example is private and works without external APIs.
 
 **app.py**
 
@@ -888,7 +888,7 @@ Use Python 3.11–3.14. The wheel includes the React client. Node.js is required
 
 ## Install the published version
 
-**0.8.0 opens temporary links by default.** Use `--no-share` for private development. The 0.9.0 features described in [the migration guide](https://arvadio.github.io/versions/) require a source checkout until release.
+**0.9.0 starts privately.** If upgrading from 0.8.0, use `--no-share` until the new version is installed. See [the migration guide](https://arvadio.github.io/versions/) before opening existing data.
 
 ### pip and venv
 
@@ -2748,7 +2748,7 @@ Source: https://arvadio.github.io/operations/
 
 ## Establish a baseline
 
-This private test service lets you confirm that a writable metadata file survives a restart. Use Python 3.12 with the [0.9 source build](https://arvadio.github.io/versions/).
+This private test service lets you confirm that a writable metadata file survives a restart. Use Python 3.12 with the [0.9.0 package](https://arvadio.github.io/versions/).
 
 **app.py**
 
@@ -2818,7 +2818,7 @@ Chart `arvadio.run.duration` in seconds and `arvadio.run.outcomes` by `arvadio.s
 
 Source: https://arvadio.github.io/production/
 
-**0.9.0 · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
+**Arvadio 0.9.0 · single host.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
 
 ## Choose a profile
 
@@ -2844,7 +2844,7 @@ def answer(text):
 arvadio.serve(answer, share=False, title="Support desk")
 ```
 
-Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Then replace the launcher with a mounted service. Install `python -m pip install '.[oidc]'` or `uv pip install '.[oidc]'` from a reviewed 0.9 checkout.
+Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Then replace the launcher with a mounted service. Install `python -m pip install 'arvadio[oidc]==0.9.0'` or `uv add 'arvadio[oidc]==0.9.0'` in your service environment.
 
 **server.py**
 
@@ -3274,7 +3274,7 @@ Source: https://arvadio.github.io/support-desk/
 
 ## Save a decision across restarts
 
-Install `python -m pip install "arvadio[sqlite]==0.8.0"` or `uv add "arvadio[sqlite]==0.8.0"`. Save both files in an empty folder.
+Install `python -m pip install "arvadio[sqlite]==0.9.0"` or `uv add "arvadio[sqlite]==0.9.0"`. Save both files in an empty folder.
 
 **main.py**
 
@@ -3448,7 +3448,7 @@ Source: https://arvadio.github.io/versions/
 | Channel | Installation | Behavior |
 | --- | --- | --- |
 | [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |
-| [0.9.0 source](https://github.com/arvadio/arvadio) | In a reviewed checkout, run `python -m pip install -e '.[agents,sqlite,oidc]'` or `uv pip install -e '.[agents,sqlite,oidc]'` | Private launch by default, strict ASGI profile, SQLite run ledger and replay. Unreleased. |
+| [0.9.0 on PyPI](https://pypi.org/project/arvadio/0.9.0/) | `pip install arvadio==0.9.0` or `uv add arvadio==0.9.0` | Private by default, strict ASGI profile, SQLite run ledger and replay. Add `arvadio[agents,sqlite,oidc]` for the company example. |
 
 Use a separate virtual environment for each version. Record the output of `git rev-parse HEAD` for source builds. Check `arvadio --version` before adopting a new API.
 

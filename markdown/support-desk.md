@@ -6,7 +6,7 @@ Source: https://arvadio.github.io/support-desk/
 
 ## Save a decision across restarts
 
-Install `python -m pip install "arvadio[sqlite]==0.8.0"` or `uv add "arvadio[sqlite]==0.8.0"`. Save both files in an empty folder.
+Install `python -m pip install "arvadio[sqlite]==0.9.0"` or `uv add "arvadio[sqlite]==0.9.0"`. Save both files in an empty folder.
 
 **main.py**
 

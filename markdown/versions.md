@@ -5,7 +5,7 @@ Source: https://arvadio.github.io/versions/
 | Channel | Installation | Behavior |
 | --- | --- | --- |
 | [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |
-| [0.9.0 source](https://github.com/arvadio/arvadio) | In a reviewed checkout, run `python -m pip install -e '.[agents,sqlite,oidc]'` or `uv pip install -e '.[agents,sqlite,oidc]'` | Private launch by default, strict ASGI profile, SQLite run ledger and replay. Unreleased. |
+| [0.9.0 on PyPI](https://pypi.org/project/arvadio/0.9.0/) | `pip install arvadio==0.9.0` or `uv add arvadio==0.9.0` | Private by default, strict ASGI profile, SQLite run ledger and replay. Add `arvadio[agents,sqlite,oidc]` for the company example. |
 
 Use a separate virtual environment for each version. Record the output of `git rev-parse HEAD` for source builds. Check `arvadio --version` before adopting a new API.
 

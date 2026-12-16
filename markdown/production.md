@@ -2,7 +2,7 @@
 
 Source: https://arvadio.github.io/production/
 
-**0.9.0 · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
+**Arvadio 0.9.0 · single host.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
 
 ## Choose a profile
 
@@ -28,7 +28,7 @@ def answer(text):
 arvadio.serve(answer, share=False, title="Support desk")
 ```
 
-Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Then replace the launcher with a mounted service. Install `python -m pip install '.[oidc]'` or `uv pip install '.[oidc]'` from a reviewed 0.9 checkout.
+Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Then replace the launcher with a mounted service. Install `python -m pip install 'arvadio[oidc]==0.9.0'` or `uv add 'arvadio[oidc]==0.9.0'` in your service environment.
 
 **server.py**
 

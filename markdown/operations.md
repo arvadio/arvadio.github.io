@@ -4,7 +4,7 @@ Source: https://arvadio.github.io/operations/
 
 ## Establish a baseline
 
-This private test service lets you confirm that a writable metadata file survives a restart. Use Python 3.12 with the [0.9 source build](https://arvadio.github.io/versions/).
+This private test service lets you confirm that a writable metadata file survives a restart. Use Python 3.12 with the [0.9.0 package](https://arvadio.github.io/versions/).
 
 **app.py**
 
