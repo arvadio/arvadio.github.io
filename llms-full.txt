@@ -206,6 +206,8 @@ The 0.9 development line uses [Apache-2.0](https://github.com/arvadio/arvadio/bl
 3. Rehearse [restore and rollback](https://arvadio.github.io/operations/), record agreed objectives and give the client the tests and open risks. Assign a patch owner. Community support includes no uptime agreement.
 4. At exit export authorized conversations, application data and required audit records. Test a replacement UI against the graph independently. Revoke agency credentials, remove development tunnels and apply the agreed backup expiry schedule.
 
+For recurring invoices, [export run usage](https://arvadio.github.io/protocol/#usage-export) before deletion and reconcile it against dated provider invoices. A shared customer dashboard needs an application-managed reporting service with separate administrative permissions.
+
 ---
 
 # Component compatibility
@@ -2900,6 +2902,12 @@ new → running → waiting / paused → new run on explicit resume
 
 Missing authentication returns 401, policy denial 403, unavailable threads 404, conflicts 409, invalid input 422, shared admission overload 429 and unavailable storage 503. Local worker and rate checks can also return 409. Treat unknown results of external writes as requiring reconciliation.
 
+## Usage export
+
+`GET api/usage?after=0` returns `arvadio-usage-1` records for the authenticated owner, filtered by start time in Unix seconds. This route needs explicit policy access in production. Records include execution, graph version, timestamps, status, callback counts for models and tools, reported input/output tokens and the count of generations with usage metadata. A missing record or zero reported generations cannot establish that a call was free. Chat deletion removes its usage data. Archive authorized aggregates outside the app if required by the client's retention policy.
+
+Production checks the run's model-call, token and tool limits before starting another instrumented call. The token limit depends on previous provider reports. It does not truncate an active generation. Bound provider output separately. Callbacks do not cover arbitrary Python functions or replace authorization in the application. Require `tool:<name>` permission for LangChain tools and validate arguments at the business service.
+
 ---
 
 # Choose a model provider
@@ -3280,6 +3288,8 @@ uv run --no-sync python -m pytest tests/test_company.py tests/test_operations.py
 With pip, activate a virtual environment, run `python -m pip install -e '.[dev,oidc]'` then `python -m pytest tests/test_company.py tests/test_operations.py`.
 
 The test identity owns A104. The workflow reads only that tenant and customer, pauses for a manager, then writes a simulated refund once. The same owner needs both roles. Independent supervisor delegation requires a separate domain approval service. No payment API is called. The database record is the source of truth for this demonstration. Real payments require provider idempotency keys, an outbox and reconciliation.
+
+![Harbor support asking for a decision on a simulated 1200-cent refund.](https://arvadio.github.io/support-review.png)
 
 For deployment use [the HTTPS guide](https://arvadio.github.io/production/). If a restart loses a chat, compare the two database paths and identity before trying again. [Troubleshoot history](https://arvadio.github.io/troubleshooting/). Stop the app before removing your test folder.
 
