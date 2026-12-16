@@ -2,7 +2,7 @@
 
 Source: https://arvadio.github.io/production/
 
-**0.9 Alpha · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
+**0.9.0 · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
 
 ## Choose a profile
 

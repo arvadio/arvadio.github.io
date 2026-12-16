@@ -38,7 +38,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
 - [Operate and recover a deployment](https://arvadio.github.io/markdown/operations.md): Run health checks, recover interrupted work, validate backups and interpret Arvadio workload measurements.
 - [Deploy on one host](https://arvadio.github.io/markdown/production.md): Connect a FastAPI service to an identity provider, protect a mounted chat app and verify storage and readiness.
-- [HTTP and streaming contracts](https://arvadio.github.io/markdown/protocol.md): Use the Arvadio Alpha HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
+- [HTTP and streaming contracts](https://arvadio.github.io/markdown/protocol.md): Use the Arvadio HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
 - [Choose a model provider](https://arvadio.github.io/markdown/providers.md): Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
 - [Build your first app](https://arvadio.github.io/markdown/quickstart.md): Build your first Arvadio chat app with a Python release checklist workflow. Run it locally without a model API key.
 - [Python API](https://arvadio.github.io/markdown/reference.md): Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
@@ -46,7 +46,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Build a support desk with approvals](https://arvadio.github.io/markdown/support-desk.md): Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.
 - [Test without a provider](https://arvadio.github.io/markdown/testing.md): Run the same compiled graph in your test suite and browser with deterministic answers.
 - [Troubleshooting](https://arvadio.github.io/markdown/troubleshooting.md): Diagnose Arvadio startup issues, missing conversations and interrupted replies with practical troubleshooting steps.
-- [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare the published Arvadio 0.8.0 package with the 0.9 Alpha source tree and migrate sharing and persistence.
+- [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare the published Arvadio 0.8.0 package with the 0.9.0 source tree and migrate sharing and persistence.
 - [Interrupts and human approval](https://arvadio.github.io/markdown/workflows.md): Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
 
 ## LangChain

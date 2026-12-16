@@ -138,7 +138,7 @@ Save defaults in arvadio.toml beside the script. CLI flags override file setting
 
 ## Share a running app
 
-**Version 0.9 Alpha defaults to localhost.** Version 0.8.0 opens links automatically unless you use `--no-share`. In both versions use `uv run arvadio run app.py --share` to request all three routes. Keep the terminal running while others use the app.
+**Version 0.9.0 defaults to localhost.** Version 0.8.0 opens links automatically unless you use `--no-share`. In both versions use `uv run arvadio run app.py --share` to request all three routes. Keep the terminal running while others use the app.
 
 | Terminal row | Who can open it |
 | --- | --- |
@@ -197,7 +197,7 @@ Run `arvadio run app.py --no-share`. Confirm the sidebar, title and accent. For 
 
 ## License and attribution
 
-The 0.9 development line uses [Apache-2.0](https://github.com/arvadio/arvadio/blob/main/LICENSE). Redistribution and modification are permitted subject to license terms. Include the license and applicable notices, identify modified files and preserve relevant attribution. Review the [component inventory](https://github.com/arvadio/arvadio/blob/main/THIRD_PARTY_NOTICES.md) and model terms separately. Brand endorsement rights are separate. Do not assume retroactive terms for the 0.8.0 package. Seek legal review for contractual use.
+The 0.9 line uses [Apache-2.0](https://github.com/arvadio/arvadio/blob/main/LICENSE). Redistribution and modification are permitted subject to license terms. Include the license and applicable notices, identify modified files and preserve relevant attribution. Review the [component inventory](https://github.com/arvadio/arvadio/blob/main/THIRD_PARTY_NOTICES.md) and model terms separately. Brand endorsement rights are separate. Do not assume retroactive terms for the 0.8.0 package. Seek legal review for contractual use.
 
 ## Estimate and hand over
 
@@ -438,7 +438,7 @@ Use `--network` only on a trusted LAN. Place authentication, TLS, per-user autho
 
 Source: https://arvadio.github.io/distributed/
 
-**0.9 Alpha.** One application worker is the recommended starting point. Independent hosts and network filesystems are unsupported. A remote LangGraph saver alone cannot coordinate workers.
+**0.9.0.** One application worker is the recommended starting point. Independent hosts and network filesystems are unsupported. A remote LangGraph saver alone cannot coordinate workers.
 
 ## Observe disconnect and stop
 
@@ -794,7 +794,28 @@ Replace `Hello` with `Welcome` in the node, restart and try again. The interface
 
 Source: https://arvadio.github.io/
 
-**Start here** · [Install Arvadio](https://arvadio.github.io/installation/) → [Five-minute offline quickstart](https://arvadio.github.io/quickstart/). PyPI 0.8.0 opens sharing links unless you use `--no-share`. The 0.9 Alpha source defaults to private launches.
+## Install Arvadio
+
+<Tabs syncKey="package-manager">
+<TabItem label="pip">
+
+```bash
+pip install arvadio
+```
+
+</TabItem>
+<TabItem label="uv">
+
+```bash
+uv add arvadio
+```
+
+</TabItem>
+</Tabs>
+
+[Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
+
+Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
 ## Choose your next step
 
@@ -867,24 +888,24 @@ Use Python 3.11–3.14. The wheel includes the React client. Node.js is required
 
 ## Install the published version
 
-**0.8.0 opens temporary links by default.** Use `--no-share` for private development. The 0.9 Alpha features described in [the migration guide](https://arvadio.github.io/versions/) require a source checkout until release.
+**0.8.0 opens temporary links by default.** Use `--no-share` for private development. The 0.9.0 features described in [the migration guide](https://arvadio.github.io/versions/) require a source checkout until release.
 
 ### pip and venv
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install arvadio==0.8.0
+python -m pip install arvadio
 arvadio --version
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Expect `arvadio 0.8.0`.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Check the installed version against [the migration guide](https://arvadio.github.io/versions/).
 
 ### uv
 
 ```bash
 uv init --bare
-uv add arvadio==0.8.0
+uv add arvadio
 uv run arvadio --version
 ```
 
@@ -896,13 +917,14 @@ Skip `uv init` in an existing project. The unpinned commands `pip install arvadi
 | --- | --- |
 | `agents` | LangChain create_agent, middleware and init_chat_model |
 | `sqlite` | LangGraph SQLite and async SQLite savers |
+| `telemetry` | OpenTelemetry metrics and traces with your application’s SDK |
 | `agents,sqlite` | Agents with durable personal history |
 
 ```bash
-uv add "arvadio[agents,sqlite]==0.8.0"
+uv add "arvadio[agents,sqlite]"
 ```
 
-With pip use `python -m pip install 'arvadio[agents,sqlite]==0.8.0'`. Install your [model provider](https://arvadio.github.io/providers/) separately. For deployment, pin a reviewed Git commit instead of main and check in your lockfile.
+With pip use `python -m pip install 'arvadio[agents,sqlite]'`. Install your [model provider](https://arvadio.github.io/providers/) separately. For deployment, pin a reviewed Git commit instead of main and check in your lockfile.
 
 ## Verify your environment
 
@@ -2773,13 +2795,30 @@ Run `python scripts/workload.py` and `python scripts/workload.py --count 1000` i
 
 Each admitted run returned its own expected result. The capacity was explicitly raised to 100. This is a short admission experiment. It does not measure 1,000 active runs, independent replicas, sustained availability or provider cost. A first stress attempt with rollback journaling and timed thread creation exceeded the harness deadline. Remeasure on the target storage and workload.
 
+## Send run metrics and traces to OpenTelemetry
+
+Install the telemetry extra and the SDK in the service environment. Use `pip install 'arvadio[telemetry]' opentelemetry-sdk` or `uv add 'arvadio[telemetry]' opentelemetry-sdk` with version 0.9.0. For a source build, replace the first dependency with `'.[telemetry]'`.
+
+With the host's tracer and meter providers configured, attach the observer to the [production policy](https://arvadio.github.io/production/) before creating the app.
+
+```python
+from dataclasses import replace
+from arvadio.telemetry import observer
+
+policy = replace(policy, observe=observer())
+```
+
+Configure exporters at process startup and flush them during shutdown. Without providers the OpenTelemetry API uses no-op instruments. Enable INFO on `arvadio.runs` for JSON outcome logs. This hook replaces an existing observer, so compose callbacks if you also need an audit trail.
+
+Chart `arvadio.run.duration` in seconds and `arvadio.run.outcomes` by `arvadio.status`. Inspect failed and timed-out outcomes separately. Compare `arvadio.run.reported` with `arvadio.run.models` before relying on token totals. Missing provider reports can cause undercounting. Reconcile with provider invoices for billing. Each span represents an execution segment, including a pause or resume. The observer excludes prompts, identities, run IDs and thread IDs.
+
 ---
 
 # Deploy on one host
 
 Source: https://arvadio.github.io/production/
 
-**0.9 Alpha · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
+**0.9.0 · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
 
 ## Choose a profile
 
@@ -2861,7 +2900,7 @@ The framework rejects production with personal imports, in-memory metadata, JSON
 
 Source: https://arvadio.github.io/protocol/
 
-**Protocol 1 · 0.9 Alpha**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
+**Protocol 1 · 0.9.0**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
 
 **app.py**
 
@@ -3409,7 +3448,7 @@ Source: https://arvadio.github.io/versions/
 | Channel | Installation | Behavior |
 | --- | --- | --- |
 | [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |
-| [0.9 Alpha source](https://github.com/arvadio/arvadio) | In a reviewed checkout, run `python -m pip install -e '.[agents,sqlite,oidc]'` or `uv pip install -e '.[agents,sqlite,oidc]'` | Private launch by default, strict ASGI profile, SQLite run ledger and replay. Unreleased. |
+| [0.9.0 source](https://github.com/arvadio/arvadio) | In a reviewed checkout, run `python -m pip install -e '.[agents,sqlite,oidc]'` or `uv pip install -e '.[agents,sqlite,oidc]'` | Private launch by default, strict ASGI profile, SQLite run ledger and replay. Unreleased. |
 
 Use a separate virtual environment for each version. Record the output of `git rev-parse HEAD` for source builds. Check `arvadio --version` before adopting a new API.
 

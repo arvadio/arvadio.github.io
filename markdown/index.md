@@ -2,7 +2,28 @@
 
 Source: https://arvadio.github.io/
 
-**Start here** · [Install Arvadio](https://arvadio.github.io/installation/) → [Five-minute offline quickstart](https://arvadio.github.io/quickstart/). PyPI 0.8.0 opens sharing links unless you use `--no-share`. The 0.9 Alpha source defaults to private launches.
+## Install Arvadio
+
+<Tabs syncKey="package-manager">
+<TabItem label="pip">
+
+```bash
+pip install arvadio
+```
+
+</TabItem>
+<TabItem label="uv">
+
+```bash
+uv add arvadio
+```
+
+</TabItem>
+</Tabs>
+
+[Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
+
+Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
 ## Choose your next step
 
