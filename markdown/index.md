@@ -2,7 +2,13 @@
 
 Source: https://arvadio.github.io/
 
-## Start with one small project
+**Start here** · [Install Arvadio](https://arvadio.github.io/installation/) → [Five-minute offline quickstart](https://arvadio.github.io/quickstart/). PyPI 0.8.0 opens sharing links unless you use `--no-share`. The 0.9 Alpha source defaults to private launches.
+
+## Choose your next step
+
+[Existing Python project](https://arvadio.github.io/reference/) · [Production and login](https://arvadio.github.io/production/) · [Client delivery](https://arvadio.github.io/clients/) · [Status and migration](https://arvadio.github.io/versions/)
+
+## Learn with one small project
 
 
 - [First LangChain app](https://arvadio.github.io/first-chain/): Connect a prompt, a practice model and a parser. Translate a greeting without an API key.
@@ -25,7 +31,7 @@ from main import app
 arvadio.serve(app, title="Support desk")
 ```
 
-[Install Arvadio](https://arvadio.github.io/installation/), then run `uv run arvadio run app.py`. The Python package includes the browser client.
+[Install Arvadio](https://arvadio.github.io/installation/), then run `uv run arvadio run app.py --no-share`. The Python package includes the browser client.
 
 ## Find your integration
 

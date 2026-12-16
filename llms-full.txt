@@ -1,6 +1,6 @@
 # Arvadio
 
-> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. These are the official guides for version 0.8.0.
+> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. These are the official guides for version 0.9.0.
 
 Use Python 3.11–3.14. Check the installed version with arvadio --version.
 Keep the workflow in main.py and import it from app.py. For an existing compiled graph named app, use:
@@ -12,7 +12,7 @@ from main import app
 arvadio.serve(app, share=False)
 ```
 
-Run arvadio run app.py --no-share for private development. Normal runs can open LAN and public Cloudflare links.
+Run arvadio run app.py --no-share for private development. Arvadio 0.8.0 enables temporary links by default. From 0.9, sharing requires explicit opt-in.
 For FastAPI integration, use arvadio.create_app(app). Keep model keys on the server.
 
 - [Official site](https://arvadio.github.io/)
@@ -69,7 +69,7 @@ arvadio.serve(app, db=conn, title="My Chatbot", stream_nodes=["chat"])
 
 ## 3. Resume a thread
 
-Run `uv run arvadio run app.py`. Select an earlier title in the sidebar and send a follow-up. Arvadio passes the original thread ID to the graph. Omit `stream_nodes` if your graph uses different node names. The refresh control discovers threads created outside the app.
+Run `uv run arvadio run app.py --no-share`. Select an earlier title in the sidebar and send a follow-up. Arvadio passes the original thread ID to the graph. Omit `stream_nodes` if your graph uses different node names. The refresh control discovers threads created outside the app.
 
 ## Pick a history mode
 
@@ -105,7 +105,7 @@ Run a Python file with project-specific server settings.
 
 ## Run the example
 
-From the project directory, run `uv run arvadio run app.py --port 8700 --no-browser` and open http://127.0.0.1:8700.
+From the project directory, run `uv run arvadio run app.py --no-share --port 8700 --no-browser` and open http://127.0.0.1:8700.
 
 **app.py**
 
@@ -119,7 +119,7 @@ arvadio.serve(lambda prompt: "Server is ready.", title="Local app")
 
 | Command or flag | Effect |
 | --- | --- |
-| arvadio run app.py | Start the script and open a browser on supported desktops |
+| arvadio run app.py --no-share | Start the script and open a browser on supported desktops |
 | --port 8700 | Select an available port |
 | --debug | Show local stack locations for startup and run failures. See [error codes](https://arvadio.github.io/errors/). |
 | --no-browser | Print the URL without opening it |
@@ -138,7 +138,7 @@ Save defaults in arvadio.toml beside the script. CLI flags override file setting
 
 ## Share a running app
 
-With a regular browser-history app, `uv run arvadio run app.py` starts three access routes. Keep the terminal running while others use the app.
+**Version 0.9 Alpha defaults to localhost.** Version 0.8.0 opens links automatically unless you use `--no-share`. In both versions use `uv run arvadio run app.py --share` to request all three routes. Keep the terminal running while others use the app.
 
 | Terminal row | Who can open it |
 | --- | --- |
@@ -155,13 +155,56 @@ Use `uv run arvadio run app.py --no-share` for private work. To keep this settin
 share = false
 ```
 
-Personal database history and debug mode stay local. CI and explicit host settings skip automatic tunnels. `--share` explicitly requests both links. `--network` alone retains LAN-only mode for trusted networks without a share code. Avoid explicit public binds for private apps.
+Personal database history and debug mode stay local. In 0.9, invitation links expire after one hour or when the process stops. `--share` explicitly requests both links. `--network` alone retains LAN-only mode for trusted networks with an invitation code in 0.9. Avoid explicit public binds for private apps.
 
 ### When the tunnel is unavailable
 
 Arvadio looks for `cloudflared` on PATH. On supported Linux, macOS and Windows machines it can download a pinned Cloudflare release on first use, verify its SHA-256 and cache the executable under `~/.arvadio/bin`. If installation fails, [install cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) and restart. Check outbound network access and Cloudflare’s Quick Tunnel configuration restrictions. Local chat works even if sharing fails.
 
 [Quick Tunnels](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) are temporary and do not support SSE. The client polls for updates every half second during a remote reply. Local and network connections use SSE. See [deployment](https://arvadio.github.io/deployment/) for persistent services.
+
+## Configuration precedence
+
+The launcher reads the `[server]` section in `arvadio.toml` beside the script. It accepts integer `port` and boolean `open_browser`, `network` and `share`. CLI options override file defaults. The CLI sets `ARVADIO_HOST`, `ARVADIO_PORT`, `ARVADIO_BROWSER`, `ARVADIO_SHARE` and `ARVADIO_DEBUG` for the launched script. Direct Python launches can supply those variables without the CLI. Use 1 for enabled and 0 for disabled switches. Explicit host, port, browser and sharing arguments in `serve` take priority. Debug and personal history restrict network access. Configure `network = false` and `share = false` together for private development. Use `create_app` for the strict HTTPS profile.
+
+---
+
+# Deliver a client application
+
+Source: https://arvadio.github.io/clients/
+
+## Before the quote
+
+Define the audience, permitted actions, identity provider, data region, retention, escalation owner and recovery objectives. Choose a separate deployment and storage volume for each unrelated customer. Check the [release gates](https://arvadio.github.io/production/) before promising capacity.
+
+## Brand a pilot
+
+Use the [0.9 development checkout](https://arvadio.github.io/versions/). This example is private and works without external APIs.
+
+**app.py**
+
+```python
+import arvadio
+
+def welcome(text):
+    return "Your support request is ready for review."
+
+arvadio.serve(welcome, brand="Harbor", title="Harbor service desk",
+              accent="#87c5ff", placeholder="Describe the request", share=False)
+```
+
+Run `arvadio run app.py --no-share`. Confirm the sidebar, title and accent. For a second site change the brand to Orchard and accent to `#90ddb0`. For a client-supplied image, host a local file such as `/brand.svg` on the same origin and set `logo="/brand.svg"`. For custom layouts and localization use the [headless API](https://arvadio.github.io/protocol/).
+
+## License and attribution
+
+The 0.9 development line uses [Apache-2.0](https://github.com/arvadio/arvadio/blob/main/LICENSE). Redistribution and modification are permitted subject to license terms. Include the license and applicable notices, identify modified files and preserve relevant attribution. Review the [component inventory](https://github.com/arvadio/arvadio/blob/main/THIRD_PARTY_NOTICES.md) and model terms separately. Brand endorsement rights are separate. Do not assume retroactive terms for the 0.8.0 package. Seek legal review for contractual use.
+
+## Estimate and hand over
+
+1. Estimate monthly model cost from input and output token volumes multiplied by their respective price per million divided by one million. Add embedding, retrieval, tool, gateway, compute, backup and maintenance costs. Date the price table. Compare provider invoices with measured usage. Missing usage data means unknown cost.
+2. Use client-owned accounts. Transfer source, lockfiles, notices, architecture, domains, environments and deployment instructions. Deliver secrets through an approved vault.
+3. Rehearse [restore and rollback](https://arvadio.github.io/operations/), record agreed objectives and give the client the tests and open risks. Assign a patch owner. Community support includes no uptime agreement.
+4. At exit export authorized conversations, application data and required audit records. Test a replacement UI against the graph independently. Revoke agency credentials, remove development tunnels and apply the agreed backup expiry schedule.
 
 ---
 
@@ -250,7 +293,7 @@ Follow a message from the composer to a Python function and back to the browser.
 
 ## Run the example
 
-After the [quickstart](https://arvadio.github.io/quickstart/), save each guide’s app.py block and run `uv run arvadio run app.py`. Send `New   York`. The answer is `new york`.
+After the [quickstart](https://arvadio.github.io/quickstart/), save each guide’s app.py block and run `uv run arvadio run app.py --no-share`. Send `New   York`. The answer is `new york`.
 
 **app.py**
 
@@ -322,6 +365,8 @@ Use Ctrl+K or ⌘K to search conversation titles. Open the menu beside a title t
 
 Source: https://arvadio.github.io/deployment/
 
+**Local development only.** Before exposing any service read [single-host deployment](https://arvadio.github.io/production/), [coordination limits](https://arvadio.github.io/distributed/) and [operations](https://arvadio.github.io/operations/).
+
 For a single local process, run `uv run python app.py` and visit http://127.0.0.1:8800. Send a message to check that your server and browser can communicate.
 
 **app.py**
@@ -337,8 +382,16 @@ arvadio.serve(health_reply, port=8800, open_browser=False, share=False)
 
 The wheel bundles the React application. FastAPI serves static files, JSON endpoints and a server-sent event stream. Uvicorn starts with the Python process.
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py --port 8501 --no-browser
+arvadio run app.py --no-share --port 8501 --no-browser
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share --port 8501 --no-browser
 ```
 
 Use `arvadio.toml` beside your script to save launch settings.
@@ -361,13 +414,57 @@ import arvadio
 api = arvadio.create_app(agent=app, title="Assistant")
 ```
 
+**pip environment**
+
+```bash
+uvicorn server:api --host 127.0.0.1 --port 8501
+```
+
+**uv environment**
+
 ```bash
 uv run uvicorn server:api --host 127.0.0.1 --port 8501
 ```
 
-Serve at the origin root. Preserve the public host and scheme, disable buffering on `/api/events`, allow long reads and use `/health` for readiness. Use one worker for in-process sessions and cancellation. An external saver persists checkpoints but does not distribute running jobs. Limit request bodies and concurrency at your ingress.
+Use the origin root on 0.8. The 0.9 client also supports a mounted prefix with a trailing slash. Preserve the public host and scheme, disable buffering on `/api/events`, allow long reads and use `/health` for liveness and `/ready` for 0.9 readiness. Use one worker for in-process sessions and cancellation. An external saver persists checkpoints but does not distribute running jobs. Limit request bodies and concurrency at your ingress.
 
 Use `--network` only on a trusted LAN. Place authentication, TLS, per-user authorization and rate controls in front of public deployments. Browser cookies separate sidebars but do not authenticate users. Never forward a personal history server. Keep model credentials in the backend.
+
+---
+
+# Worker coordination and limits
+
+Source: https://arvadio.github.io/distributed/
+
+**0.9 Alpha.** One application worker is the recommended starting point. Independent hosts and network filesystems are unsupported. A remote LangGraph saver alone cannot coordinate workers.
+
+## Observe disconnect and stop
+
+**app.py**
+
+```python
+from time import sleep
+import arvadio
+
+def report(topic):
+    for part in ["Reading ", topic, "… ", "Report ready."]:
+        sleep(0.5)
+        yield part
+
+arvadio.serve(report, share=False, storage="reports.sqlite")
+```
+
+Run `arvadio run app.py --no-share`. Submit a topic and refresh. Disconnecting leaves the worker active. Try Stop on the next run. A blocking call may finish after the request to stop. Completed tool effects remain.
+
+## Same-host coordination
+
+SQLite records admission, request digest, execution ID, timestamps, graph version and status. A per-thread OS lock prevents overlapping workflow writes on local disk. Two instances sharing the same index and saver can observe a run. A stop request marks the ledger. The owner polls it cooperatively. A process exit releases the lock. On startup or read, Arvadio reconciles the last saved checkpoint or marks the attempt interrupted. Check side effects before restarting a step. A heartbeat does not revoke a live process holding the lock.
+
+The service admits work directly up to its limits. There is no durable queue. Use a gateway to bound incoming requests, implement tenant fairness and control request rates outside the run endpoint. See [replay and execution states](https://arvadio.github.io/protocol/).
+
+## Multi-host design boundary
+
+Before serving through independent replicas, provide a shared durable coordinator, transactional state changes, renewable leases with fencing, isolated workers, retained events, owner routing and deliberate recovery policies. Use private object storage and scoped credentials. Publish crash, cancellation, rolling upgrade, cost and sustained workload results before claiming support. Kubernetes replica counts alone cannot provide those guarantees.
 
 ---
 
@@ -394,8 +491,16 @@ def check(prompt):
 arvadio.serve(check, title="Diagnostics")
 ```
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py --debug
+arvadio run app.py --no-share --debug
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share --debug
 ```
 
 The **NET01** message includes a run ID and a suggested action. Expand Developer details to see where the exception occurred. Debug output omits exception bodies and source lines. File names and function names can still reveal implementation details. Use this switch only on a private machine.
@@ -406,7 +511,7 @@ The **NET01** message includes a run ID and a suggested action. Expand Developer
 | --- | --- |
 | No matching distribution | Follow [current installation instructions](https://arvadio.github.io/installation/) and check the Python version. |
 | Missing module | Install the named package in the environment running the CLI. Import names and package names can differ. |
-| Port in use | Stop your previous process or run `arvadio run app.py --port 8700`. |
+| Port in use | Stop your previous process or run `arvadio run app.py --no-share --port 8700`. |
 | App file failed to load | Check the reported file and line. Verify the environment variables used by main.py. |
 | Personal history requires loopback | Run on 127.0.0.1. Omit personal history on a shared server. |
 
@@ -533,8 +638,16 @@ arvadio.serve(
 
 ## 3. Run the project
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Ask **Where is B225?** and compare the answer to the preview. Try a missing ID and a message with no ID. The graph handles these cases separately.
@@ -599,17 +712,22 @@ from main import chain
 arvadio.serve(chain, title="French tutor", suggestions=["Hello!"])
 ```
 
-Run `uv run arvadio run app.py --no-share`. Click **Hello!** and compare the answer with the terminal. The test in `main.py` runs only when you launch that file directly.
+Run `uv run arvadio run app.py --no-share` (pip users can run `arvadio run app.py --no-share`). Click **Hello!** and compare the answer with the terminal. The test in `main.py` runs only when you launch that file directly.
 
 ## 3. Translate any sentence
 
-[Choose a provider](https://arvadio.github.io/providers/) and configure `CHAT_MODEL`. Replace the line that creates `model` in `main.py` with these lines, leaving the chain below them.
+[Choose a provider](https://arvadio.github.io/providers/) and configure `CHAT_MODEL`. For OpenAI install `python -m pip install langchain langchain-openai` or `uv add langchain langchain-openai`. Set `OPENAI_API_KEY` through your environment and `CHAT_MODEL=openai:gpt-4.1-mini`. Keep your existing app.py and replace main.py with this complete file.
 
 ```python
 from os import environ
 from langchain.chat_models import init_chat_model
 
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
 model = init_chat_model(environ["CHAT_MODEL"])
+prompt = ChatPromptTemplate.from_template("Translate into French: {text}")
+chain = prompt | model | StrOutputParser()
 ```
 
 Restart the app. Try `Where is the train station?`. You should now get a different translation. Next try [tools](https://arvadio.github.io/langchain/agents/) or the [LangChain quickstart](https://docs.langchain.com/oss/python/langchain/quickstart).
@@ -662,7 +780,7 @@ from main import graph
 arvadio.serve(graph, title="Welcome", placeholder="Enter your name")
 ```
 
-Run `uv run arvadio run app.py --no-share`. Enter `Mina`. Arvadio supplies the user message and displays `Hello, Mina!`.
+Run `uv run arvadio run app.py --no-share` (pip users can run `arvadio run app.py --no-share`). Enter `Mina`. Arvadio supplies the user message and displays `Hello, Mina!`.
 
 ## 3. Try a small change
 
@@ -674,7 +792,13 @@ Replace `Hello` with `Welcome` in the node, restart and try again. The interface
 
 Source: https://arvadio.github.io/
 
-## Start with one small project
+**Start here** · [Install Arvadio](https://arvadio.github.io/installation/) → [Five-minute offline quickstart](https://arvadio.github.io/quickstart/). PyPI 0.8.0 opens sharing links unless you use `--no-share`. The 0.9 Alpha source defaults to private launches.
+
+## Choose your next step
+
+[Existing Python project](https://arvadio.github.io/reference/) · [Production and login](https://arvadio.github.io/production/) · [Client delivery](https://arvadio.github.io/clients/) · [Status and migration](https://arvadio.github.io/versions/)
+
+## Learn with one small project
 
 
 - [First LangChain app](https://arvadio.github.io/first-chain/): Connect a prompt, a practice model and a parser. Translate a greeting without an API key.
@@ -697,7 +821,7 @@ from main import app
 arvadio.serve(app, title="Support desk")
 ```
 
-[Install Arvadio](https://arvadio.github.io/installation/), then run `uv run arvadio run app.py`. The Python package includes the browser client.
+[Install Arvadio](https://arvadio.github.io/installation/), then run `uv run arvadio run app.py --no-share`. The Python package includes the browser client.
 
 ## Find your integration
 
@@ -739,35 +863,30 @@ Source: https://arvadio.github.io/installation/
 
 Use Python 3.11–3.14. The wheel includes the React client. Node.js is required only when developing the frontend.
 
-## Install the current build
+## Install the published version
 
-The first PyPI release is pending. Use the GitHub commands today. Choose one package manager and run commands inside your project. Git must be installed.
+**0.8.0 opens temporary links by default.** Use `--no-share` for private development. The 0.9 Alpha features described in [the migration guide](https://arvadio.github.io/versions/) require a source checkout until release.
 
-### pip
+### pip and venv
 
 ```bash
-python -m pip install "arvadio @ git+https://github.com/arvadio/arvadio.git@main"
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install arvadio==0.8.0
 arvadio --version
 ```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Expect `arvadio 0.8.0`.
 
 ### uv
 
 ```bash
-uv add "arvadio @ git+https://github.com/arvadio/arvadio.git@main"
+uv init --bare
+uv add arvadio==0.8.0
 uv run arvadio --version
 ```
 
-## PyPI release commands
-
-After Arvadio is published on PyPI, install the release with either command.
-
-```bash
-pip install arvadio
-```
-
-```bash
-uv add arvadio
-```
+Skip `uv init` in an existing project. The unpinned commands `pip install arvadio` and `uv add arvadio` select the latest compatible release.
 
 ## Choose optional dependencies
 
@@ -778,10 +897,10 @@ uv add arvadio
 | `agents,sqlite` | Agents with durable personal history |
 
 ```bash
-uv add "arvadio[agents,sqlite] @ git+https://github.com/arvadio/arvadio.git@main"
+uv add "arvadio[agents,sqlite]==0.8.0"
 ```
 
-Install your [model provider](https://arvadio.github.io/providers/) separately. For deployment, pin a reviewed Git commit instead of main and check in your lockfile.
+With pip use `python -m pip install 'arvadio[agents,sqlite]==0.8.0'`. Install your [model provider](https://arvadio.github.io/providers/) separately. For deployment, pin a reviewed Git commit instead of main and check in your lockfile.
 
 ## Verify your environment
 
@@ -796,7 +915,7 @@ def check(prompt):
 arvadio.serve(check, title="Connection check")
 ```
 
-Run `arvadio run app.py` or `uv run arvadio run app.py`. Send a message. The returned version should match the CLI. If it differs, use `python -m arvadio.cli --version` in the same environment.
+Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send a message. The returned version should match the CLI. If it differs, use `python -m arvadio.cli --version` in the same environment.
 
 [Build your first project](https://arvadio.github.io/quickstart/) · [Installation errors](https://arvadio.github.io/errors/#startup)
 
@@ -869,8 +988,16 @@ arvadio.serve(
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Ask `Where is order A104?`. Expand **Activity** to verify that order_status ran. Then ask `What about B225?` in the same thread. The second lookup should report delivery.
@@ -940,8 +1067,16 @@ arvadio.serve(
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send `v2.8 adds weekly CSV exports. Existing exports still work.` Check that the reply retains the version and explains the change in plain language.
@@ -1001,8 +1136,16 @@ arvadio.serve(chain, title="Service desk", stream=False)
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send `simulate` to exercise the fallback. Send a short case description to test the primary service.
@@ -1073,8 +1216,16 @@ arvadio.serve(agent, title="Case summaries", stream=False)
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `CUST-125 needs a new receipt.` Confirm the resulting transcript shows the placeholder and that the summary describes the receipt request.
@@ -1143,8 +1294,16 @@ arvadio.serve(
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send `Replacement approved. Shipment date unknown.` Check that the reply mentions the replacement and leaves the shipping date open.
@@ -1225,8 +1384,16 @@ arvadio.serve(chain, title="Policy assistant", suggestions=["How long do returns
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Ask about the returns window. Then ask about a warranty. The second reply should acknowledge that the policy lacks evidence.
@@ -1298,8 +1465,16 @@ arvadio.serve(retriever, output_mapper=excerpts, title="Policy search")
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `shipping`, then `warranty`. The first answer contains a source and a policy. The second says there is no match.
@@ -1363,8 +1538,16 @@ arvadio.serve(triage, output_mapper=present, title="Ticket triage")
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send `The same invoice was charged twice yesterday.` Expect a Billing card with one priority and a summary. Arvadio waits for the completed object before calling present.
@@ -1430,8 +1613,16 @@ arvadio.serve(app, title="Delivery estimates", suggestions=["Standard", "Express
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Select **Express**. The result should be 1–2 business days. Open **Activity** to see the tool call and its progress label.
@@ -1455,6 +1646,16 @@ A customer attaches a returns policy and asks “Can I return an unopened item a
 ## 1. Prepare the project
 
 Follow [installation](https://arvadio.github.io/installation/) and [choose your model](https://arvadio.github.io/providers/). Add the PDF reader, splitters, LangChain and NumPy. This setup uses OpenAI as one example. You can choose different chat and embedding providers.
+
+**pip environment**
+
+```bash
+python -m pip install pypdf langchain langchain-text-splitters numpy langchain-openai
+export CHAT_MODEL=openai:gpt-4.1-mini
+export EMBEDDING_MODEL=openai:text-embedding-3-small
+```
+
+**uv environment**
 
 ```bash
 uv add pypdf langchain langchain-text-splitters numpy langchain-openai
@@ -1602,8 +1803,16 @@ arvadio.serve(app, title="Dispatch", agent_names={
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Ask about an invoice and then a delivery. Verify that only the selected branch appears in Activity for each run.
@@ -1671,8 +1880,16 @@ arvadio.serve(app, context=Policy(days=30), title="Return window",
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `30` and `31` to check both sides of the policy boundary.
@@ -1736,8 +1953,16 @@ arvadio.serve(catalog, input_mapper=str, history_mapper=history,
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `CB-104`, then `ST 208`. Check that the out-of-stock result stays distinct from an unknown SKU.
@@ -1805,8 +2030,16 @@ arvadio.serve(app, title="Shift handover", placeholder="Add an update")
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `Carrier pickup moved to 16:00` and then `Check dock 3`. The second response should contain both notes. Choose **New chat** to start a separate handover.
@@ -1864,8 +2097,16 @@ arvadio.serve(app, title="Draft review", allow_regenerate=True)
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send `Warehouse schedule` and click Regenerate. This deterministic example returns the same draft. A sampling model may produce a different answer.
@@ -1936,8 +2177,16 @@ arvadio.serve(app, title="Listing review", agent_names={
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `Canvas tote bag`. Add `Free shipping` and compare the results. Open Activity to inspect each check.
@@ -2010,8 +2259,16 @@ arvadio.serve(app, title="Stock check", suggestions=["A10, B20, C30"])
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Select the starter. The answer distinguishes three available units, zero units and an unknown SKU.
@@ -2104,8 +2361,16 @@ arvadio.serve(
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter `Please correct my invoice`, then `My parcel is missing`. Expect Billing followed by Support.
@@ -2170,8 +2435,16 @@ arvadio.serve(app, title="Team glossary", suggestions=["SLA"])
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Ask for `SLA` in two different chats. Both resolve the same term without sharing message histories.
@@ -2234,8 +2507,16 @@ arvadio.serve(app, title="Draft review", agent_names={"policy": "Policy check"})
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Submit `Guaranteed next-day delivery`. Expect a review request and a policy check in Activity.
@@ -2345,8 +2626,16 @@ finally:
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send two messages in one chat. Expect Saved turn 2. Stop with Ctrl+C to close the worker loop.
@@ -2407,8 +2696,16 @@ arvadio.serve(app, db=conn, title="Shift handover", storage=".arvadio/shift.sqli
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Enter an update, stop the server and restart it from the same working directory. Open the original thread and add another note. Verify both updates appear.
@@ -2418,6 +2715,190 @@ Enter an update, stop the server and restart it from the same working directory.
 Use this personal mode only for a private database on your own computer. Every local browser can access all discoverable conversations. The SQLite checkpointer stores graph state. Arvadio’s index holds titles, pins and execution metadata. Cross-thread memory belongs in a separate LangGraph store.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+---
+
+# Operate and recover a deployment
+
+Source: https://arvadio.github.io/operations/
+
+## Establish a baseline
+
+This private test service lets you confirm that a writable metadata file survives a restart. Use Python 3.12 with the [0.9 source build](https://arvadio.github.io/versions/).
+
+**app.py**
+
+```python
+import arvadio
+
+def check(question):
+    return "Application path reached."
+
+arvadio.serve(check, storage="pilot.sqlite", share=False)
+```
+
+Run `arvadio run app.py --no-share`. Check `curl -f http://127.0.0.1:8501/health` and `curl -f http://127.0.0.1:8501/ready`. Send a message and restart. Liveness checks the process. Readiness reads metadata and runs the optional operator probe. Test model availability, write access, storage capacity and identity separately.
+
+## Triage by symptom
+
+| Symptom | Operator action |
+| --- | --- |
+| No incremental output | Inspect SSE response timing, disable proxy buffering and check timeouts. Reconnect with the last applied event ID. |
+| 429 or rising cost | Stop new admissions, inspect provider quotas and usage by tenant, cap model output and tool calls. Retry only repeatable operations with bounded exponential backoff and jitter. |
+| Database unavailable | Withdraw readiness at the gateway, check permissions and free space, verify backups and restore before resuming writes. |
+| Stuck or interrupted run | Ask for cancellation. After the deadline, isolate the worker, inspect external effects and reconcile the latest checkpoint before replay. |
+| Stale approval | Verify reviewer role, execution ID, graph version and decision age. Obtain a fresh proposal. Do not override expiry by editing metadata. |
+| Suspected unauthorized access | Suspend affected routes and sessions, preserve minimal evidence, rotate credentials and involve the incident owner. Follow [private reporting](https://github.com/arvadio/arvadio/blob/main/SECURITY.md). |
+
+## Back up and recover
+
+Drain traffic and stop writes. Back up metadata, saver, tool ledger, documents and authorization configuration at one consistent boundary. Use SQLite's backup API or `sqlite3 pilot.sqlite ".backup 'snapshot.sqlite'"`. Copying a live database file alone can miss WAL records. Encrypt backups and restrict restore privileges.
+
+Restore to a separate directory. Run `PRAGMA integrity_check`, compare row counts, test two identities and resume one harmless approval. Verify deleted items remain deleted. Measure the age of the snapshot and recovery duration against the client's agreed objectives. Rehearse before schema changes. On rollback restore matching application, checkpoint and database versions together.
+
+## Observe service quality
+
+The synchronous `Production.observe` callback receives owner hash, thread, execution, elapsed seconds, terminal status and reported usage. Export aggregates through your telemetry service. Track active workers, rejection rate, time to first event, completion latency, interrupted jobs, database errors and spend separately. Keep user IDs and prompts out of metric labels. The service owner should page on persistent readiness failure and investigate rising errors before adding capacity.
+
+## Reproduce the local benchmark
+
+Run `python scripts/workload.py` and `python scripts/workload.py --count 1000` in the checkout. [Raw measurements](https://github.com/arvadio/arvadio/blob/main/docs/evidence/local-0.9.jsonl) used Linux x86-64, five logical CPUs, Python 3.12.14, local SQLite WAL, two managers in one process and 32-byte inputs. The simulated provider waited on a common start gate and then slept 100 ms. Threads were created before timing. Latency includes waiting for the admission loop. No HTTP clients, external models or billable calls were involved.
+
+| Offered | Completed | Rejected | p50 / p95 / p99 ms | Peak RSS KiB |
+| --- | --- | --- | --- | --- |
+| 100 | 100 | 0 | 1053 / 1435 / 1482 | 77488 |
+| 1000 | 100 | 900 | 962 / 1082 / 1107 | 77836 |
+
+Each admitted run returned its own expected result. The capacity was explicitly raised to 100. This is a short admission experiment. It does not measure 1,000 active runs, independent replicas, sustained availability or provider cost. A first stress attempt with rollback journaling and timed thread creation exceeded the harness deadline. Remeasure on the target storage and workload.
+
+---
+
+# Deploy on one host
+
+Source: https://arvadio.github.io/production/
+
+**0.9 Alpha · source checkout required.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
+
+## Choose a profile
+
+| Profile | Arvadio provides | You supply |
+| --- | --- | --- |
+| Local experiment | Private loopback launcher in 0.9, browser sidebar, optional local history | Trusted computer and sample data |
+| Private pilot | Identity callback, policy, SQLite admission and replay, [mounted example](https://arvadio.github.io/support-desk/) | Trusted HTTPS proxy, SSO, authorized data access, backup and monitoring |
+| Shared customers | Owner and tenant keys, tenant concurrency limit | Independent review, per-customer cost enforcement and scoped retrieval. Prefer separate deployments. |
+| Multi-host or regulated | [Design and limits](https://arvadio.github.io/distributed/) | External coordination, domain review and evidence. Unsupported as a turnkey deployment. |
+
+## Start with the private interface
+
+This offline smoke test runs on 0.8 or 0.9. Keep this launcher off shared endpoints.
+
+**app.py**
+
+```python
+import arvadio
+
+def answer(text):
+    return "Support received your request."
+
+arvadio.serve(answer, share=False, title="Support desk")
+```
+
+Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Then replace the launcher with a mounted service. Install `python -m pip install '.[oidc]'` or `uv pip install '.[oidc]'` from a reviewed 0.9 checkout.
+
+**server.py**
+
+```python
+import os
+import arvadio
+from fastapi import FastAPI
+
+def answer(text):
+    user = arvadio.current_principal()
+    return f"Signed in to {user.tenant}"
+
+def authorize(user, operation):
+    return "support" in user.roles and operation in {
+        "GET /api/config", "GET /api/chats", "POST /api/chats",
+        "GET /api/chat", "POST /api/run", "GET /api/events", "POST /api/stop"
+    }
+
+policy = arvadio.Production(
+    authenticate=arvadio.oidc_identity(
+        os.environ["OIDC_ISSUER"], os.environ["OIDC_AUDIENCE"],
+        os.environ["OIDC_JWKS"],
+    ),
+    authorize=authorize, graph_version="support-v1",
+)
+ui = arvadio.create_app(answer, storage="records.sqlite", production=policy)
+
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifecycle(app):
+    async with ui.router.lifespan_context(ui):
+        yield
+
+api = FastAPI(lifespan=lifecycle)
+api.mount("/assistant", ui)
+```
+
+Run `uvicorn server:api --host 127.0.0.1 --port 8501` behind a same-origin HTTPS gateway. Preserve the trailing slash in `/assistant/`. The gateway authenticates browsers and sends a signed RS256 bearer access token on each upstream request. Set a fixed HTTPS issuer, audience and keys URL. Required claims include `sub`, `tenant_id`, `exp` and `iat`. Roles must be an array. For other identity providers return a verified `Principal` from a synchronous callback. Do not derive identity from request parameters.
+
+## Verify before admitting traffic
+
+1. Restrict the upstream listener and trust only the gateway address for forwarded scheme headers. Preserve the public Host. Keep CORS same-origin. Enforce secure, HttpOnly session cookies and CSRF protection at the gateway.
+2. Check `/assistant/ready`. An unsigned HTTPS request to `/assistant/api/config` with `X-Arvadio: 1` should return 401. A signed request without permission should return 403. A different owner should see an empty sidebar.
+3. Use a distinct database and checkpointer namespace per app and graph family. Validate graph version changes in staging. Use one process initially and test restore before launch.
+4. Require a `scan(user, file)` hook for file mappers. Return True only for approved content. Isolate document parsing and limit CPU, page count and outbound connections. Keep long-lived objects in private application storage with audited, authorized access.
+
+The framework rejects production with personal imports, in-memory metadata, JSON metadata, in-memory graphs, missing graph checkpointers or debug. Custom savers must actually persist. Use the [complete working project](https://arvadio.github.io/support-desk/) to test approvals and cleanup.
+
+---
+
+# HTTP and streaming contracts
+
+Source: https://arvadio.github.io/protocol/
+
+**Protocol 1 · 0.9 Alpha**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
+
+**app.py**
+
+```python
+import arvadio
+arvadio.serve(lambda question: f"Received {question}", share=False, storage="chat.sqlite")
+```
+
+Start `arvadio run app.py --no-share`. In a second Python process with httpx installed, keep the client open so the owner cookie survives.
+
+```python
+import httpx
+from uuid import uuid4
+
+with httpx.Client(base_url="http://127.0.0.1:8501/", headers={"X-Arvadio":"1"}) as c:
+    tid = c.post("api/chats").raise_for_status().json()["id"]
+    request = {"id":tid, "execution":"", "prompt":"hello"}
+    key = {"Idempotency-Key":uuid4().hex}
+    run = c.post("api/run", json=request, headers=key).raise_for_status().json()
+    with c.stream("GET", "api/events", params={"id":tid, **run}) as events:
+        for line in events.iter_lines():
+            print(line)
+    print(c.get("api/chat", params={"id":tid}).json()["history"])
+```
+
+## Requests and retries
+
+Use the same key and identical body when retrying a submission. SQLite scopes it to the owner and thread for the lifetime of that thread. A changed body yields 409. Pass the previous execution ID on each new turn. Resume with `answers` keyed by outstanding interrupt IDs instead of a prompt. Stop with `POST api/stop` and the thread and execution IDs. Inspect `GET api/export?id=…` before deleting a thread.
+
+## State and delivery
+
+```text
+new → running → waiting / paused → new run on explicit resume
+              → completed / cancelled / timed_out / failed / interrupted
+```
+
+`GET api/events` sends JSON fields `delta`, `replace`, `events` or `done`. For SQLite resume with `Last-Event-ID` for the same run. Keep the accumulated text and discard already applied IDs. A gap outside the latest 128 frames returns a replacement snapshot with `resync`. On done, reload the thread for authoritative history. The current run is the stream target. Older IDs finish without replay. JSON metadata lacks durable cursors. Slow consumers read bounded batches. Set proxy buffering off. [Worker limits](https://arvadio.github.io/distributed/).
+
+Missing authentication returns 401, policy denial 403, unavailable threads 404, conflicts 409, invalid input 422, shared admission overload 429 and unavailable storage 503. Local worker and rate checks can also return 409. Treat unknown results of external writes as requiring reconciliation.
 
 ---
 
@@ -2443,6 +2924,15 @@ Install the [agents extra](https://arvadio.github.io/installation/) and one prov
 
 For example, with a running Ollama instance that already has llama3.2 installed, use these shell commands.
 
+**pip environment**
+
+```bash
+python -m pip install langchain-ollama
+export CHAT_MODEL="ollama:llama3.2"
+```
+
+**uv environment**
+
 ```bash
 uv add langchain-ollama
 export CHAT_MODEL="ollama:llama3.2"
@@ -2463,6 +2953,14 @@ model = init_chat_model(environ["CHAT_MODEL"])
 
 First test the integration without the UI.
 
+**pip environment**
+
+```bash
+python -c "from main import model; print(model.invoke('Reply with ready').text)"
+```
+
+**uv environment**
+
 ```bash
 uv run python -c "from main import model; print(model.invoke('Reply with ready').text)"
 ```
@@ -2478,7 +2976,7 @@ from main import model
 arvadio.serve(model, title="Model evaluation", stream=True)
 ```
 
-Run `uv run arvadio run app.py`. Change CHAT_MODEL and restart to evaluate another integration. For private endpoints, Azure deployments or specialized credentials, construct the provider’s own LangChain model class in main.py.
+Run `uv run arvadio run app.py --no-share`. Change CHAT_MODEL and restart to evaluate another integration. For private endpoints, Azure deployments or specialized credentials, construct the provider’s own LangChain model class in main.py.
 
 ## Check capabilities
 
@@ -2514,6 +3012,14 @@ workflow = RunnableLambda(checklist)
 
 Verify the Python component independently from the browser.
 
+**pip environment**
+
+```bash
+python -c "from main import workflow; print(workflow.invoke('Schema migration'))"
+```
+
+**uv environment**
+
 ```bash
 uv run python -c "from main import workflow; print(workflow.invoke('Schema migration'))"
 ```
@@ -2538,11 +3044,19 @@ arvadio.serve(
 
 ## 3. Run and compare
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
 ```
 
-For pip environments, run `arvadio run app.py`. The default address is http://127.0.0.1:8501. Compare both starters. Only the migration should add a rollback check. Stop with Ctrl+C.
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
+```
+
+For pip environments, run `arvadio run app.py --no-share`. The default address is http://127.0.0.1:8501. Compare both starters. Only the migration should add a rollback check. Stop with Ctrl+C.
 
 ## 4. Replace the workflow
 
@@ -2555,6 +3069,8 @@ Import your own runnable or compiled graph in app.py. Keep your existing model a
 # Python API
 
 Source: https://arvadio.github.io/reference/
+
+[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [0.8 release notes](https://arvadio.github.io/versions/)
 
 ## Minimal call
 
@@ -2573,7 +3089,7 @@ arvadio.serve(measure, title="Character count", max_chars=2000)
 
 ## arvadio.serve
 
-`serve(agent, *, host=None, port=None, open_browser=None, share=None, **options)` starts a blocking Uvicorn server. Uses port 8501 and [temporary sharing](https://arvadio.github.io/cli/) by default. Use `share=False` for a private launch. Run as a script or through the CLI.
+`serve(agent, *, host=None, port=None, open_browser=None, share=None, **options)` starts a blocking Uvicorn server. Uses port 8501. [Temporary sharing](https://arvadio.github.io/cli/) is opt-in from 0.9. Use `share=False` for a private launch. Run as a script or through the CLI.
 
 ## arvadio.create_app
 
@@ -2582,6 +3098,9 @@ Returns the FastAPI app without starting a server. Both entry points accept thes
 | Option | Purpose |
 | --- | --- |
 | agent | Compiled LangGraph graph, LangChain runnable or Python callable |
+| production | A Production policy for mounted HTTPS services in 0.9. Invalid settings raise ValueError or TypeError before startup. |
+| brand, logo | Sidebar label and local image URL in 0.9 |
+| file_mapper | Convert documents and question to workflow input |
 | title, description, placeholder | App name, greeting and composer prompt |
 | accent, suggestions | Hex color and up to four prompts |
 | threads | Show the conversation sidebar by default |
@@ -2678,8 +3197,16 @@ arvadio.serve(app, title="Incident updates", stream=True, stream_nodes=["write"]
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Send `09:10 checkout errors increased. 09:18 rollback started.` Reload the tab during a long response. The client reconnects to the active run and reads the saved transcript at completion.
@@ -2689,6 +3216,72 @@ Send `09:10 checkout errors increased. 09:18 rollback started.` Reload the tab d
 Use a provider with token streaming. For a provider that only sends a final message, the UI displays a waiting indicator. Disable buffering for `/api/events` on reverse proxies. Stop requests are cooperative and a blocking tool may finish first. A model output limit is different from a dropped connection. See [diagnostics](https://arvadio.github.io/errors/).
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+---
+
+# Build a support desk with approvals
+
+Source: https://arvadio.github.io/support-desk/
+
+**20 minutes · source checkout · Python 3.12 · no paid API**. First learn the interrupt locally. Then use the mounted reference to test login, reboot and repeated decisions.
+
+## Save a decision across restarts
+
+Install `python -m pip install "arvadio[sqlite]==0.8.0"` or `uv add "arvadio[sqlite]==0.8.0"`. Save both files in an empty folder.
+
+**main.py**
+
+```python
+import sqlite3
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.graph import START, MessagesState, StateGraph
+from langgraph.types import interrupt
+
+conn = sqlite3.connect("support.sqlite", check_same_thread=False)
+
+def review(state):
+    request = state["messages"][-1].content
+    answer = interrupt({"question": f"Approve {request}?",
+                        "choices": ["Approve", "Reject"]})
+    return {"messages": [("assistant", "Approved" if answer == "Approve" else "Declined")]}
+
+graph = (StateGraph(MessagesState).add_node("review", review)
+         .add_edge(START, "review").compile(checkpointer=SqliteSaver(conn)))
+```
+
+**app.py**
+
+```python
+from main import graph
+import arvadio
+
+arvadio.serve(graph, share=False, storage="sidebar.sqlite", title="Order review")
+```
+
+Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Type `Return A104`, stop with Ctrl+C at the decision, restart on the same port and reopen the chat in the same browser. Choose **Reject**. Expect **Declined**. Send another request to continue the same thread.
+
+```text
+Human message → review node → checkpoint holds pending question
+Restart → load same thread → decision → review reruns → assistant reply
+```
+
+LangGraph re-enters the node when you resume. Put irreversible operations after the interrupt and use a business key. This local demo has no identity check and performs no refund.
+
+## Exercise the mounted project
+
+[Download the 0.9 reference files](https://arvadio.github.io/support-desk.zip) or use [the complete repository](https://github.com/arvadio/arvadio/tree/main/examples/company). The archive contains the service, tests, dependency list, environment template and deployment recipe. Overlay it on the matching source checkout.
+
+```bash
+uv venv
+uv pip install -e '.[dev,oidc]'
+uv run --no-sync python -m pytest tests/test_company.py tests/test_operations.py
+```
+
+With pip, activate a virtual environment, run `python -m pip install -e '.[dev,oidc]'` then `python -m pytest tests/test_company.py tests/test_operations.py`.
+
+The test identity owns A104. The workflow reads only that tenant and customer, pauses for a manager, then writes a simulated refund once. The same owner needs both roles. Independent supervisor delegation requires a separate domain approval service. No payment API is called. The database record is the source of truth for this demonstration. Real payments require provider idempotency keys, an outbox and reconciliation.
+
+For deployment use [the HTTPS guide](https://arvadio.github.io/production/). If a restart loses a chat, compare the two database paths and identity before trying again. [Troubleshoot history](https://arvadio.github.io/troubleshooting/). Stop the app before removing your test folder.
 
 ---
 
@@ -2799,6 +3392,34 @@ Check provider credentials on the server, model availability and request quota. 
 
 ---
 
+# Versions and migration
+
+Source: https://arvadio.github.io/versions/
+
+| Channel | Installation | Behavior |
+| --- | --- | --- |
+| [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |
+| [0.9 Alpha source](https://github.com/arvadio/arvadio) | In a reviewed checkout, run `python -m pip install -e '.[agents,sqlite,oidc]'` or `uv pip install -e '.[agents,sqlite,oidc]'` | Private launch by default, strict ASGI profile, SQLite run ledger and replay. Unreleased. |
+
+Use a separate virtual environment for each version. Record the output of `git rev-parse HEAD` for source builds. Check `arvadio --version` before adopting a new API.
+
+**app.py**
+
+```python
+import arvadio
+arvadio.serve(lambda text: f"Running {arvadio.__version__}", share=False)
+```
+
+Run `arvadio run app.py --no-share` and send a message. The version must match the command line. Both lines support Python 3.11–3.14. Node 24 is only needed for frontend development.
+
+## Move a project to 0.9
+
+Back up all stores before switching. Explicitly request `--share` for development links. Existing SQLite metadata gains a schema marker and tables for execution, idempotency and stream frames when opened. Use local disk with WAL support. Older conversations have no historical event journal. Start with fresh storage when adopting a new identity namespace. Migrate ownership only through a reviewed offline mapping.
+
+Test a suspended approval before switching graph versions. Version mismatches block new submissions in the authenticated profile. Roll back to the previous image and matching snapshot if the staging test fails. See [compatibility](https://github.com/arvadio/arvadio/blob/main/COMPATIBILITY.md), [release notes](https://github.com/arvadio/arvadio/blob/main/CHANGELOG.md) and [support](https://github.com/arvadio/arvadio/blob/main/SUPPORT.md).
+
+---
+
 # Interrupts and human approval
 
 Source: https://arvadio.github.io/workflows/
@@ -2865,8 +3486,16 @@ arvadio.serve(agent=build(), description="Enter a draft for review.")
 
 ## 3. Check the result
 
+**pip environment**
+
 ```bash
-uv run arvadio run app.py
+arvadio run app.py --no-share
+```
+
+**uv environment**
+
+```bash
+uv run arvadio run app.py --no-share
 ```
 
 Submit `Publish the June policy update`. Choose Approve and submit `{"edition": 2}`. Try another draft and choose Reject. This workflow records a decision without publishing documents.

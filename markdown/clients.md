@@ -1,0 +1,36 @@
+# Deliver a client application
+
+Source: https://arvadio.github.io/clients/
+
+## Before the quote
+
+Define the audience, permitted actions, identity provider, data region, retention, escalation owner and recovery objectives. Choose a separate deployment and storage volume for each unrelated customer. Check the [release gates](https://arvadio.github.io/production/) before promising capacity.
+
+## Brand a pilot
+
+Use the [0.9 development checkout](https://arvadio.github.io/versions/). This example is private and works without external APIs.
+
+**app.py**
+
+```python
+import arvadio
+
+def welcome(text):
+    return "Your support request is ready for review."
+
+arvadio.serve(welcome, brand="Harbor", title="Harbor service desk",
+              accent="#87c5ff", placeholder="Describe the request", share=False)
+```
+
+Run `arvadio run app.py --no-share`. Confirm the sidebar, title and accent. For a second site change the brand to Orchard and accent to `#90ddb0`. For a client-supplied image, host a local file such as `/brand.svg` on the same origin and set `logo="/brand.svg"`. For custom layouts and localization use the [headless API](https://arvadio.github.io/protocol/).
+
+## License and attribution
+
+The 0.9 development line uses [Apache-2.0](https://github.com/arvadio/arvadio/blob/main/LICENSE). Redistribution and modification are permitted subject to license terms. Include the license and applicable notices, identify modified files and preserve relevant attribution. Review the [component inventory](https://github.com/arvadio/arvadio/blob/main/THIRD_PARTY_NOTICES.md) and model terms separately. Brand endorsement rights are separate. Do not assume retroactive terms for the 0.8.0 package. Seek legal review for contractual use.
+
+## Estimate and hand over
+
+1. Estimate monthly model cost from input and output token volumes multiplied by their respective price per million divided by one million. Add embedding, retrieval, tool, gateway, compute, backup and maintenance costs. Date the price table. Compare provider invoices with measured usage. Missing usage data means unknown cost.
+2. Use client-owned accounts. Transfer source, lockfiles, notices, architecture, domains, environments and deployment instructions. Deliver secrets through an approved vault.
+3. Rehearse [restore and rollback](https://arvadio.github.io/operations/), record agreed objectives and give the client the tests and open risks. Assign a patch owner. Community support includes no uptime agreement.
+4. At exit export authorized conversations, application data and required audit records. Test a replacement UI against the graph independently. Revoke agency credentials, remove development tunnels and apply the agreed backup expiry schedule.

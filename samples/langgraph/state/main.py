@@ -1,0 +1,40 @@
+"""Adapt a business workflow with its own state fields."""
+
+import operator
+from typing import Annotated, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import START, StateGraph
+
+
+
+class Ticket(TypedDict):
+    requests: Annotated[list[str], operator.add]
+    results: Annotated[list[str], operator.add]
+
+
+def classify(state):
+    text = state["requests"][-1].lower()
+    return {"results": ["Billing" if "invoice" in text else "Support"]}
+
+
+def to_state(prompt):
+    return {"requests": [prompt]}
+
+
+def history(state):
+    rows = []
+    for index, question in enumerate(state.get("requests", [])):
+        rows.append(("user", question))
+        if index < len(state.get("results", [])):
+            rows.append(("assistant", state["results"][index]))
+    return rows
+
+
+def build():
+    return (
+        StateGraph(Ticket)
+        .add_node("classify", classify)
+        .add_edge(START, "classify")
+        .compile(checkpointer=InMemorySaver())
+    )
