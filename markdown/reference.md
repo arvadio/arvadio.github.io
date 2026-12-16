@@ -2,7 +2,9 @@
 
 Source: https://arvadio.github.io/reference/
 
-[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
+[Source signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
+
+The generated signatures and OpenAPI document follow GitHub main. For PyPI 0.9.0 use the options below. [Interactive responses](https://arvadio.github.io/interactive/), theme, font, component and adapter settings, and `asgi=True` require the source build.
 
 ## Minimal call
 

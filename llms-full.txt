@@ -285,6 +285,20 @@ The examples use deterministic models and local stores. They do not certify ever
 
 [Test your integration](https://arvadio.github.io/testing/) · [API reference](https://arvadio.github.io/reference/)
 
+## Other Python agents · source preview
+
+The [source build](https://arvadio.github.io/interactive/) accepts a callable adapter that takes your agent and returns an Arvadio-compatible runnable, graph or function. For example, `arvadio.serve(client, adapter=lambda client: lambda text: client.ask(text).answer)` passes only the public answer to chat.
+
+For a stateful third-party agent, pass a zero-argument factory so two conversations don't share a mutable instance. Install your framework separately and configure the agent in your own project.
+
+| Call | Contract per turn | Displayed value |
+| --- | --- | --- |
+| `arvadio.serve(build_crew, adapter="crewai")` | `await crew.kickoff_async(inputs={"prompt": text})` | `result.raw` |
+| `arvadio.serve(build_team, adapter="autogen")` | `await team.run(task=text)` | Last message content |
+| `arvadio.serve(build_agent, adapter="pydantic_ai")` | `await agent.run(text)` | `result.output` |
+
+These adapters expect a final string and are tested with contract fixtures. They do not transfer native checkpoints, tool traces, incremental tokens or approval workflows. Check the installed framework's API before deploying. Use a custom callable to handle typed results. For native streaming agents and checkpointed interruptions, use the LangChain and LangGraph integrations.
+
 ---
 
 # How a turn works
@@ -360,6 +374,68 @@ Write headings, lists, fenced code and tables in Markdown. The client renders Gi
 ## Navigation
 
 Use Ctrl+K or ⌘K to search conversation titles. Open the menu beside a title to pin, rename or delete it. Scroll up to review earlier messages while streaming. The down arrow takes you back to the latest message.
+
+## Source preview · Themes and embedded chat
+
+The following options require the [source build](https://arvadio.github.io/interactive/). The 0.9.0 release already supports titles, logos and accent colors.
+
+```python
+from fastapi import FastAPI
+import arvadio
+from main import app as workflow
+
+app = FastAPI()
+chat = arvadio.serve(
+    workflow, asgi=True, title="Order help", brand="Harbor",
+    theme="system", font="system", accent="#9273ed",
+    custom_css=".welcome h1 { letter-spacing: -0.02em; }",
+)
+app.mount("/assistant", chat)
+```
+
+Save as `service.py` beside your own `main.py`, which must export a workflow named `app`. Run `uvicorn service:app` and open `http://127.0.0.1:8000/assistant/`. For a shared deployment add [authentication and storage](https://arvadio.github.io/production/). Mounting alone doesn't protect a chat.
+
+Choose `dark`, `light` or `system` for the initial color scheme. Fonts are `inter`, `system`, `serif` and `mono`. The logo also supplies the favicon. Only pass CSS you control. CSS selectors may change between versions.
+
+Add the following markup to an HTML page served by the same origin as your assistant. Use `inline` to fill the parent container, `floating` for a launcher or `sidebar` for a right panel.
+
+```html
+<script src="/assistant/widget.js" defer></script>
+<arvadio-chat endpoint="/assistant/" layout="floating" title="Order help"></arvadio-chat>
+```
+
+The embedded frame uses the mounted application's session and theme. Keep credentials on the server. Cross-origin embedding is blocked. The host can change the launcher color with `--arvadio-color` and inline height with `--arvadio-height`.
+
+For a custom React layout, copy both files from [integrations/react](https://github.com/arvadio/arvadio/tree/main/integrations/react) into your project. Call `useArvadio("/assistant/")` inside a component and render `chat?.history` and `chat?.partial`. Send a question with `submit({prompt: "Track A104"})`. The hook polls the HTTP API and exposes open, stop, newChat and submit. It is a source example for text and decisions. For streaming use the [SSE protocol](https://arvadio.github.io/protocol/).
+
+## Render a custom KPI in your React app
+
+On the server, pass `components={"revenue": {"renderer": "kpi", "description": "Total revenue in dollars"}}` with `generative_ui="components"` to a compatible model. In your own React project, pass the available renderers to the hook. This limits model discovery to that client’s component names. Keep the text answer visible when a component is unavailable.
+
+```tsx
+import { useArvadio } from "./useArvadio"
+import { Response, type Renderers } from "./Response"
+
+const views: Renderers = {
+  revenue: ({node}) => <strong>Revenue · {String(node.props?.value ?? "Unknown")}</strong>
+}
+
+export function Revenue() {
+  const {chat, submit, error} = useArvadio("/assistant/", views)
+  return <>
+    <button onClick={() => submit({prompt:"Show sample revenue of $120 in a revenue card"})}>
+      Show revenue
+    </button>
+    <p role="status">{error || chat?.partial}</p>
+    {chat?.history.map(([role,text],i) => <p key={i}>{role} · {text}</p>)}
+    {chat?.surfaces?.map(item =>
+      <Response key={item.message_id} item={item} renderers={views}/>
+    )}
+  </>
+}
+```
+
+The hook uses browser APIs and requires a client-side React environment. Treat the supplied values as data. Use your own trusted backend as the source of truth for financial records.
 
 ---
 
@@ -819,6 +895,8 @@ Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic 
 
 ## Choose your next step
 
+[Try an interactive calculator](https://arvadio.github.io/interactive/) · Source preview
+
 [Existing Python project](https://arvadio.github.io/reference/) · [Production and login](https://arvadio.github.io/production/) · [Client delivery](https://arvadio.github.io/clients/) · [Status and migration](https://arvadio.github.io/versions/)
 
 ## Learn with one small project
@@ -870,6 +948,7 @@ Choose based on what you want to build and which parts of the interface you want
 | [FastAPI](https://fastapi.tiangolo.com/) | A custom backend for multiple web or mobile clients | Define endpoints and response models. Pair them with a frontend of your choice. |
 | [Gradio](https://www.gradio.app/docs) | A shareable model demo with inputs such as images and audio | Wrap a prediction function in an interface or arrange components with Blocks. |
 | [Chainlit](https://docs.chainlit.io/) | A conversational app with custom steps and actions | Define message handlers and lifecycle hooks in Python. |
+| [CopilotKit](https://docs.copilotkit.ai/) | Add an in-app assistant to an existing product | Connect agent state and user actions to React components. Arvadio bundles a standalone client for Python apps. |
 | [Panel](https://panel.holoviz.org/) | An interactive data exploration workspace | Combine reactive Python views, plots and chat components. |
 | [Dash](https://dash.plotly.com/) | An analytics application with linked charts | Define layouts and callbacks connecting controls to visualizations. |
 | [React](https://react.dev/) | A bespoke product interface | Build your components, interactions and connection to an API in JavaScript or TypeScript. |
@@ -943,6 +1022,105 @@ arvadio.serve(check, title="Connection check")
 Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send a message. The returned version should match the CLI. If it differs, use `python -m arvadio.cli --version` in the same environment.
 
 [Build your first project](https://arvadio.github.io/quickstart/) · [Installation errors](https://arvadio.github.io/errors/#startup)
+
+---
+
+# Interactive responses
+
+Source: https://arvadio.github.io/interactive/
+
+**Source preview.** These options are available on [GitHub main](https://github.com/arvadio/arvadio), after the 0.9.0 release. The published 0.9.0 wheel doesn't accept `generative_ui`. Use a separate environment to try the preview.
+
+## Try a calculation
+
+Change the term to one year. A $12,000 loan at zero interest should cost $1,000 a month. This page runs the same calculation as the chat client. The preview uses sample values and sends nothing to a provider. It excludes fees, insurance and taxes.
+
+<LoanDemo/>
+
+## Run the offline demo
+
+Clone the repository and run the deterministic model fixture. Node is unnecessary. The example uses the bundled client.
+
+```bash
+git clone https://github.com/arvadio/arvadio.git
+cd arvadio
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+arvadio run examples/interactive.py --no-share
+```
+
+Using uv in the checkout? Run `uv run arvadio run examples/interactive.py --no-share`. On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`.
+
+| Send | Try |
+| --- | --- |
+| Loan calculator | Set the term to two years. Reload to check the saved inputs. |
+| Investment calculator | Focus the slider and press the right arrow. |
+| Sales dashboard | Filter the table by Feb and download the matching JSON. |
+| Visit form | Enter a city and confirm the submission. The fixture echoes the city and makes no booking. |
+| Document | Edit the draft and download it as plain text. |
+| Motion simulation | Play a finite path, inspect the numeric source and stop the preview. |
+
+## Connect your model
+
+Install the [provider integration](https://arvadio.github.io/providers/) and `langchain` in the same environment. Set `CHAT_MODEL` to a tool-capable model supported by that integration. Your provider may charge for calls.
+
+**app.py**
+
+```python
+import os
+import arvadio
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model(os.environ["CHAT_MODEL"])
+arvadio.serve(model, title="Planning desk", theme="dark", generative_ui="components")
+```
+
+Run `arvadio run app.py --no-share`. Ask “Show a loan calculator for $12,000 over two years at 5%.” A model may choose text instead of a tool. Check sample values and compare with your own calculation before relying on an answer.
+
+| Mode | What the model can request |
+| --- | --- |
+| `off` (default) | Ordinary chat. No UI prompt, UI tools or auxiliary model calls. |
+| `components` | Allowlisted components for recognized requests. Local edits do not call a model. |
+| `full` | Components plus a restricted motion tool for relevant requests with a compatible sandbox and permission. |
+
+The client sends its supported version. A local English keyword filter selects relevant families for each request. Unrecognized requests follow the ordinary chat path. Existing system messages stay in place. If a provider lacks tool binding, use the normal text interface. Check the [compatibility notes](https://arvadio.github.io/compatibility/) before choosing a model.
+
+## Keep your existing graph
+
+An already compiled graph owns its model calls. To ask a separate model to visualize the result, pass `ui_model` explicitly. Your graph continues to answer even when the visualization fails.
+
+```python
+import os
+import arvadio
+from main import app
+from langchain.chat_models import init_chat_model
+
+arvadio.serve(app, generative_ui="components",
+              ui_model=init_chat_model(os.environ["CHAT_MODEL"]))
+```
+
+For eligible prompts this sends up to 2,000 characters of the user request and 4,000 characters of the final answer to the additional model. Check access policy, data residency, latency and cost first. See the [SQL example](https://github.com/arvadio/arvadio/blob/main/examples/analytics.py) for an example using a fixed query.
+
+## Extend and constrain components
+
+Pass `components={"revenue": {"renderer": "kpi", "description": "Quarterly revenue in USD"}}` to `serve` for a named variant of a trusted renderer. Configure a local media asset with `assets={"cover": "/reports/cover.png"}` and serve that file on the same origin. The model selects an ID. It cannot import scripts or fetch arbitrary URLs through this registry.
+
+The current renderer supports layouts, ECharts, KPI values, forms, editable text, sorting, filtering, simple coordinate plots and local media. PDF files open in a separate tab. The motion tool supports up to 60 numeric path points in a sandbox without scripts or same-origin permission. It accepts no arbitrary HTML, JavaScript or package imports. Unsupported clients get text or a declarative alternative.
+
+## Data and permissions
+
+The server stores up to 24 interactive results per chat in its SQLite metadata. Use `storage="chat.sqlite"` for survival across restarts. Slider edits are calculated locally. Input values, including draft form values, are saved to your server after a short delay. Sorting and filtering stay in the browser. Never request credentials through generated forms.
+
+In authenticated deployments authorize `ui:render` and each `ui:<type>` independently. Allow `PUT /api/ui` and `ui:state` for edits. A confirmed form uses `POST /api/run` and `ui:submit` with an idempotency key. The values become a new user message. Use [graph interrupts](https://arvadio.github.io/workflows/) for actual business approvals and check every action in the service that owns the data.
+
+[Component schema](https://arvadio.github.io/ui-component-v1.json) · [Saved state](https://arvadio.github.io/ui-state-v1.json) · [Submission](https://arvadio.github.io/ui-action-v1.json) · [Protocol](https://arvadio.github.io/protocol/)
+
+## What does it cost?
+
+In a [local fixture measurement](https://arvadio.github.io/ui-measurements.json), `hello` took six estimated input tokens across all modes. The loan request went from 7 to 221 with components. The motion request used 376 in full mode. These estimates count compact JSON messages and tools with `o200k_base`. Provider formatting, billing and model behavior vary.
+
+Run `python -m scripts.ui_benchmark` from a checkout with the dev extra and `tiktoken` installed. Five requests per case use FastAPI TestClient, one mock model invocation each and no paid inference. Timings include API calls through final state retrieval and exclude browser paint. A returned component count measures validation success. It cannot establish provider accuracy or production throughput.
 
 ---
 
@@ -2813,6 +2991,29 @@ Configure exporters at process startup and flush them during shutdown. Without p
 
 Chart `arvadio.run.duration` in seconds and `arvadio.run.outcomes` by `arvadio.status`. Inspect failed and timed-out outcomes separately. Compare `arvadio.run.reported` with `arvadio.run.models` before relying on token totals. Missing provider reports can cause undercounting. Reconcile with provider invoices for billing. Each span represents an execution segment, including a pause or resume. The observer excludes prompts, identities, run IDs and thread IDs.
 
+## Inspect a run · source preview
+
+On your own machine, launch `arvadio run app.py --debug --no-share`. Open **Developer trace** under a reply to see observed event IDs, parent relationships, start and end timestamps, status and available token counters. For the authenticated API, require a specific developer role for both `GET /api/trace` and `trace:read`. Fetch `/api/trace?id=…` for a conversation you own. The trace excludes raw prompts, tool arguments and model reasoning. Token totals depend on provider reports.
+
+To expose counters to Prometheus, install `opentelemetry-sdk` and `opentelemetry-exporter-prometheus` with your service. Before creating the observer in your worker, configure the SDK once.
+
+```python
+from opentelemetry import metrics
+from opentelemetry.exporter.prometheus import PrometheusMetricReader
+from opentelemetry.sdk.metrics import MeterProvider
+from prometheus_client import start_http_server
+
+reader = PrometheusMetricReader()
+metrics.set_meter_provider(MeterProvider(metric_readers=[reader]))
+start_http_server(9464, addr="127.0.0.1")
+```
+
+Submit a test request, scrape `http://127.0.0.1:9464/metrics` locally and look for `arvadio_run`. Restrict collector access. Configure a single worker per metrics port.
+
+## Kubernetes deployment template
+
+The [one-pod manifest](https://github.com/arvadio/arvadio/blob/main/deploy/single-host.yaml) runs the mounted support example. Replace the image with your reviewed build. Supply the `support-oidc` Secret and configure a TLS gateway with the [production settings](https://arvadio.github.io/production/). Use a CSI volume supporting `ReadWriteOncePod` and local SQLite locking semantics. Verify permissions, probes and backups in staging. This template has not been validated on a live cluster. Keep one replica. Redis and PostgreSQL coordination across independent hosts are outside this deployment.
+
 ---
 
 # Deploy on one host
@@ -2947,6 +3148,19 @@ Missing authentication returns 401, policy denial 403, unavailable threads 404, 
 `GET api/usage?after=0` returns `arvadio-usage-1` records for the authenticated owner, filtered by start time in Unix seconds. This route needs explicit policy access in production. Records include execution, graph version, timestamps, status, callback counts for models and tools, reported input/output tokens and the count of generations with usage metadata. A missing record or zero reported generations cannot establish that a call was free. Chat deletion removes its usage data. Archive authorized aggregates outside the app if required by the client's retention policy.
 
 Production checks the run's model-call, token and tool limits before starting another instrumented call. The token limit depends on previous provider reports. It does not truncate an active generation. Bound provider output separately. Callbacks do not cover arbitrary Python functions or replace authorization in the application. Require `tool:<name>` permission for LangChain tools and validate arguments at the business service.
+
+## Interactive response extension · source preview
+
+[Try a model-selected component](https://arvadio.github.io/interactive/). The bundled browser sends `X-Arvadio-UI: 1.0` alongside `X-Arvadio: 1`. The restricted motion renderer additionally declares `X-Arvadio-Sandbox: motion-v1`. These headers advertise renderer support and confer no access rights.
+
+1. Create or select an owned conversation and send a regular turn. Read numbered SSE frames on `GET /api/events`. When a complete tree is accepted, the `ui` field carries `ui.create` followed by `ui.complete`. Invalid output can produce `ui.error`. Deduplicate on execution and sequence. Ignore unknown event versions.
+2. Fetch `GET /api/chat?id=…` at completion. Match each `surfaces` entry by its zero-based transcript index. Key edits by `message_id` and the root component ID. A reconnect can restore the current snapshot without replaying model calls.
+3. Save local input values with `PUT /api/ui?id=…`. Send the full [state envelope](https://arvadio.github.io/ui-state-v1.json). Use the revision returned by `ui.patch` for the next write. A 409 means another update won or the conversation is running. Reload the snapshot. Patches are HTTP acknowledgments, not live synchronization between tabs.
+4. To submit a form, send `POST /api/run` with the thread `id`, current `execution` and [action](https://arvadio.github.io/ui-action-v1.json). Reuse the same `Idempotency-Key` for a transport retry. Confirm the user's intent first. The event supplies untrusted user data to the workflow and cannot authorize business effects.
+
+The [v1 schema](https://arvadio.github.io/ui-component-v1.json) describes the common structure. Runtime validation also limits trees to 48 nodes, depth five beneath the root and 32 KiB of serialized JSON. IDs are unique. Form actions belong on the root. A KPI formula is a postfix list of numbers, numeric input IDs and named operators. For example, `["cost", "count", "multiply"]` computes a total. Derived fields cannot reference each other.
+
+This extension uses Arvadio's own protocol. It does not claim wire compatibility with AG-UI, A2UI, MCP Apps or OpenAI chat completions.
 
 ---
 
@@ -3111,7 +3325,9 @@ A plain function sees the latest message. For free-form questions like “Where 
 
 Source: https://arvadio.github.io/reference/
 
-[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
+[Source signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
+
+The generated signatures and OpenAPI document follow GitHub main. For PyPI 0.9.0 use the options below. [Interactive responses](https://arvadio.github.io/interactive/), theme, font, component and adapter settings, and `asgi=True` require the source build.
 
 ## Minimal call
 
@@ -3443,6 +3659,8 @@ Source: https://arvadio.github.io/versions/
 | --- | --- | --- |
 | [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |
 | [0.9.0 on PyPI](https://pypi.org/project/arvadio/0.9.0/) | `pip install arvadio==0.9.0` or `uv add arvadio==0.9.0` | Private by default, strict ASGI profile, SQLite run ledger and replay. Add `arvadio[agents,sqlite,oidc]` for the company example. |
+
+**GitHub main (0.10.0.dev0)** includes the [interactive response preview](https://arvadio.github.io/interactive/). Install it in a separate environment with `python -m pip install -e .` from the checkout. The version shown on the homepage is the published PyPI release.
 
 Use a separate virtual environment for each version. Record the output of `git rev-parse HEAD` for source builds. Check `arvadio --version` before adopting a new API.
 
