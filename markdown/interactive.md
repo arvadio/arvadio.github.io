@@ -4,6 +4,10 @@ Source: https://arvadio.github.io/interactive/
 
 Let a chat model choose an editable loan estimate, form, chart or table. Try an offline calculator and learn how permissions and saved values work.
 
+[See the full component catalog, accepted properties and wire examples](https://arvadio.github.io/components/) · [Diagnose a text fallback](https://arvadio.github.io/diagnostics/)
+
+
+
 **Use Arvadio 0.10.1 for the single-setting graph examples.** Upgrade with `python -m pip install -U arvadio` or `uv add --upgrade arvadio`. See [the release API](https://arvadio.github.io/releases/0.10.0/signatures.md).
 
 ## Try a calculation

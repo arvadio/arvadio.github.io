@@ -129,6 +129,8 @@ arvadio.serve(app, title="Support desk")
 
 ## Resolve a problem
 
+[How streaming and threads work](https://arvadio.github.io/runtime/) · [API implementation guide](https://arvadio.github.io/api-internals/) · [Component reference](https://arvadio.github.io/components/) · [Debug your graph](https://arvadio.github.io/diagnostics/)
+
 Look up a [run error](https://arvadio.github.io/errors/), check the [integration matrix](https://arvadio.github.io/compatibility/) or review the [Python API](https://arvadio.github.io/reference/).
 
 ## Which framework fits your project?

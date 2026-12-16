@@ -4,6 +4,8 @@ Source: https://arvadio.github.io/reference/
 
 Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
 
+[Follow the full request path](https://arvadio.github.io/runtime/) · [Every Python option](https://arvadio.github.io/api-internals/) · [Every UI component](https://arvadio.github.io/components/) · [Debug a provider failure](https://arvadio.github.io/diagnostics/)
+
 [PyPI 0.10.1 Python signatures](https://arvadio.github.io/releases/0.10.1/signatures.md) · [PyPI 0.10.1 OpenAPI](https://arvadio.github.io/releases/0.10.1/openapi.json)
 
 [Source signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)

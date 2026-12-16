@@ -67,13 +67,16 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 
 ## Arvadio
 
+- [Python API and implementation guide](https://arvadio.github.io/markdown/api-internals.md): Trace every public Arvadio Python entry point, application option and production callback from configuration through execution, storage and rendering.
 - [Reopen existing conversations](https://arvadio.github.io/markdown/chat-history.md): Connect an existing SQLite checkpointer without copying messages or changing thread IDs.
 - [Command line](https://arvadio.github.io/markdown/cli.md): Run a Python file with project-specific server settings.
 - [Deliver a client application](https://arvadio.github.io/markdown/clients.md): Plan client ownership, license obligations, branding, costs, maintenance, data portability and handover.
 - [Component compatibility](https://arvadio.github.io/markdown/compatibility.md): Choose the adapter that matches the input and output of your component.
+- [Interactive component reference](https://arvadio.github.io/markdown/components.md): Understand every Arvadio UI type, model tool arguments, client rendering, editable fields, formulas, charts, media, actions and validation limits.
 - [How a turn works](https://arvadio.github.io/markdown/concepts.md): Follow a message from the composer to a Python function and back to the browser.
 - [Customize the chat](https://arvadio.github.io/markdown/customize.md): Customize an Arvadio chat app with welcome text, starter prompts, accent colors and a tailored message composer.
 - [Run and deploy](https://arvadio.github.io/markdown/deployment.md): Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
+- [Debug a failed model or tool call](https://arvadio.github.io/markdown/diagnostics.md): Reproduce a Groq tool rejection, read sanitized Arvadio diagnostics, distinguish a UI fallback from a fatal failure, and check streaming and SQLite history.
 - [PostgreSQL workers and failover](https://arvadio.github.io/markdown/distributed.md): Run stateless API replicas and PostgreSQL workers, choose a retry policy and test recovery under load.
 - [Error reference](https://arvadio.github.io/markdown/errors.md): Match a failed chat to its server log and resolve provider, graph, database and tool failures.
 - [Project examples](https://arvadio.github.io/markdown/examples.md): Run three Python projects with LangGraph and Arvadio. Look up orders, pause for refund approval and explore revenue with a filterable chart.
@@ -89,6 +92,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Choose a model provider](https://arvadio.github.io/markdown/providers.md): Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
 - [Build your first chat app](https://arvadio.github.io/markdown/quickstart.md): Run a local order lookup in one Python file, test it in the browser and connect an existing LangChain or LangGraph workflow.
 - [Python API](https://arvadio.github.io/markdown/reference.md): Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
+- [From a message to a streamed reply](https://arvadio.github.io/markdown/runtime.md): Trace a Python or LangGraph turn from the React composer through FastAPI, worker execution, SSE replay, checkpoint reads and the final chat snapshot.
 - [Streaming and recovery](https://arvadio.github.io/markdown/streaming.md): Stream only the final LangGraph response in Arvadio and keep intermediate workflow messages out of chat.
 - [Build a support desk with approvals](https://arvadio.github.io/markdown/support-desk.md): Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.
 - [Test without a provider](https://arvadio.github.io/markdown/testing.md): Run the same compiled graph in your test suite and browser with deterministic answers.
