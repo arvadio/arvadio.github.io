@@ -29,7 +29,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [How a turn works](https://arvadio.github.io/markdown/concepts.md): Follow a message from the composer to a Python function and back to the browser.
 - [Customize the chat](https://arvadio.github.io/markdown/customize.md): Customize an Arvadio chat app with welcome text, starter prompts, accent colors and a tailored message composer.
 - [Run and deploy](https://arvadio.github.io/markdown/deployment.md): Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
-- [Worker coordination and limits](https://arvadio.github.io/markdown/distributed.md): Understand single-host execution, shared SQLite metadata, cancellation, recovery and the limits of independent replicas.
+- [PostgreSQL workers and failover](https://arvadio.github.io/markdown/distributed.md): Run stateless API replicas and PostgreSQL workers, choose a retry policy and test recovery under load.
 - [Error reference](https://arvadio.github.io/markdown/errors.md): Match a failed chat to its server log and resolve provider, graph, database and tool failures.
 - [Project examples](https://arvadio.github.io/markdown/examples.md): Try a shipment lookup and build it locally with LangGraph.
 - [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
