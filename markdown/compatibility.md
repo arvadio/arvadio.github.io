@@ -1,0 +1,74 @@
+# Component compatibility
+
+Source: https://arvadio.github.io/compatibility/
+
+Choose the adapter that matches the input and output of your component.
+
+## Run the example
+
+Send `red blue`. The two branches return one formatted answer, **2 words · 8 characters**.
+
+**main.py**
+
+```python
+from langchain_core.runnables import RunnableLambda, RunnableParallel
+
+chain = RunnableParallel(
+    words=RunnableLambda(lambda text: len(text.split())),
+    characters=RunnableLambda(len),
+)
+```
+
+## Connect Arvadio
+
+**app.py**
+
+```python
+import arvadio
+from main import chain
+
+arvadio.serve(
+    chain,
+    output_mapper=lambda r: f"{r['words']} words · {r['characters']} characters",
+)
+```
+
+## Python integration matrix
+
+| Component | Connect it | Example |
+| --- | --- | --- |
+| Chat model or text generator | Pass as agent | [Models](https://arvadio.github.io/langchain/models/) |
+| Prompt, sequence, parser | Compose a runnable and map its input | [Chains](https://arvadio.github.io/langchain/chains/) |
+| Agent and tool execution | Compile with create_agent | [Agents](https://arvadio.github.io/langchain/agents/) |
+| Middleware and tool policies | Install on the agent | [Middleware](https://arvadio.github.io/langchain/middleware/) |
+| Retriever, documents, vector search | Format selected fields with output_mapper | [Retrieval](https://arvadio.github.io/langchain/retrieval/) |
+| JSON, Pydantic, parallel branches | Map the completed result | [Structured output](https://arvadio.github.io/langchain/structured-output/) |
+| StateGraph, reducers and subgraphs | Pass a compiled graph | [Graph API](https://arvadio.github.io/langgraph/graphs/) |
+| Functional entrypoint and tasks | Map the entrypoint input and saved state | [Functional API](https://arvadio.github.io/langgraph/functional/) |
+| Runtime context | Pass shared context to the graph | [Runtime](https://arvadio.github.io/langgraph/context/) |
+| Interrupts and resume | Compile with a checkpointer | [Human approval](https://arvadio.github.io/workflows/) |
+| Checkpoints and memory | Use the saver attached to your graph | [Storage](https://arvadio.github.io/memory/savers/) |
+
+## Additional component patterns
+
+| Workflow | Integration point |
+| --- | --- |
+| Loaders, splitters, embeddings and vector stores | Build an index first, then [connect retrieval](https://arvadio.github.io/langchain/rag/). |
+| Dynamic fan-out or routing | [Send](https://arvadio.github.io/langgraph/send/) distributes work and [Command](https://arvadio.github.io/langgraph/command/) selects the next node. |
+| Shared long-term memory | Access a [LangGraph store](https://arvadio.github.io/langgraph/store/) from node runtime. |
+| Async database drivers | Keep the connection on its [own running loop](https://arvadio.github.io/memory/async/). |
+| External tools and MCP | Manage client lifetime on your backend, then pass the resulting LangChain tools to create_agent. Validate schemas, access and timeouts yourself. |
+| Agents working in sequence | Compose child [subgraphs](https://arvadio.github.io/langgraph/subgraphs/) and expose selected public messages. |
+| Provider-specific structured agents | Map structured_response into public chat rows with [custom state](https://arvadio.github.io/langgraph/state/). |
+| Model fallbacks | Use [runnable fallbacks](https://arvadio.github.io/langchain/fallbacks/) for compatible models. |
+| Checkpoint replay | Use [recovery and replay](https://arvadio.github.io/langgraph/recovery/) only on repeatable steps. |
+
+## Boundaries
+
+Arvadio expects a Python chat entry point. A loader, embedding model, splitter, store or MCP connection belongs inside an application or chain. JavaScript graphs and a remote LangGraph server are outside the native compiled-graph interface. The chat renderer supports text and Markdown. Provider-specific media, arbitrary widgets and specialized tool approval schemas need additional UI work.
+
+The examples use deterministic models and local stores. They do not certify every provider, backend, middleware combination or library version. Verify those in your project before rollout.
+
+## Next steps
+
+[Test your integration](https://arvadio.github.io/testing/) · [API reference](https://arvadio.github.io/reference/)

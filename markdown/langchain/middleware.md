@@ -1,0 +1,69 @@
+# Agent middleware
+
+Source: https://arvadio.github.io/langchain/middleware/
+
+Keep a customer reference out of a draft sent to an external model. A before-model hook updates the user message using the original message ID.
+
+[Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.
+
+## 1. Build with LangChain
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+from os import environ
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model(environ["CHAT_MODEL"])
+
+import re
+from langchain.agents import create_agent
+from langchain.agents.middleware import before_model
+from langchain_core.messages import HumanMessage
+
+@before_model
+def hide_reference(state, runtime):
+    last = state["messages"][-1]
+    if isinstance(last, HumanMessage) and isinstance(last.content, str):
+        text = re.sub(r"CUST-[0-9]+", "[customer]", last.content)
+        return {"messages": [HumanMessage(id=last.id, content=text)]}
+    return None
+
+agent = create_agent(
+    model,
+    tools=[],
+    middleware=[hide_reference],
+    system_prompt="Summarize the support case in one sentence.",
+)
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import agent
+
+arvadio.serve(agent, title="Case summaries", stream=False)
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Enter `CUST-125 needs a new receipt.` Confirm the resulting transcript shows the placeholder and that the summary describes the receipt request.
+
+## Before deployment
+
+The expression covers only the sample reference format. Redact sensitive data before ingestion if original prompts must never appear in storage, traces, logs or browser state. Middleware operates after submission. Additional model calls, tools and attachments require their own controls.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

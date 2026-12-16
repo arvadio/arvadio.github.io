@@ -1,0 +1,56 @@
+# Checkpoint recovery and replay
+
+Source: https://arvadio.github.io/langgraph/recovery/
+
+Replay a repeatable final draft step from the saved user input without duplicating an external write.
+
+This example runs locally without a model account.
+
+## 1. Build with LangGraph
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+from langgraph.graph import START, MessagesState, StateGraph
+from langgraph.checkpoint.memory import InMemorySaver
+
+def draft(state):
+    topic = state["messages"][-1].text
+    return {"messages": [("assistant", f"Subject: {topic}\n\nPlease review the attached plan.")]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("draft", draft)
+builder.add_edge(START, "draft")
+app = builder.compile(checkpointer=InMemorySaver())
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app, title="Draft review", allow_regenerate=True)
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Send `Warehouse schedule` and click Regenerate. This deterministic example returns the same draft. A sampling model may produce a different answer.
+
+## Before deployment
+
+Regeneration requires an eligible checkpoint immediately following a human turn. Use a durable saver for restart recovery. Resuming a pending step, regenerating an answer and continuing a truncated answer are distinct operations. Arvadio does not expose a full checkpoint time-travel editor.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

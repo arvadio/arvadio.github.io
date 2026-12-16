@@ -1,0 +1,58 @@
+# Retries and fallbacks
+
+Source: https://arvadio.github.io/langchain/fallbacks/
+
+Keep a support drafting service available when its primary backend times out. Test the failure path first with a deterministic timeout.
+
+This example runs locally without a model account.
+
+## 1. Build with LangChain
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+from langchain_core.runnables import RunnableLambda
+
+def primary(prompt):
+    if "simulate" in prompt.lower():
+        raise TimeoutError("Maintenance window")
+    return f"Draft request received: {prompt}"
+
+def fallback(prompt):
+    return "Drafting is unavailable. Save the case for manual review."
+
+chain = RunnableLambda(primary).with_fallbacks(
+    [RunnableLambda(fallback)], exceptions_to_handle=(TimeoutError,)
+)
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import chain
+
+arvadio.serve(chain, title="Service desk", stream=False)
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Send `simulate` to exercise the fallback. Send a short case description to test the primary service.
+
+## Before deployment
+
+Replace the two functions with compatible model runnables. Limit retries to transient errors. Do not retry writes blindly. A fallback after partial tokens have already been emitted can create a misleading combined answer. Prefer final-result formatting when switching providers.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

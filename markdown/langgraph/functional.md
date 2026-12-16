@@ -1,0 +1,62 @@
+# Functional API
+
+Source: https://arvadio.github.io/langgraph/functional/
+
+Use tasks to normalize vendor part numbers before searching an inventory catalog.
+
+This example runs locally without a model account.
+
+## 1. Build with LangGraph
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+import re
+from langgraph.func import entrypoint, task
+
+@task
+def normalize(text: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", text.upper())
+
+@entrypoint()
+def catalog(text: str) -> dict:
+    sku = normalize(text).result()
+    stock = {"CB104": 12, "ST208": 0}
+    answer = f"{stock[sku]} units available" if sku in stock else "Unknown SKU"
+    return {"request": text, "answer": answer}
+
+def history(state):
+    return [("user", state["request"]), ("assistant", state["answer"])]
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import catalog, history
+
+arvadio.serve(catalog, input_mapper=str, history_mapper=history,
+              title="Inventory lookup", suggestions=["CB-104", "ST 208"])
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Enter `CB-104`, then `ST 208`. Check that the out-of-stock result stays distinct from an unknown SKU.
+
+## Before deployment
+
+Keep unique identifiers intact when adapting this to your own catalog. This entrypoint handles one independent request at a time. Put side effects in idempotent tasks when enabling durable replay.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

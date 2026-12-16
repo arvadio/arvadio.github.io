@@ -1,0 +1,60 @@
+# Arvadio – Python Chat UI for LangChain and LangGraph
+
+Source: https://arvadio.github.io/
+
+## Start with one small project
+
+
+- [First LangChain app](https://arvadio.github.io/first-chain/): Connect a prompt, a practice model and a parser. Translate a greeting without an API key.
+- [First LangGraph app](https://arvadio.github.io/first-graph/): Trace a message through one node. Learn what state, edges and compile mean.
+- [Ask a PDF](https://arvadio.github.io/langchain/uploads/): Drop a policy into chat. Split, embed and cite its pages in your own Python code.
+- [Share a demo](https://arvadio.github.io/cli/): Open on your phone or send a temporary Cloudflare link to a teammate.
+
+
+
+## Already have a graph?
+
+If `main.py` exports a compiled graph called `app`, add this file beside it.
+
+**app.py**
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app, title="Support desk")
+```
+
+[Install Arvadio](https://arvadio.github.io/installation/), then run `uv run arvadio run app.py`. The Python package includes the browser client.
+
+## Find your integration
+
+
+- [LangChain](https://arvadio.github.io/langchain/agents/): Connect models, agents, prompts, tools, retrieval pipelines and output parsers.
+- [LangGraph](https://arvadio.github.io/langgraph/graphs/): Render state updates, branches, nested workflows and approval requests.
+- [History and persistence](https://arvadio.github.io/chat-history/): Resume saved threads from an existing checkpointer.
+- [Deployment](https://arvadio.github.io/deployment/): Choose a process model, configure the reverse proxy and test recovery.
+
+
+## Resolve a problem
+
+Look up a [run error](https://arvadio.github.io/errors/), check the [integration matrix](https://arvadio.github.io/compatibility/) or review the [Python API](https://arvadio.github.io/reference/).
+
+## Which framework fits your project?
+
+Choose based on what you want to build and which parts of the interface you want to own. These tools can work together. Arvadio itself uses FastAPI and React.
+
+| Framework | A good starting point for | How you build |
+| --- | --- | --- |
+| **Arvadio** | A chat interface for an existing LangChain or LangGraph project | Pass a runnable or graph to `serve`. The bundled client handles streaming, threads, tool activity and approval prompts. |
+| [Streamlit](https://docs.streamlit.io/) | A dashboard with chat beside charts and filters | Write Python widgets and manage reruns, session state and chat history. |
+| [FastAPI](https://fastapi.tiangolo.com/) | A custom backend for multiple web or mobile clients | Define endpoints and response models. Pair them with a frontend of your choice. |
+| [Gradio](https://www.gradio.app/docs) | A shareable model demo with inputs such as images and audio | Wrap a prediction function in an interface or arrange components with Blocks. |
+| [Chainlit](https://docs.chainlit.io/) | A conversational app with custom steps and actions | Define message handlers and lifecycle hooks in Python. |
+| [Panel](https://panel.holoviz.org/) | An interactive data exploration workspace | Combine reactive Python views, plots and chat components. |
+| [Dash](https://dash.plotly.com/) | An analytics application with linked charts | Define layouts and callbacks connecting controls to visualizations. |
+| [React](https://react.dev/) | A bespoke product interface | Build your components, interactions and connection to an API in JavaScript or TypeScript. |
+
+## Use Arvadio with an AI coding assistant
+
+Give your assistant the [documentation index](https://arvadio.github.io/llms.txt) to find relevant guides or the [complete Markdown documentation](https://arvadio.github.io/llms-full.txt) for offline use. Ask it to check the [Python API](https://arvadio.github.io/reference/) against your installed version before generating code.

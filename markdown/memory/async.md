@@ -1,0 +1,108 @@
+# Async database resources
+
+Source: https://arvadio.github.io/memory/async/
+
+Keep an async SQLite saver on its original event loop. The service initializes the graph once, handles requests and closes the connection at shutdown.
+
+This example runs locally without a model account. Install the [SQLite extra](https://arvadio.github.io/installation/).
+
+## 1. Build with LangGraph
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+"""Durable async graph with a dedicated resource loop."""
+
+import asyncio
+from concurrent.futures import Future
+from pathlib import Path
+from threading import Thread
+
+from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+from langgraph.graph import START, MessagesState, StateGraph
+
+
+
+async def respond(state):
+    await asyncio.sleep(0.1)
+    return {
+        "messages": [("assistant", f"Saved turn {len(state['messages']) // 2 + 1}")]
+    }
+
+
+class Service:
+    def __init__(self, path):
+        self.ready = Future()
+        self.thread = Thread(target=self.run, args=(path,), daemon=True)
+        self.thread.start()
+        self.graph, self.loop, self.stop = self.ready.result(timeout=15)
+
+    def run(self, path):
+        try:
+            asyncio.run(self.serve_graph(path))
+        except Exception as exc:
+            if self.ready.done():
+                raise
+            self.ready.set_exception(exc)
+
+    async def serve_graph(self, path):
+        async with AsyncSqliteSaver.from_conn_string(str(path)) as saver:
+            graph = (
+                StateGraph(MessagesState)
+                .add_node("respond", respond)
+                .add_edge(START, "respond")
+                .compile(checkpointer=saver)
+            )
+            stop = asyncio.Event()
+            self.ready.set_result((graph, asyncio.get_running_loop(), stop))
+            await stop.wait()
+
+    def close(self):
+        self.loop.call_soon_threadsafe(self.stop.set)
+        self.thread.join(timeout=10)
+
+
+def build():
+    Path(".arvadio").mkdir(exist_ok=True)
+    return Service(".arvadio/async.db")
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import build
+
+service = build()
+try:
+    arvadio.serve(
+        agent=service.graph,
+        async_loop=service.loop,
+        storage=".arvadio/async-index.db",
+        allow_regenerate=True,
+    )
+finally:
+    service.close()
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Send two messages in one chat. Expect Saved turn 2. Stop with Ctrl+C to close the worker loop.
+
+## Before deployment
+
+Keep the connection open for the full server lifetime. A short-lived asyncio.run call may close the loop before Arvadio reads the next checkpoint. Size the driver connection pool for the maximum concurrent runs.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

@@ -1,0 +1,59 @@
+# Checkpointers and stores
+
+Source: https://arvadio.github.io/memory/savers/
+
+Preserve a shift handover through a process restart using the same message reducer and a durable database.
+
+This example runs locally without a model account. Install the [SQLite extra](https://arvadio.github.io/installation/).
+
+## 1. Build with LangGraph
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+from langgraph.graph import START, MessagesState, StateGraph
+import sqlite3
+from langgraph.checkpoint.sqlite import SqliteSaver
+
+def collect(state):
+    notes = [m.text for m in state["messages"] if m.type == "human"]
+    summary = "## Shift handover\n\n" + "\n".join(f"- {n}" for n in notes)
+    return {"messages": [("assistant", summary)]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("collect", collect)
+builder.add_edge(START, "collect")
+conn = sqlite3.connect("shift.db", check_same_thread=False)
+app = builder.compile(checkpointer=SqliteSaver(conn))
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import app, conn
+
+arvadio.serve(app, db=conn, title="Shift handover", storage=".arvadio/shift.sqlite")
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Enter an update, stop the server and restart it from the same working directory. Open the original thread and add another note. Verify both updates appear.
+
+## Before deployment
+
+Use this personal mode only for a private database on your own computer. Every local browser can access all discoverable conversations. The SQLite checkpointer stores graph state. Arvadio’s index holds titles, pins and execution metadata. Cross-thread memory belongs in a separate LangGraph store.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

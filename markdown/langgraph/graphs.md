@@ -1,0 +1,66 @@
+# State graphs and messages
+
+Source: https://arvadio.github.io/langgraph/graphs/
+
+Keep a running handover for an operations team. Each message adds a note. The graph reconstructs the checklist from earlier user messages in the same thread.
+
+This example runs locally without a model account.
+
+## 1. Build with LangGraph
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+from langgraph.graph import START, MessagesState, StateGraph
+from langgraph.checkpoint.memory import InMemorySaver
+
+def collect(state):
+    notes = [m.text for m in state["messages"] if m.type == "human"]
+    summary = "## Shift handover\n\n" + "\n".join(f"- {n}" for n in notes)
+    return {"messages": [("assistant", summary)]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("collect", collect)
+builder.add_edge(START, "collect")
+app = builder.compile(checkpointer=InMemorySaver())
+```
+
+You can call the compiled graph directly. Supply a thread ID when the graph has a saver.
+
+```python
+from main import app
+result = app.invoke(
+    {"messages": [("user", "Check dock 3")]},
+    {"configurable": {"thread_id": "trial-shift"}},
+)
+print(result["messages"][-1].text)
+```
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app, title="Shift handover", placeholder="Add an update")
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Enter `Carrier pickup moved to 16:00` and then `Check dock 3`. The second response should contain both notes. Choose **New chat** to start a separate handover.
+
+## Before deployment
+
+MessagesState appends updates by ID. Return only the latest assistant message. Without a saver, the graph cannot read prior notes. InMemorySaver loses state when Python exits. Bound the number of notes or compact long histories to control checkpoint size.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)

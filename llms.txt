@@ -1,0 +1,74 @@
+# Arvadio
+
+> Arvadio is a Python chat UI for LangChain and LangGraph. These are the official guides for version 0.8.0.
+
+Use Python 3.11–3.14. Check the installed version with arvadio --version.
+Keep the workflow in main.py and import it from app.py. For an existing compiled graph named app, use:
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app, share=False)
+```
+
+Run arvadio run app.py --no-share for private development. Normal runs can open LAN and public Cloudflare links.
+For FastAPI integration, use arvadio.create_app(app). Keep model keys on the server.
+
+- [Official site](https://arvadio.github.io/)
+- [Python source](https://github.com/arvadio/arvadio)
+- [All guides in one file](https://arvadio.github.io/llms-full.txt)
+
+
+## Arvadio
+
+- [Reopen existing conversations](https://arvadio.github.io/markdown/chat-history.md): Connect an existing SQLite checkpointer without copying messages or changing thread IDs.
+- [Command line](https://arvadio.github.io/markdown/cli.md): Run a Python file with project-specific server settings.
+- [Component compatibility](https://arvadio.github.io/markdown/compatibility.md): Choose the adapter that matches the input and output of your component.
+- [How a turn works](https://arvadio.github.io/markdown/concepts.md): Follow a message from the composer to a Python function and back to the browser.
+- [Customize the chat](https://arvadio.github.io/markdown/customize.md): Customize an Arvadio chat app with welcome text, starter prompts, accent colors and a tailored message composer.
+- [Run and deploy](https://arvadio.github.io/markdown/deployment.md): Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
+- [Error reference](https://arvadio.github.io/markdown/errors.md): Match a failed chat to its server log and resolve provider, graph, database and tool failures.
+- [Project examples](https://arvadio.github.io/markdown/examples.md): Try a shipment lookup and build it locally with LangGraph.
+- [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
+- [Your first LangGraph app](https://arvadio.github.io/markdown/first-graph.md): Follow one message from START to END and return a reply.
+- [Arvadio – Python Chat UI for LangChain and LangGraph](https://arvadio.github.io/markdown/index.md): Build a streaming chat UI for LangChain and LangGraph with Arvadio. Connect Python agents, load saved conversations, upload PDFs and approve tool calls.
+- [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
+- [Choose a model provider](https://arvadio.github.io/markdown/providers.md): Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
+- [Build your first app](https://arvadio.github.io/markdown/quickstart.md): Build your first Arvadio chat app with a Python release checklist workflow. Run it locally without a model API key.
+- [Python API](https://arvadio.github.io/markdown/reference.md): Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
+- [Streaming and recovery](https://arvadio.github.io/markdown/streaming.md): Stream only the final LangGraph response in Arvadio and keep intermediate workflow messages out of chat.
+- [Test without a provider](https://arvadio.github.io/markdown/testing.md): Run the same compiled graph in your test suite and browser with deterministic answers.
+- [Troubleshooting](https://arvadio.github.io/markdown/troubleshooting.md): Diagnose Arvadio startup issues, missing conversations and interrupted replies with practical troubleshooting steps.
+- [Interrupts and human approval](https://arvadio.github.io/markdown/workflows.md): Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
+
+## LangChain
+
+- [Agents and tool calls](https://arvadio.github.io/markdown/langchain/agents.md): Give a LangChain agent an order lookup tool and display progress and replies in an Arvadio chat interface.
+- [Prompts, chains and parsers](https://arvadio.github.io/markdown/langchain/chains.md): Build a LangChain prompt pipeline that rewrites release notes for customers and connect it to Arvadio.
+- [Retries and fallbacks](https://arvadio.github.io/markdown/langchain/fallbacks.md): Add a fallback model to a LangChain support workflow and test what happens when the primary model times out.
+- [Agent middleware](https://arvadio.github.io/markdown/langchain/middleware.md): Apply LangChain middleware before a model call to remove customer identifiers from a support drafting workflow.
+- [Models and messages](https://arvadio.github.io/markdown/langchain/models.md): Connect a LangChain chat model to Arvadio and generate support email drafts from operator notes.
+- [Retrieval-augmented generation](https://arvadio.github.io/markdown/langchain/rag.md): Build a LangChain RAG app with document splitting, embeddings, vector search and a Python chat interface.
+- [Retrievers and documents](https://arvadio.github.io/markdown/langchain/retrieval.md): Retrieve handbook passages and show their sources in Arvadio using a LangChain retriever.
+- [Structured output](https://arvadio.github.io/markdown/langchain/structured-output.md): Turn a help request into structured Pydantic data and format the result as a readable support triage card.
+- [Typed tools and progress](https://arvadio.github.io/markdown/langchain/tools.md): Call a LangChain tool from a graph to look up delivery estimates and show the result in Arvadio.
+- [Ask questions about a PDF](https://arvadio.github.io/markdown/langchain/uploads.md): Receive uploaded files in main.py and run retrieval without a server file path.
+
+## LangGraph
+
+- [Dynamic routing with Command](https://arvadio.github.io/markdown/langgraph/command.md): Route billing and shipping questions with LangGraph Command and update state in the same step.
+- [Runtime context](https://arvadio.github.io/markdown/langgraph/context.md): Pass a return policy to LangGraph through runtime context and connect the workflow to Arvadio.
+- [Functional API](https://arvadio.github.io/markdown/langgraph/functional.md): Build an inventory lookup with the LangGraph Functional API and run it in an Arvadio chat window.
+- [State graphs and messages](https://arvadio.github.io/markdown/langgraph/graphs.md): Compile a LangGraph workflow with conversation memory and connect it to Arvadio for team shift handovers.
+- [Checkpoint recovery and replay](https://arvadio.github.io/markdown/langgraph/recovery.md): Replay a saved LangGraph draft step in Arvadio and learn which operations are safe to repeat.
+- [Parallel checks and routing](https://arvadio.github.io/markdown/langgraph/routing.md): Run parallel validation nodes in LangGraph and combine their findings into one product listing review.
+- [Fan-out with Send](https://arvadio.github.io/markdown/langgraph/send.md): Use LangGraph Send to check multiple inventory items in parallel and combine the results in Arvadio.
+- [Custom state and reducers](https://arvadio.github.io/markdown/langgraph/state.md): Map custom LangGraph state to Arvadio chat messages without changing your support ticket schema.
+- [Cross-thread memory](https://arvadio.github.io/markdown/langgraph/store.md): Share a glossary across LangGraph conversations while keeping thread checkpoints separate.
+- [Nested graphs](https://arvadio.github.io/markdown/langgraph/subgraphs.md): Reuse a LangGraph subgraph for compliance checks and control which messages reach the chat interface.
+
+## Memory
+
+- [Async database resources](https://arvadio.github.io/markdown/memory/async.md): Keep an asynchronous SQLite checkpointer on its own event loop while serving a LangGraph app with Arvadio.
+- [Checkpointers and stores](https://arvadio.github.io/markdown/memory/savers.md): Save LangGraph conversations across restarts with SQLite and learn how to choose a checkpointer.

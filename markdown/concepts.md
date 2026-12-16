@@ -1,0 +1,36 @@
+# How a turn works
+
+Source: https://arvadio.github.io/concepts/
+
+Follow a message from the composer to a Python function and back to the browser.
+
+## Run the example
+
+After the [quickstart](https://arvadio.github.io/quickstart/), save each guide’s app.py block and run `uv run arvadio run app.py`. Send `New   York`. The answer is `new york`.
+
+**app.py**
+
+```python
+import arvadio
+
+def normalize(prompt: str):
+    return " ".join(prompt.split()).lower()
+
+arvadio.serve(normalize, title="Text cleanup")
+```
+
+## What receives the prompt?
+
+| You pass | Default input | How the answer is selected |
+| --- | --- | --- |
+| Function or runnable | Prompt string | Text or visible message content |
+| Compiled graph or create_agent | A messages update with a HumanMessage | Public messages from the final state |
+| Graph with a custom schema | Your input_mapper result | Ordered pairs from history_mapper |
+
+A thread identifies a conversation. One turn creates a run within that thread. The client subscribes to server-sent events, then reloads the final transcript. Closing the tab disconnects that subscription. The running Python worker can still finish.
+
+The sidebar stores conversation metadata. A function receives just the latest prompt. For multi-turn reasoning, give your graph a checkpointer and a reducer that appends messages.
+
+## Next steps
+
+[Choose a saver](https://arvadio.github.io/memory/savers/) or [connect a chain](https://arvadio.github.io/langchain/chains/).

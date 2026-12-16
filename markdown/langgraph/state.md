@@ -1,0 +1,91 @@
+# Custom state and reducers
+
+Source: https://arvadio.github.io/langgraph/state/
+
+Route help desk tickets without changing an existing state schema. The workflow stores two lists. Arvadio adapts them into a transcript.
+
+This example runs locally without a model account.
+
+## 1. Build with LangGraph
+
+Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+
+**main.py**
+
+```python
+"""Adapt a business workflow with its own state fields."""
+
+import operator
+from typing import Annotated, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import START, StateGraph
+
+
+
+class Ticket(TypedDict):
+    requests: Annotated[list[str], operator.add]
+    results: Annotated[list[str], operator.add]
+
+
+def classify(state):
+    text = state["requests"][-1].lower()
+    return {"results": ["Billing" if "invoice" in text else "Support"]}
+
+
+def to_state(prompt):
+    return {"requests": [prompt]}
+
+
+def history(state):
+    rows = []
+    for index, question in enumerate(state.get("requests", [])):
+        rows.append(("user", question))
+        if index < len(state.get("results", [])):
+            rows.append(("assistant", state["results"][index]))
+    return rows
+
+
+def build():
+    return (
+        StateGraph(Ticket)
+        .add_node("classify", classify)
+        .add_edge(START, "classify")
+        .compile(checkpointer=InMemorySaver())
+    )
+```
+
+
+
+## 2. Connect Arvadio
+
+Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+
+**app.py**
+
+```python
+import arvadio
+from main import build, to_state, history
+
+arvadio.serve(
+    agent=build(),
+    input_mapper=to_state,
+    history_mapper=history,
+    stream=False,
+    title="Ticket routing",
+)
+```
+
+## 3. Check the result
+
+```bash
+uv run arvadio run app.py
+```
+
+Enter `Please correct my invoice`, then `My parcel is missing`. Expect Billing followed by Support.
+
+## Before deployment
+
+A reducer appends each new request and classification. The history mapper handles an unmatched question while the graph is paused. Return only public user and assistant rows. Turn off live streaming if intermediate model output includes private routing details.
+
+[Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
