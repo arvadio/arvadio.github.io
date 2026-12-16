@@ -25,11 +25,11 @@ uv add arvadio
 
 [Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
 
-The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
+The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.10.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
 ## Choose your next step
 
-[Try an interactive calculator](https://arvadio.github.io/interactive/) · Source preview
+[Try an interactive calculator](https://arvadio.github.io/interactive/)
 
 [Existing Python project](https://arvadio.github.io/reference/) · [Production and login](https://arvadio.github.io/production/) · [Client delivery](https://arvadio.github.io/clients/) · [Status and migration](https://arvadio.github.io/versions/)
 
@@ -94,6 +94,6 @@ Give your assistant the [documentation index](https://arvadio.github.io/llms.txt
 ```text
 Use Arvadio from https://pypi.org/project/arvadio/.
 Read https://arvadio.github.io/llms.txt and check my installed version.
-For 0.9.0, use https://arvadio.github.io/releases/0.9.0/signatures.md.
+For 0.10.0, use https://arvadio.github.io/releases/0.10.0/signatures.md.
 Connect my existing Python workflow in app.py and show how to run it locally.
 ```

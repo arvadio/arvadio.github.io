@@ -1,29 +1,28 @@
 # Arvadio
 
-> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.9.0.
+> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.10.0.
 
 ## Install and verify
 
 - [Official PyPI package](https://pypi.org/project/arvadio/)
 - [Live release metadata](https://pypi.org/pypi/arvadio/json)
-- [Release 0.9.0](https://pypi.org/project/arvadio/0.9.0/)
+- [Release 0.10.0](https://pypi.org/project/arvadio/0.10.0/)
 - [Installation](https://arvadio.github.io/markdown/installation.md)
 - [Runnable offline quickstart](https://arvadio.github.io/markdown/quickstart.md)
 
 Use Python 3.11–3.14. Install with pip install arvadio or uv add arvadio.
 Check the installed version with arvadio --version. The import is arvadio.
 The PyPI wheel includes the React UI and FastAPI server. Node.js is unnecessary.
-The repository main branch includes unreleased features. PostgreSQL worker coordination,
-generative UI and the new agent adapters require a source build and are absent from 0.9.0.
+Arvadio 0.10.0 includes PostgreSQL worker coordination, generative UI and agent adapters.
 
-- [PyPI 0.9.0 Python signatures and defaults](https://arvadio.github.io/releases/0.9.0/signatures.md)
-- [PyPI 0.9.0 OpenAPI contract](https://arvadio.github.io/releases/0.9.0/openapi.json)
+- [PyPI 0.10.0 Python signatures and defaults](https://arvadio.github.io/releases/0.10.0/signatures.md)
+- [PyPI 0.10.0 OpenAPI contract](https://arvadio.github.io/releases/0.10.0/openapi.json)
 - [Development branch signatures including generative_ui, ui_model, get_tools and invoke_ui](https://arvadio.github.io/signatures.md)
 - [LangGraph UI binding and fallback](https://arvadio.github.io/markdown/first-graph.md)
 - [Configuration and runtime errors](https://arvadio.github.io/markdown/errors.md)
 
-For interactive UI install from GitHub main in a separate environment:
-python -m pip install -U "arvadio @ git+https://github.com/arvadio/arvadio.git@main"
+For interactive UI install the PyPI release:
+python -m pip install -U "arvadio==0.10.0"
 Use arvadio.invoke_ui(llm, state["messages"], mode="components") inside the graph.
 Pass the entire AIMessage through state and serve the graph with generative_ui="components".
 The separate ui_model is optional. For manual binding use llm.bind_tools(arvadio.get_tools(mode="full")) and match the server mode.
@@ -89,7 +88,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Build a support desk with approvals](https://arvadio.github.io/markdown/support-desk.md): Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.
 - [Test without a provider](https://arvadio.github.io/markdown/testing.md): Run the same compiled graph in your test suite and browser with deterministic answers.
 - [Troubleshooting](https://arvadio.github.io/markdown/troubleshooting.md): Diagnose Arvadio startup issues, missing conversations and interrupted replies with practical troubleshooting steps.
-- [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare Arvadio 0.8.0 and 0.9.0 and migrate sharing and persistence.
+- [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare Arvadio releases through 0.10.0 and migrate sharing and persistence.
 - [Interrupts and human approval](https://arvadio.github.io/markdown/workflows.md): Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
 
 ## LangChain

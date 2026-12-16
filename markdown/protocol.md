@@ -4,7 +4,7 @@ Source: https://arvadio.github.io/protocol/
 
 Use the Arvadio HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
 
-**Protocol 1 · 0.9.0**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
+**Protocol 1 · 0.10.0**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
 
 **app.py**
 
@@ -51,7 +51,7 @@ Missing authentication returns 401, policy denial 403, unavailable threads 404, 
 
 Production checks the run's model-call, token and tool limits before starting another instrumented call. The token limit depends on previous provider reports. It does not truncate an active generation. Bound provider output separately. Callbacks do not cover arbitrary Python functions or replace authorization in the application. Require `tool:<name>` permission for LangChain tools and validate arguments at the business service.
 
-## Interactive response extension · source preview
+## Interactive response extension
 
 [Try a model-selected component](https://arvadio.github.io/interactive/). The bundled browser sends `X-Arvadio-UI: 1.0` alongside `X-Arvadio: 1`. The restricted motion renderer additionally declares `X-Arvadio-Sandbox: motion-v1`. These headers advertise renderer support and confer no access rights.
 
