@@ -7,6 +7,10 @@
 - [Official PyPI package](https://pypi.org/project/arvadio/)
 - [Live release metadata](https://pypi.org/pypi/arvadio/json)
 - [Release 0.10.1](https://pypi.org/project/arvadio/0.10.1/)
+- [Shipment lookup with LangGraph](https://arvadio.github.io/markdown/examples.md)
+- [SQLite refund approval and resumption](https://arvadio.github.io/markdown/support-desk.md)
+- [Interactive finance dashboard](https://arvadio.github.io/markdown/meridian.md)
+- [Two-hour synthetic load test and limitations](https://arvadio.github.io/markdown/operations.md)
 - [Installation](https://arvadio.github.io/markdown/installation.md)
 - [Runnable offline quickstart](https://arvadio.github.io/markdown/quickstart.md)
 
@@ -1072,7 +1076,13 @@ Include the error code, run ID, Arvadio and Python versions, and a small example
 
 Source: https://arvadio.github.io/examples/
 
-Build a revenue dashboard, loan calculator and order lookup with Python and LangGraph.
+Run three Python projects with LangGraph and Arvadio. Look up orders, pause for refund approval and explore revenue with a filterable chart.
+
+## Customer support · Review a duplicate charge
+
+[Build the local support desk](https://arvadio.github.io/support-desk/) and enter “a $12 refund for duplicate shipping on order A104”. The graph waits for a decision. Choose **Reject** and submit to see **Declined**. Try the same request again and restart the server before deciding to test checkpoint recovery.
+
+![Order review paused for an approval in the local SQLite example](https://arvadio.github.io/review-chat.png)
 
 ## Meridian · Interactive finance workspace
 
@@ -1087,6 +1097,10 @@ A support team needs a reliable answer to “Where is my order?” This workflow
 Pick an ID below. This browser preview uses fixed sample records. Choose **Z999** to see how a missing order is handled.
 
 
+
+The preview above uses local sample records. Here is the same catalog in the running Python app.
+
+![Dispatch answering questions about A104, B225 and C310](https://arvadio.github.io/dispatch-chat.png)
 
 [Download both Python files and setup instructions](https://arvadio.github.io/dispatch.zip)
 
@@ -1418,7 +1432,16 @@ With manual binding, a provider can reject the request before your node returns 
 
 Source: https://arvadio.github.io/
 
-Arvadio turns Python functions, LangChain agents and LangGraph workflows into chat apps with streaming replies, saved conversations and human approvals.
+Build chat apps in Python with Arvadio, LangChain and LangGraph. Try order tracking, human approval and interactive finance examples with a bundled React UI.
+
+Two-hour load test
+  26,058 conversations
+  130,290 requests
+  0 recorded failures
+  590 ms request p95
+
+
+32 simulated users on one host with synthetic replies. Complete streaming responses took 1.5 seconds at p95. [See the setup, earlier failures and recovery results](https://arvadio.github.io/operations/#postgresql-load-and-recovery-exercise).
 
 ## Install Arvadio
 
@@ -1443,11 +1466,39 @@ uv add arvadio
 
 The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.10.1 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
-## Explore an interactive answer
+## See what you can build
+
+These screenshots come from local Arvadio apps running on sample data. Pick a workflow to see its Python code.
+
+
+
+
+### Dispatch · Answer from a record
+
+[Run Dispatch](https://arvadio.github.io/examples/#dispatch--order-tracking) and ask “Where is B225?” The graph finds the order ID and returns the carrier update. Try Z999 to see how it handles an unknown shipment.
+
+[![Dispatch returning three different shipment statuses in one chat](https://arvadio.github.io/dispatch-chat.png)](https://arvadio.github.io/dispatch-chat.png)
+
+
+
+
+### Order review · Wait for a person
+
+[Build the refund workflow](https://arvadio.github.io/support-desk/) and submit a duplicate shipping charge for review. Restart while the decision is pending, reopen the thread and choose Reject. The local example records the decision without moving money.
+
+[![A support reviewer choosing whether to approve a twelve dollar shipping refund](https://arvadio.github.io/review-chat.png)](https://arvadio.github.io/review-chat.png)
+
+
+
+
+### Meridian · Explore the numbers
 
 [Run Meridian locally](https://arvadio.github.io/meridian/) to chart a year of sales, filter the table and compare loan terms. The sample works offline after installation.
 
-![Meridian showing a monthly chart and three key figures](https://arvadio.github.io/meridian.png)
+[![Meridian showing a monthly chart and three key figures](https://arvadio.github.io/meridian.png)](https://arvadio.github.io/meridian.png)
+
+
+
 
 ## Choose your next step
 
@@ -4429,6 +4480,8 @@ Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. T
 Human message → review node → checkpoint holds pending question
 Restart → load same thread → decision → review reruns → assistant reply
 ```
+
+![A pending shipping refund in the local Order review app](https://arvadio.github.io/review-chat.png)
 
 LangGraph re-enters the node when you resume. Put irreversible operations after the interrupt and use a business key. This local demo has no identity check and performs no refund.
 

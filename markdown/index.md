@@ -2,7 +2,16 @@
 
 Source: https://arvadio.github.io/
 
-Arvadio turns Python functions, LangChain agents and LangGraph workflows into chat apps with streaming replies, saved conversations and human approvals.
+Build chat apps in Python with Arvadio, LangChain and LangGraph. Try order tracking, human approval and interactive finance examples with a bundled React UI.
+
+Two-hour load test
+  26,058 conversations
+  130,290 requests
+  0 recorded failures
+  590 ms request p95
+
+
+32 simulated users on one host with synthetic replies. Complete streaming responses took 1.5 seconds at p95. [See the setup, earlier failures and recovery results](https://arvadio.github.io/operations/#postgresql-load-and-recovery-exercise).
 
 ## Install Arvadio
 
@@ -27,11 +36,39 @@ uv add arvadio
 
 The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.10.1 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
-## Explore an interactive answer
+## See what you can build
+
+These screenshots come from local Arvadio apps running on sample data. Pick a workflow to see its Python code.
+
+
+
+
+### Dispatch · Answer from a record
+
+[Run Dispatch](https://arvadio.github.io/examples/#dispatch--order-tracking) and ask “Where is B225?” The graph finds the order ID and returns the carrier update. Try Z999 to see how it handles an unknown shipment.
+
+[![Dispatch returning three different shipment statuses in one chat](https://arvadio.github.io/dispatch-chat.png)](https://arvadio.github.io/dispatch-chat.png)
+
+
+
+
+### Order review · Wait for a person
+
+[Build the refund workflow](https://arvadio.github.io/support-desk/) and submit a duplicate shipping charge for review. Restart while the decision is pending, reopen the thread and choose Reject. The local example records the decision without moving money.
+
+[![A support reviewer choosing whether to approve a twelve dollar shipping refund](https://arvadio.github.io/review-chat.png)](https://arvadio.github.io/review-chat.png)
+
+
+
+
+### Meridian · Explore the numbers
 
 [Run Meridian locally](https://arvadio.github.io/meridian/) to chart a year of sales, filter the table and compare loan terms. The sample works offline after installation.
 
-![Meridian showing a monthly chart and three key figures](https://arvadio.github.io/meridian.png)
+[![Meridian showing a monthly chart and three key figures](https://arvadio.github.io/meridian.png)](https://arvadio.github.io/meridian.png)
+
+
+
 
 ## Choose your next step
 

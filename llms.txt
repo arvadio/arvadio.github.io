@@ -7,6 +7,10 @@
 - [Official PyPI package](https://pypi.org/project/arvadio/)
 - [Live release metadata](https://pypi.org/pypi/arvadio/json)
 - [Release 0.10.1](https://pypi.org/project/arvadio/0.10.1/)
+- [Shipment lookup with LangGraph](https://arvadio.github.io/markdown/examples.md)
+- [SQLite refund approval and resumption](https://arvadio.github.io/markdown/support-desk.md)
+- [Interactive finance dashboard](https://arvadio.github.io/markdown/meridian.md)
+- [Two-hour synthetic load test and limitations](https://arvadio.github.io/markdown/operations.md)
 - [Installation](https://arvadio.github.io/markdown/installation.md)
 - [Runnable offline quickstart](https://arvadio.github.io/markdown/quickstart.md)
 
@@ -72,10 +76,10 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Run and deploy](https://arvadio.github.io/markdown/deployment.md): Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
 - [PostgreSQL workers and failover](https://arvadio.github.io/markdown/distributed.md): Run stateless API replicas and PostgreSQL workers, choose a retry policy and test recovery under load.
 - [Error reference](https://arvadio.github.io/markdown/errors.md): Match a failed chat to its server log and resolve provider, graph, database and tool failures.
-- [Project examples](https://arvadio.github.io/markdown/examples.md): Build a revenue dashboard, loan calculator and order lookup with Python and LangGraph.
+- [Project examples](https://arvadio.github.io/markdown/examples.md): Run three Python projects with LangGraph and Arvadio. Look up orders, pause for refund approval and explore revenue with a filterable chart.
 - [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
 - [Your first LangGraph app](https://arvadio.github.io/markdown/first-graph.md): Follow one message from START to END and return a reply.
-- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): Arvadio turns Python functions, LangChain agents and LangGraph workflows into chat apps with streaming replies, saved conversations and human approvals.
+- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): Build chat apps in Python with Arvadio, LangChain and LangGraph. Try order tracking, human approval and interactive finance examples with a bundled React UI.
 - [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
 - [Interactive responses](https://arvadio.github.io/markdown/interactive.md): Let a chat model choose an editable loan estimate, form, chart or table. Try an offline calculator and learn how permissions and saved values work.
 - [Build a finance dashboard with LangGraph](https://arvadio.github.io/markdown/meridian.md): Run an offline Python chat dashboard with an interactive revenue chart, a searchable table and two calculators. Then connect your own LangChain model.

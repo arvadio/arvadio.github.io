@@ -2,7 +2,13 @@
 
 Source: https://arvadio.github.io/examples/
 
-Build a revenue dashboard, loan calculator and order lookup with Python and LangGraph.
+Run three Python projects with LangGraph and Arvadio. Look up orders, pause for refund approval and explore revenue with a filterable chart.
+
+## Customer support · Review a duplicate charge
+
+[Build the local support desk](https://arvadio.github.io/support-desk/) and enter “a $12 refund for duplicate shipping on order A104”. The graph waits for a decision. Choose **Reject** and submit to see **Declined**. Try the same request again and restart the server before deciding to test checkpoint recovery.
+
+![Order review paused for an approval in the local SQLite example](https://arvadio.github.io/review-chat.png)
 
 ## Meridian · Interactive finance workspace
 
@@ -17,6 +23,10 @@ A support team needs a reliable answer to “Where is my order?” This workflow
 Pick an ID below. This browser preview uses fixed sample records. Choose **Z999** to see how a missing order is handled.
 
 
+
+The preview above uses local sample records. Here is the same catalog in the running Python app.
+
+![Dispatch answering questions about A104, B225 and C310](https://arvadio.github.io/dispatch-chat.png)
 
 [Download both Python files and setup instructions](https://arvadio.github.io/dispatch.zip)
 

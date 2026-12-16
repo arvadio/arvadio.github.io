@@ -46,6 +46,8 @@ Human message → review node → checkpoint holds pending question
 Restart → load same thread → decision → review reruns → assistant reply
 ```
 
+![A pending shipping refund in the local Order review app](https://arvadio.github.io/review-chat.png)
+
 LangGraph re-enters the node when you resume. Put irreversible operations after the interrupt and use a business key. This local demo has no identity check and performs no refund.
 
 ## Exercise the mounted project
