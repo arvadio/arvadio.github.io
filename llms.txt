@@ -1,6 +1,6 @@
 # Arvadio
 
-> Arvadio is a Python chat UI for LangChain and LangGraph. These are the official guides for version 0.8.0.
+> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. These are the official guides for version 0.8.0.
 
 Use Python 3.11–3.14. Check the installed version with arvadio --version.
 Keep the workflow in main.py and import it from app.py. For an existing compiled graph named app, use:
@@ -32,7 +32,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Project examples](https://arvadio.github.io/markdown/examples.md): Try a shipment lookup and build it locally with LangGraph.
 - [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
 - [Your first LangGraph app](https://arvadio.github.io/markdown/first-graph.md): Follow one message from START to END and return a reply.
-- [Arvadio – Python Chat UI for LangChain and LangGraph](https://arvadio.github.io/markdown/index.md): Build a streaming chat UI for LangChain and LangGraph with Arvadio. Connect Python agents, load saved conversations, upload PDFs and approve tool calls.
+- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): A Python framework for conversational AI with LangChain and LangGraph. Connect your workflows to a React interface and stream responses with FastAPI.
 - [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
 - [Choose a model provider](https://arvadio.github.io/markdown/providers.md): Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
 - [Build your first app](https://arvadio.github.io/markdown/quickstart.md): Build your first Arvadio chat app with a Python release checklist workflow. Run it locally without a model API key.

@@ -1,4 +1,4 @@
-# Arvadio – Python Chat UI for LangChain and LangGraph
+# Arvadio - Build beyond the prototype.
 
 Source: https://arvadio.github.io/
 
