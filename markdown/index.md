@@ -38,7 +38,12 @@ The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the Re
 
 ## See what you can build
 
-Watch three conversations recorded in the bundled chat client. [Download all three Python apps](https://arvadio.github.io/conversations.zip) and extract the ZIP. Each runs offline after installation with fixed sample data and no API key.
+Explore the chat interface before and after the first message. [Download all three Python apps](https://arvadio.github.io/conversations.zip) and extract the ZIP. Each runs offline after installation with fixed sample data and no API key.
+
+
+
+
+[The empty Pulse chat with a conversation sidebar, message box, attachment control and a suggested question.](https://arvadio.github.io/new-chat.png)
 
 
 
