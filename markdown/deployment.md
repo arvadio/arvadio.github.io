@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/deployment/
 
+Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
+
 **Local development only.** Before exposing any service read [single-host deployment](https://arvadio.github.io/production/), [coordination limits](https://arvadio.github.io/distributed/) and [operations](https://arvadio.github.io/operations/).
 
 For a single local process, run `uv run python app.py` and visit http://127.0.0.1:8800. Send a message to check that your server and browser can communicate.

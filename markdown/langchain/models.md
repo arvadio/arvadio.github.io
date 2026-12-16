@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/models/
 
+Connect a LangChain chat model to Arvadio and generate support email drafts from operator notes.
+
 A support operator needs a second draft of an email. The model receives the operator’s notes and a fixed instruction to preserve facts and avoid commitments.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.

@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/protocol/
 
+Use the Arvadio HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
+
 **Protocol 1 · 0.9.0**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
 
 **app.py**

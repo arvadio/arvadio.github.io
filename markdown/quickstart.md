@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/quickstart/
 
+Run a local order lookup in one Python file, test it in the browser and connect an existing LangChain or LangGraph workflow.
+
 Build a chat that answers “Where is my order?” from two sample records. You'll see exactly what passes from the chat box to your function and back. No model account, API key or Node installation is needed.
 
 ## 1. Install Arvadio

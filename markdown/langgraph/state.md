@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/state/
 
+Map custom LangGraph state to Arvadio chat messages without changing your support ticket schema.
+
 Route help desk tickets without changing an existing state schema. The workflow stores two lists. Arvadio adapts them into a transcript.
 
 This example runs locally without a model account.

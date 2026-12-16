@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/uploads/
 
+Receive uploaded files in main.py and run retrieval without a server file path.
+
 A customer attaches a returns policy and asks “Can I return an unopened item after 20 days?” Your Python code reads the uploaded bytes, finds relevant passages and sends them to your model. Arvadio handles the browser upload. There is no filename to edit between requests.
 
 [Download the project files](https://arvadio.github.io/pdf-reader.zip) or create them below.

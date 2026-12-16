@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/send/
 
+Use LangGraph Send to check multiple inventory items in parallel and combine the results in Arvadio.
+
 Check an arbitrary list of SKUs in parallel. Each worker sees one SKU and returns a single record for the reducer.
 
 This example runs locally without a model account.

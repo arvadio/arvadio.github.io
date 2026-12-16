@@ -4,6 +4,8 @@ Source: https://arvadio.github.io/concepts/
 
 Follow a message from the composer to a Python function and back to the browser.
 
+Follow a message from the composer to a Python function and back to the browser.
+
 ## Run the example
 
 Save the following function in `app.py`. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `New   York`. The answer is `new york`.

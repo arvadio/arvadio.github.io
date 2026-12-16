@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/workflows/
 
+Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
+
 An editor checks a proposed publication before assigning an edition number. Both decisions are saved in the same graph run.
 
 This example runs locally without a model account.

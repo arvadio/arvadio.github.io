@@ -2,13 +2,15 @@
 
 Source: https://arvadio.github.io/interactive/
 
+Let a chat model choose an editable loan estimate, form, chart or table. Try an offline calculator and learn how permissions and saved values work.
+
 **Source preview.** These options are available on [GitHub main](https://github.com/arvadio/arvadio), after the 0.9.0 release. The published 0.9.0 wheel doesn't accept `generative_ui`. Use a separate environment to try the preview.
 
 ## Try a calculation
 
 Change the term to one year. A $12,000 loan at zero interest should cost $1,000 a month. This page runs the same calculation as the chat client. The preview uses sample values and sends nothing to a provider. It excludes fees, insurance and taxes.
 
-<LoanDemo/>
+
 
 ## Run the offline demo
 

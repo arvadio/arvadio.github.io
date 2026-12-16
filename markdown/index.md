@@ -2,28 +2,30 @@
 
 Source: https://arvadio.github.io/
 
+Arvadio turns Python functions, LangChain agents and LangGraph workflows into chat apps with streaming replies, saved conversations and human approvals.
+
 ## Install Arvadio
 
-<Tabs syncKey="package-manager">
-<TabItem label="pip">
+
+
 
 ```bash
 pip install arvadio
 ```
 
-</TabItem>
-<TabItem label="uv">
+
+
 
 ```bash
 uv add arvadio
 ```
 
-</TabItem>
-</Tabs>
+
+
 
 [Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
 
-Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
+The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
 ## Choose your next step
 
@@ -87,4 +89,11 @@ Choose based on what you want to build and which parts of the interface you want
 
 ## Use Arvadio with an AI coding assistant
 
-Give your assistant the [documentation index](https://arvadio.github.io/llms.txt) to find relevant guides or the [complete Markdown documentation](https://arvadio.github.io/llms-full.txt) for offline use. Ask it to check the [Python API](https://arvadio.github.io/reference/) against your installed version before generating code.
+Give your assistant the [documentation index](https://arvadio.github.io/llms.txt) to find relevant guides or the [complete Markdown documentation](https://arvadio.github.io/llms-full.txt) for offline use. For a project installed from PyPI, use this prompt.
+
+```text
+Use Arvadio from https://pypi.org/project/arvadio/.
+Read https://arvadio.github.io/llms.txt and check my installed version.
+For 0.9.0, use https://arvadio.github.io/releases/0.9.0/signatures.md.
+Connect my existing Python workflow in app.py and show how to run it locally.
+```

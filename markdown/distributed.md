@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/distributed/
 
+Run stateless API replicas and PostgreSQL workers, choose a retry policy and test recovery under load.
+
 Use SQLite for a single host. For multiple application hosts, the source build adds PostgreSQL coordination. A LangGraph saver stores graph state separately. The examples below distinguish the two deployment modes.
 
 ## Observe disconnect and stop

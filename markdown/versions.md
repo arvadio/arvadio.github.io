@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/versions/
 
+Compare Arvadio 0.8.0 and 0.9.0 and migrate sharing and persistence.
+
 | Channel | Installation | Behavior |
 | --- | --- | --- |
 | [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |

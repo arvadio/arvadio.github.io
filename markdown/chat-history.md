@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/chat-history/
 
+Connect an existing SQLite checkpointer without copying messages or changing thread IDs.
+
 If your application already exports `app` and `conn`, skip to step 2. Run from the original working directory. Opening a relative SQLite path from a different folder can create an empty database.
 
 :::caution[Personal databases only]

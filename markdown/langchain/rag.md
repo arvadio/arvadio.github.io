@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/rag/
 
+Build a LangChain RAG app with document splitting, embeddings, vector search and a Python chat interface.
+
 Read a local policy file, split it into sections, rank the sections with embeddings and answer using the best matches. The index lives in memory for this small project.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server. Install `uv add langchain-text-splitters numpy`. Select an embedding integration separately, for example `EMBEDDING_MODEL=openai:text-embedding-3-small` with langchain-openai installed. Create a text file next to main.py.

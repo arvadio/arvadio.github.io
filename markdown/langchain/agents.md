@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/agents/
 
+Give a LangChain agent an order lookup tool and display progress and replies in an Arvadio chat interface.
+
 Build a fulfillment assistant that looks up an order before answering. LangChain selects the tool, LangGraph retains context, and Arvadio shows the exchange and tool activity.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.

@@ -4,6 +4,8 @@ Source: https://arvadio.github.io/testing/
 
 Run the same compiled graph in your test suite and browser with deterministic answers.
 
+Run the same compiled graph in your test suite and browser with deterministic answers.
+
 ## Run the example
 
 Save both files in one folder. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Any question should produce **Ready.**

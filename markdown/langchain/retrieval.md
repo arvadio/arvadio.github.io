@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/retrieval/
 
+Retrieve handbook passages and show their sources in Arvadio using a LangChain retriever.
+
 Provide searchable handbook excerpts with their source names. The same display function accepts documents from an existing vector-store retriever.
 
 This example runs locally without a model account.

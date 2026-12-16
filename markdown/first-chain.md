@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/first-chain/
 
+Learn how a prompt, a model and an output parser work together.
+
 Build a one-sentence translator. Start with a fixed answer so you can see exactly what goes into the model and what comes out. You only need [Arvadio installed](https://arvadio.github.io/installation/). No provider account is required.
 
 ## 1. Put three steps in a chain

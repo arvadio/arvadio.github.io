@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/memory/savers/
 
+Save LangGraph conversations across restarts with SQLite and learn how to choose a checkpointer.
+
 Preserve a shift handover through a process restart using the same message reducer and a durable database.
 
 This example runs locally without a model account. Install the [SQLite extra](https://arvadio.github.io/installation/).

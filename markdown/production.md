@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/production/
 
+Connect a FastAPI service to an identity provider, protect a mounted chat app and verify storage and readiness.
+
 **Arvadio 0.9.0 · single host.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
 
 ## Choose a profile

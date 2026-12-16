@@ -4,6 +4,8 @@ Source: https://arvadio.github.io/cli/
 
 Run a Python file with project-specific server settings.
 
+Run a Python file with project-specific server settings.
+
 ## Run the example
 
 From the project directory, run `uv run arvadio run app.py --no-share --port 8700 --no-browser` and open http://127.0.0.1:8700.

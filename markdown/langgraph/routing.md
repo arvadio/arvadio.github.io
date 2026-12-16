@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/routing/
 
+Run parallel validation nodes in LangGraph and combine their findings into one product listing review.
+
 Check a product listing for two independent requirements. Parallel nodes evaluate length and delivery information. A join node collects both findings before deciding whether a listing needs edits.
 
 This example runs locally without a model account.

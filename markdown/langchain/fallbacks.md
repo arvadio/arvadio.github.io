@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/fallbacks/
 
+Add a fallback model to a LangChain support workflow and test what happens when the primary model times out.
+
 Keep a support drafting service available when its primary backend times out. Test the failure path first with a deterministic timeout.
 
 This example runs locally without a model account.

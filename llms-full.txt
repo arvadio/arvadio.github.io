@@ -1,8 +1,42 @@
 # Arvadio
 
-> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. These are the official guides for version 0.9.0.
+> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.9.0.
 
-Use Python 3.11–3.14. Check the installed version with arvadio --version.
+## Install and verify
+
+- [Official PyPI package](https://pypi.org/project/arvadio/)
+- [Live release metadata](https://pypi.org/pypi/arvadio/json)
+- [Release 0.9.0](https://pypi.org/project/arvadio/0.9.0/)
+- [Installation](https://arvadio.github.io/markdown/installation.md)
+- [Runnable offline quickstart](https://arvadio.github.io/markdown/quickstart.md)
+
+Use Python 3.11–3.14. Install with pip install arvadio or uv add arvadio.
+Check the installed version with arvadio --version. The import is arvadio.
+The PyPI wheel includes the React UI and FastAPI server. Node.js is unnecessary.
+The repository main branch includes unreleased features. PostgreSQL worker coordination,
+generative UI and the new agent adapters require a source build and are absent from 0.9.0.
+
+- [PyPI 0.9.0 Python signatures and defaults](https://arvadio.github.io/releases/0.9.0/signatures.md)
+- [PyPI 0.9.0 OpenAPI contract](https://arvadio.github.io/releases/0.9.0/openapi.json)
+- [Development branch signatures](https://arvadio.github.io/signatures.md)
+
+## Start a local app without an API key
+
+Save as app.py and run arvadio run app.py --no-share.
+
+```python
+import arvadio
+
+def track(message: str) -> str:
+    orders = {"A104": "Packed", "B225": "In transit"}
+    return orders.get(message.strip().upper(), "Check the order ID.")
+
+arvadio.serve(track, title="Dispatch", share=False)
+```
+
+## Connect a LangGraph workflow
+
+
 Keep the workflow in main.py and import it from app.py. For an existing compiled graph named app, use:
 
 ```python
@@ -21,9 +55,143 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 
 ---
 
+# Arvadio 0.9.0 · Python signatures
+
+## arvadio.create_app
+
+Build an ASGI app around a compiled graph or runnable.
+
+```python
+create_app(
+    agent: Any,
+    *,
+    production: arvadio.policy.Production | None = None,
+    brand: str = 'Arvadio',
+    logo: str = './logo.png',
+    title: str = 'Arvadio',
+    db: Any = None,
+    history: str = 'auto',
+    thread_ids: collections.abc.Callable[[], collections.abc.Iterable[str]] | None = None,
+    accent: str = '#af92ff',
+    placeholder: str = 'Ask anything',
+    suggestions: list[str] | None = None,
+    description: str | None = None,
+    stream: bool = True,
+    stream_nodes: list[str] | None = None,
+    threads: bool = True,
+    title_model: Any = None,
+    agent_names: dict[str, str] | None = None,
+    show_tool_details: bool = False,
+    redact: collections.abc.Callable[[str], str] | None = None,
+    storage: str | os.PathLike | None = None,
+    debug: bool = False,
+    max_chars: int = 16000,
+    max_active: int = 3,
+    requests_per_minute: int = 30,
+    allow_regenerate: bool = False,
+    async_loop: asyncio.events.AbstractEventLoop | None = None,
+    max_workers: int = 32,
+    file_mapper: collections.abc.Callable[[str, tuple[arvadio.UploadedFile, ...]], typing.Any] | None = None,
+    input_mapper: collections.abc.Callable[[str], typing.Any] | None = None,
+    output_mapper: collections.abc.Callable[[typing.Any], str] | None = None,
+    context: Any = None,
+    history_mapper: collections.abc.Callable[[typing.Any], list[tuple[str, str]]] | None = None,
+)
+```
+
+## arvadio.serve
+
+Run the packaged chat application. See create_app for chat options.
+
+```python
+serve(
+    agent: Any,
+    *,
+    host=None,
+    port=None,
+    open_browser=None,
+    share: bool | None = None,
+    **options,
+)
+```
+
+## arvadio.Production
+
+Explicit fail-closed profile for a TLS-terminated ASGI service.
+
+```python
+Production(
+    authenticate: 'Callable[[Request], Principal | None]',
+    authorize: 'Callable[[Principal, str], bool]',
+    graph_version: 'str',
+    timeout_seconds: 'int' = 300,
+    approval_seconds: 'int' = 900,
+    tenant_limit: 'int' = 8,
+    recursion_limit: 'int' = 25,
+    max_tools: 'int' = 16,
+    max_model_calls: 'int' = 16,
+    max_tokens: 'int' = 32000,
+    scan: 'Callable[[Principal, UploadedFile], bool] | None' = None,
+    ready: 'Callable[[], bool] | None' = None,
+    observe: 'Callable[[dict], None] | None' = None,
+    purge: 'Callable[[Principal, str], None] | None' = None,
+)
+```
+
+## arvadio.Principal
+
+Principal(tenant: 'str', subject: 'str', roles: 'frozenset[str]' = frozenset())
+
+```python
+Principal(
+    tenant: 'str',
+    subject: 'str',
+    roles: 'frozenset[str]' = frozenset(),
+)
+```
+
+## arvadio.UploadedFile
+
+UploadedFile(name: str, content_type: str, data: bytes)
+
+```python
+UploadedFile(
+    name: str,
+    content_type: str,
+    data: bytes,
+)
+```
+
+## arvadio.current_principal
+
+Available inside authenticated requests, workflow nodes and tools.
+
+```python
+current_principal(
+)
+```
+
+## arvadio.oidc_identity
+
+Verify RS256 access tokens using a fixed issuer, audience and JWKS endpoint.
+
+```python
+oidc_identity(
+    issuer: 'str',
+    audience: 'str',
+    jwks_url: 'str',
+    *,
+    tenant_claim: 'str' = 'tenant_id',
+)
+```
+
+---
+
 # Reopen existing conversations
 
 Source: https://arvadio.github.io/chat-history/
+
+Connect an existing SQLite checkpointer without copying messages or changing thread IDs.
 
 If your application already exports `app` and `conn`, skip to step 2. Run from the original working directory. Opening a relative SQLite path from a different folder can create an empty database.
 
@@ -103,6 +271,8 @@ Source: https://arvadio.github.io/cli/
 
 Run a Python file with project-specific server settings.
 
+Run a Python file with project-specific server settings.
+
 ## Run the example
 
 From the project directory, run `uv run arvadio run app.py --no-share --port 8700 --no-browser` and open http://127.0.0.1:8700.
@@ -173,6 +343,8 @@ The launcher reads the `[server]` section in `arvadio.toml` beside the script. I
 
 Source: https://arvadio.github.io/clients/
 
+Plan client ownership, license obligations, branding, costs, maintenance, data portability and handover.
+
 ## Before the quote
 
 Define the audience, permitted actions, identity provider, data region, retention, escalation owner and recovery objectives. Choose a separate deployment and storage volume for each unrelated customer. Check the [release gates](https://arvadio.github.io/production/) before promising capacity.
@@ -213,6 +385,8 @@ For recurring invoices, [export run usage](https://arvadio.github.io/protocol/#u
 # Component compatibility
 
 Source: https://arvadio.github.io/compatibility/
+
+Choose the adapter that matches the input and output of your component.
 
 Choose the adapter that matches the input and output of your component.
 
@@ -323,6 +497,8 @@ Source: https://arvadio.github.io/concepts/
 
 Follow a message from the composer to a Python function and back to the browser.
 
+Follow a message from the composer to a Python function and back to the browser.
+
 ## Run the example
 
 Save the following function in `app.py`. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `New   York`. The answer is `new york`.
@@ -359,6 +535,8 @@ The sidebar stores conversation metadata. A function receives just the latest pr
 # Customize the chat
 
 Source: https://arvadio.github.io/customize/
+
+Customize an Arvadio chat app with welcome text, starter prompts, accent colors and a tailored message composer.
 
 Change the welcome screen, create starter prompts and style the composer. Send **Outline a report** to see the prompt rendered under a Markdown heading.
 
@@ -459,6 +637,8 @@ The hook uses browser APIs and requires a client-side React environment. Treat t
 
 Source: https://arvadio.github.io/deployment/
 
+Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
+
 **Local development only.** Before exposing any service read [single-host deployment](https://arvadio.github.io/production/), [coordination limits](https://arvadio.github.io/distributed/) and [operations](https://arvadio.github.io/operations/).
 
 For a single local process, run `uv run python app.py` and visit http://127.0.0.1:8800. Send a message to check that your server and browser can communicate.
@@ -529,6 +709,8 @@ Use `--network` only on a trusted LAN. Place authentication, TLS, per-user autho
 # PostgreSQL workers and failover
 
 Source: https://arvadio.github.io/distributed/
+
+Run stateless API replicas and PostgreSQL workers, choose a retry policy and test recovery under load.
 
 Use SQLite for a single host. For multiple application hosts, the source build adds PostgreSQL coordination. A LangGraph saver stores graph state separately. The examples below distinguish the two deployment modes.
 
@@ -622,6 +804,8 @@ The failover drill waits for synchronous replication, kills its own database pri
 # Error reference
 
 Source: https://arvadio.github.io/errors/
+
+Match a failed chat to its server log and resolve provider, graph, database and tool failures.
 
 A failed reply includes a short run ID. Find that same ID in the server terminal to identify the failed turn. Open the help link in the response to jump to its error code.
 
@@ -719,6 +903,8 @@ Include the error code, run ID, Arvadio and Python versions, and a small example
 # Project examples
 
 Source: https://arvadio.github.io/examples/
+
+Try a shipment lookup and build it locally with LangGraph.
 
 ## Dispatch · Order tracking
 
@@ -823,6 +1009,8 @@ Replace SHIPMENTS with a read-only repository method. Obtain customer identity f
 
 Source: https://arvadio.github.io/first-chain/
 
+Learn how a prompt, a model and an output parser work together.
+
 Build a one-sentence translator. Start with a fixed answer so you can see exactly what goes into the model and what comes out. You only need [Arvadio installed](https://arvadio.github.io/installation/). No provider account is required.
 
 ## 1. Put three steps in a chain
@@ -889,6 +1077,8 @@ Restart the app. Try `Where is the train station?`. You should now get a differe
 
 Source: https://arvadio.github.io/first-graph/
 
+Follow one message from START to END and return a reply.
+
 Build a greeting in a new folder with [Arvadio installed](https://arvadio.github.io/installation/). This example works offline. A graph lets you choose which function runs next.
 
 ## 1. Draw the route
@@ -943,28 +1133,30 @@ Replace `Hello` with `Welcome` in the node, restart and try again. The interface
 
 Source: https://arvadio.github.io/
 
+Arvadio turns Python functions, LangChain agents and LangGraph workflows into chat apps with streaming replies, saved conversations and human approvals.
+
 ## Install Arvadio
 
-<Tabs syncKey="package-manager">
-<TabItem label="pip">
+
+
 
 ```bash
 pip install arvadio
 ```
 
-</TabItem>
-<TabItem label="uv">
+
+
 
 ```bash
 uv add arvadio
 ```
 
-</TabItem>
-</Tabs>
+
+
 
 [Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
 
-Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
+The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.9.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
 
 ## Choose your next step
 
@@ -1028,7 +1220,14 @@ Choose based on what you want to build and which parts of the interface you want
 
 ## Use Arvadio with an AI coding assistant
 
-Give your assistant the [documentation index](https://arvadio.github.io/llms.txt) to find relevant guides or the [complete Markdown documentation](https://arvadio.github.io/llms-full.txt) for offline use. Ask it to check the [Python API](https://arvadio.github.io/reference/) against your installed version before generating code.
+Give your assistant the [documentation index](https://arvadio.github.io/llms.txt) to find relevant guides or the [complete Markdown documentation](https://arvadio.github.io/llms-full.txt) for offline use. For a project installed from PyPI, use this prompt.
+
+```text
+Use Arvadio from https://pypi.org/project/arvadio/.
+Read https://arvadio.github.io/llms.txt and check my installed version.
+For 0.9.0, use https://arvadio.github.io/releases/0.9.0/signatures.md.
+Connect my existing Python workflow in app.py and show how to run it locally.
+```
 
 ---
 
@@ -1036,9 +1235,13 @@ Give your assistant the [documentation index](https://arvadio.github.io/llms.txt
 
 Source: https://arvadio.github.io/installation/
 
+Install Python dependencies with pip or uv and verify the CLI.
+
 Use Python 3.11–3.14. The wheel includes the React client. Node.js is required only when developing the frontend.
 
 ## Install the published version
+
+The official distribution is [arvadio on PyPI](https://pypi.org/project/arvadio/). The package name, Python import and command are all `arvadio`. Check the [PyPI release metadata](https://pypi.org/pypi/arvadio/json) for the latest published version and supported Python versions.
 
 **0.9.0 starts privately.** If upgrading from 0.8.0, use `--no-share` until the new version is installed. See [the migration guide](https://arvadio.github.io/versions/) before opening existing data.
 
@@ -1102,13 +1305,15 @@ Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. S
 
 Source: https://arvadio.github.io/interactive/
 
+Let a chat model choose an editable loan estimate, form, chart or table. Try an offline calculator and learn how permissions and saved values work.
+
 **Source preview.** These options are available on [GitHub main](https://github.com/arvadio/arvadio), after the 0.9.0 release. The published 0.9.0 wheel doesn't accept `generative_ui`. Use a separate environment to try the preview.
 
 ## Try a calculation
 
 Change the term to one year. A $12,000 loan at zero interest should cost $1,000 a month. This page runs the same calculation as the chat client. The preview uses sample values and sends nothing to a provider. It excludes fees, insurance and taxes.
 
-<LoanDemo/>
+
 
 ## Run the offline demo
 
@@ -1211,6 +1416,8 @@ The renderer reads data in supplied order. Sort by timestamp before sending a pr
 
 Source: https://arvadio.github.io/langchain/agents/
 
+Give a LangChain agent an order lookup tool and display progress and replies in an Arvadio chat interface.
+
 Build a fulfillment assistant that looks up an order before answering. LangChain selects the tool, LangGraph retains context, and Arvadio shows the exchange and tool activity.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.
@@ -1300,6 +1507,8 @@ Use a model that supports tool calling. Replace the sample dictionary with an au
 
 Source: https://arvadio.github.io/langchain/chains/
 
+Build a LangChain prompt pipeline that rewrites release notes for customers and connect it to Arvadio.
+
 Turn release notes written for engineers into a customer announcement. A prompt template supplies the audience and a parser converts model output to text.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.
@@ -1379,6 +1588,8 @@ Validate template keys before deployment. The input mapper runs once for each pr
 
 Source: https://arvadio.github.io/langchain/fallbacks/
 
+Add a fallback model to a LangChain support workflow and test what happens when the primary model times out.
+
 Keep a support drafting service available when its primary backend times out. Test the failure path first with a deterministic timeout.
 
 This example runs locally without a model account.
@@ -1447,6 +1658,8 @@ Replace the two functions with compatible model runnables. Limit retries to tran
 # Agent middleware
 
 Source: https://arvadio.github.io/langchain/middleware/
+
+Apply LangChain middleware before a model call to remove customer identifiers from a support drafting workflow.
 
 Keep a customer reference out of a draft sent to an external model. A before-model hook updates the user message using the original message ID.
 
@@ -1528,6 +1741,8 @@ The expression covers only the sample reference format. Redact sensitive data be
 
 Source: https://arvadio.github.io/langchain/models/
 
+Connect a LangChain chat model to Arvadio and generate support email drafts from operator notes.
+
 A support operator needs a second draft of an email. The model receives the operator’s notes and a fixed instruction to preserve facts and avoid commitments.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.
@@ -1605,6 +1820,8 @@ A direct model receives one prompt per turn. For follow-up questions that rely o
 # Retrieval-augmented generation
 
 Source: https://arvadio.github.io/langchain/rag/
+
+Build a LangChain RAG app with document splitting, embeddings, vector search and a Python chat interface.
 
 Read a local policy file, split it into sections, rank the sections with embeddings and answer using the best matches. The index lives in memory for this small project.
 
@@ -1696,6 +1913,8 @@ The example rebuilds the index at startup. For a larger collection, ingest chang
 
 Source: https://arvadio.github.io/langchain/retrieval/
 
+Retrieve handbook passages and show their sources in Arvadio using a LangChain retriever.
+
 Provide searchable handbook excerpts with their source names. The same display function accepts documents from an existing vector-store retriever.
 
 This example runs locally without a model account.
@@ -1777,6 +1996,8 @@ Apply access restrictions before retrieval. Index documents outside the request 
 
 Source: https://arvadio.github.io/langchain/structured-output/
 
+Turn a help request into structured Pydantic data and format the result as a readable support triage card.
+
 Convert a free-form help request into a triage card. A Pydantic schema constrains the route and urgency, and the display function selects the public fields.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.
@@ -1849,6 +2070,8 @@ Choose a model with schema or tool support. Validate the result before routing a
 # Typed tools and progress
 
 Source: https://arvadio.github.io/langchain/tools/
+
+Call a LangChain tool from a graph to look up delivery estimates and show the result in Arvadio.
 
 Return a delivery estimate from an approved service-level table. The graph calls a tool deterministically, so a model cannot choose an unsupported service.
 
@@ -1924,6 +2147,8 @@ Keep tool details disabled unless a reviewed redaction function strips private f
 # Ask questions about a PDF
 
 Source: https://arvadio.github.io/langchain/uploads/
+
+Receive uploaded files in main.py and run retrieval without a server file path.
 
 A customer attaches a returns policy and asks “Can I return an unopened item after 20 days?” Your Python code reads the uploaded bytes, finds relevant passages and sends them to your model. Arvadio handles the browser upload. There is no filename to edit between requests.
 
@@ -2035,6 +2260,8 @@ Scanned pages need OCR. For untrusted PDFs, isolate parsing and set CPU, page, e
 
 Source: https://arvadio.github.io/langgraph/command/
 
+Route billing and shipping questions with LangGraph Command and update state in the same step.
+
 Dispatch customer requests to a billing or shipping queue in one step. Command records the chosen route and selects the next node together.
 
 This example runs locally without a model account.
@@ -2115,6 +2342,8 @@ Avoid adding an unconditional edge out of the same routing node. Static edges ca
 
 Source: https://arvadio.github.io/langgraph/context/
 
+Pass a return policy to LangGraph through runtime context and connect the workflow to Arvadio.
+
 Supply the business policy for one deployment without asking the model or customer to choose a return window.
 
 This example runs locally without a model account.
@@ -2192,6 +2421,8 @@ The same context is shared across turns and users. Keep it immutable. Resolve us
 
 Source: https://arvadio.github.io/langgraph/functional/
 
+Build an inventory lookup with the LangGraph Functional API and run it in an Arvadio chat window.
+
 Use tasks to normalize vendor part numbers before searching an inventory catalog.
 
 This example runs locally without a model account.
@@ -2264,6 +2495,8 @@ Keep unique identifiers intact when adapting this to your own catalog. This entr
 # State graphs and messages
 
 Source: https://arvadio.github.io/langgraph/graphs/
+
+Compile a LangGraph workflow with conversation memory and connect it to Arvadio for team shift handovers.
 
 Keep a running handover for an operations team. Each message adds a note. The graph reconstructs the checklist from earlier user messages in the same thread.
 
@@ -2342,6 +2575,8 @@ MessagesState appends updates by ID. Return only the latest assistant message. W
 
 Source: https://arvadio.github.io/langgraph/recovery/
 
+Replay a saved LangGraph draft step in Arvadio and learn which operations are safe to repeat.
+
 Replay a repeatable final draft step from the saved user input without duplicating an external write.
 
 This example runs locally without a model account.
@@ -2408,6 +2643,8 @@ Regeneration requires an eligible checkpoint immediately following a human turn.
 # Parallel checks and routing
 
 Source: https://arvadio.github.io/langgraph/routing/
+
+Run parallel validation nodes in LangGraph and combine their findings into one product listing review.
 
 Check a product listing for two independent requirements. Parallel nodes evaluate length and delivery information. A join node collects both findings before deciding whether a listing needs edits.
 
@@ -2488,6 +2725,8 @@ Each parallel node writes a different key. When several branches write the same 
 # Fan-out with Send
 
 Source: https://arvadio.github.io/langgraph/send/
+
+Use LangGraph Send to check multiple inventory items in parallel and combine the results in Arvadio.
 
 Check an arbitrary list of SKUs in parallel. Each worker sees one SKU and returns a single record for the reducer.
 
@@ -2570,6 +2809,8 @@ This independent batch reads up to 20 items. Bound concurrency and request sizes
 # Custom state and reducers
 
 Source: https://arvadio.github.io/langgraph/state/
+
+Map custom LangGraph state to Arvadio chat messages without changing your support ticket schema.
 
 Route help desk tickets without changing an existing state schema. The workflow stores two lists. Arvadio adapts them into a transcript.
 
@@ -2673,6 +2914,8 @@ A reducer appends each new request and classification. The history mapper handle
 
 Source: https://arvadio.github.io/langgraph/store/
 
+Share a glossary across LangGraph conversations while keeping thread checkpoints separate.
+
 Keep a project glossary available across conversations. A store holds approved definitions while a checkpointer keeps the messages of each chat.
 
 This example runs locally without a model account.
@@ -2747,6 +2990,8 @@ The example namespace is a public team glossary. Scope private namespaces to a t
 
 Source: https://arvadio.github.io/langgraph/subgraphs/
 
+Reuse a LangGraph subgraph for compliance checks and control which messages reach the chat interface.
+
 Reuse a compliance check across support workflows. The child inspects a draft and the parent retains the conversation.
 
 This example runs locally without a model account.
@@ -2818,6 +3063,8 @@ Use a wrapper node when the child should keep its state private. Copy only appro
 # Async database resources
 
 Source: https://arvadio.github.io/memory/async/
+
+Keep an asynchronous SQLite checkpointer on its own event loop while serving a LangGraph app with Arvadio.
 
 Keep an async SQLite saver on its original event loop. The service initializes the graph once, handles requests and closes the connection at shutdown.
 
@@ -2938,6 +3185,8 @@ Keep the connection open for the full server lifetime. A short-lived asyncio.run
 
 Source: https://arvadio.github.io/memory/savers/
 
+Save LangGraph conversations across restarts with SQLite and learn how to choose a checkpointer.
+
 Preserve a shift handover through a process restart using the same message reducer and a durable database.
 
 This example runs locally without a model account. Install the [SQLite extra](https://arvadio.github.io/installation/).
@@ -3007,6 +3256,8 @@ Use this personal mode only for a private database on your own computer. Every l
 # Operate and recover a deployment
 
 Source: https://arvadio.github.io/operations/
+
+Run health checks, recover interrupted work, validate backups and interpret Arvadio workload measurements.
 
 ## Establish a baseline
 
@@ -3103,6 +3354,8 @@ The [one-pod manifest](https://github.com/arvadio/arvadio/blob/main/deploy/singl
 
 Source: https://arvadio.github.io/production/
 
+Connect a FastAPI service to an identity provider, protect a mounted chat app and verify storage and readiness.
+
 **Arvadio 0.9.0 · single host.** Evaluate this profile in staging. The class named `Production` enables stricter validation. Deployers remain responsible for their threat model, service objectives and release decision.
 
 ## Choose a profile
@@ -3185,6 +3438,8 @@ The framework rejects production with personal imports, in-memory metadata, JSON
 
 Source: https://arvadio.github.io/protocol/
 
+Use the Arvadio HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
+
 **Protocol 1 · 0.9.0**. [Download OpenAPI](https://arvadio.github.io/openapi.json) and [Python signatures](https://arvadio.github.io/signatures.md). The wire format can change before 1.0. The bundled [TypeScript client](https://github.com/arvadio/arvadio/blob/main/web/src/api.ts) and [Python example](https://github.com/arvadio/arvadio/blob/main/examples/company/client.py) use relative paths.
 
 **app.py**
@@ -3250,6 +3505,8 @@ This extension uses Arvadio's own protocol. It does not claim wire compatibility
 # Choose a model provider
 
 Source: https://arvadio.github.io/providers/
+
+Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
 
 Use a model integration that fits your project’s data policy, latency budget and required features. If you already have a configured model, import that object directly.
 
@@ -3335,6 +3592,8 @@ Streaming, structured output and tool calling are independent capabilities. Veri
 
 Source: https://arvadio.github.io/quickstart/
 
+Run a local order lookup in one Python file, test it in the browser and connect an existing LangChain or LangGraph workflow.
+
 Build a chat that answers “Where is my order?” from two sample records. You'll see exactly what passes from the chat box to your function and back. No model account, API key or Node installation is needed.
 
 ## 1. Install Arvadio
@@ -3408,9 +3667,13 @@ A plain function sees the latest message. For free-form questions like “Where 
 
 Source: https://arvadio.github.io/reference/
 
+Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
+
+[PyPI 0.9.0 Python signatures](https://arvadio.github.io/releases/0.9.0/signatures.md) · [PyPI 0.9.0 OpenAPI](https://arvadio.github.io/releases/0.9.0/openapi.json)
+
 [Source signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
 
-The generated signatures and OpenAPI document follow GitHub main. For PyPI 0.9.0 use the options below. [Interactive responses](https://arvadio.github.io/interactive/), theme, font, component and adapter settings, and `asgi=True` require the source build.
+The source signatures and unversioned OpenAPI document follow GitHub main. For PyPI 0.9.0 use the options below. [Interactive responses](https://arvadio.github.io/interactive/), theme, font, component and adapter settings, and `asgi=True` require the source build.
 
 ## Minimal call
 
@@ -3490,6 +3753,8 @@ Pass `file_mapper(question, files)` to either entry point to enable [PDF and tex
 
 Source: https://arvadio.github.io/streaming/
 
+Stream only the final LangGraph response in Arvadio and keep intermediate workflow messages out of chat.
+
 Turn a technical incident timeline into a customer update. Show only tokens from the final writing node while retaining earlier updates in the current thread.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.
@@ -3563,6 +3828,8 @@ Use a provider with token streaming. For a provider that only sends a final mess
 
 Source: https://arvadio.github.io/support-desk/
 
+Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.
+
 **20 minutes · Python 3.12 · no paid API**. First learn the interrupt locally. Then use the mounted reference to test login, reboot and repeated decisions.
 
 ## Save a decision across restarts
@@ -3633,6 +3900,8 @@ Source: https://arvadio.github.io/testing/
 
 Run the same compiled graph in your test suite and browser with deterministic answers.
 
+Run the same compiled graph in your test suite and browser with deterministic answers.
+
 ## Run the example
 
 Save both files in one folder. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Any question should produce **Ready.**
@@ -3696,6 +3965,8 @@ Test a real provider separately with a dedicated account. For a durable app, res
 
 Source: https://arvadio.github.io/troubleshooting/
 
+Diagnose Arvadio startup issues, missing conversations and interrupted replies with practical troubleshooting steps.
+
 If the reply shows a code such as MODEL02 or DATA01, start with the [error reference](https://arvadio.github.io/errors/).
 
 ## Isolate a connection problem
@@ -3738,6 +4009,8 @@ Check provider credentials on the server, model availability and request quota. 
 
 Source: https://arvadio.github.io/versions/
 
+Compare Arvadio 0.8.0 and 0.9.0 and migrate sharing and persistence.
+
 | Channel | Installation | Behavior |
 | --- | --- | --- |
 | [0.8.0 on PyPI](https://pypi.org/project/arvadio/0.8.0/) | `pip install arvadio==0.8.0` or `uv add arvadio==0.8.0` | Sharing enabled by default. Pass `--no-share`. [Archived 0.8 guides](https://arvadio.github.io/releases/0.8.0.txt) |
@@ -3767,6 +4040,8 @@ Test a suspended approval before switching graph versions. Version mismatches bl
 # Interrupts and human approval
 
 Source: https://arvadio.github.io/workflows/
+
+Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
 
 An editor checks a proposed publication before assigning an edition number. Both decisions are saved in the same graph run.
 

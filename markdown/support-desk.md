@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/support-desk/
 
+Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.
+
 **20 minutes · Python 3.12 · no paid API**. First learn the interrupt locally. Then use the mounted reference to test login, reboot and repeated decisions.
 
 ## Save a decision across restarts

@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/first-graph/
 
+Follow one message from START to END and return a reply.
+
 Build a greeting in a new folder with [Arvadio installed](https://arvadio.github.io/installation/). This example works offline. A graph lets you choose which function runs next.
 
 ## 1. Draw the route

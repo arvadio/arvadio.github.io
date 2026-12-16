@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/command/
 
+Route billing and shipping questions with LangGraph Command and update state in the same step.
+
 Dispatch customer requests to a billing or shipping queue in one step. Command records the chosen route and selects the next node together.
 
 This example runs locally without a model account.

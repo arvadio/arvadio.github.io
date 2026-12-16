@@ -1,8 +1,42 @@
 # Arvadio
 
-> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. These are the official guides for version 0.9.0.
+> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.9.0.
 
-Use Python 3.11–3.14. Check the installed version with arvadio --version.
+## Install and verify
+
+- [Official PyPI package](https://pypi.org/project/arvadio/)
+- [Live release metadata](https://pypi.org/pypi/arvadio/json)
+- [Release 0.9.0](https://pypi.org/project/arvadio/0.9.0/)
+- [Installation](https://arvadio.github.io/markdown/installation.md)
+- [Runnable offline quickstart](https://arvadio.github.io/markdown/quickstart.md)
+
+Use Python 3.11–3.14. Install with pip install arvadio or uv add arvadio.
+Check the installed version with arvadio --version. The import is arvadio.
+The PyPI wheel includes the React UI and FastAPI server. Node.js is unnecessary.
+The repository main branch includes unreleased features. PostgreSQL worker coordination,
+generative UI and the new agent adapters require a source build and are absent from 0.9.0.
+
+- [PyPI 0.9.0 Python signatures and defaults](https://arvadio.github.io/releases/0.9.0/signatures.md)
+- [PyPI 0.9.0 OpenAPI contract](https://arvadio.github.io/releases/0.9.0/openapi.json)
+- [Development branch signatures](https://arvadio.github.io/signatures.md)
+
+## Start a local app without an API key
+
+Save as app.py and run arvadio run app.py --no-share.
+
+```python
+import arvadio
+
+def track(message: str) -> str:
+    orders = {"A104": "Packed", "B225": "In transit"}
+    return orders.get(message.strip().upper(), "Check the order ID.")
+
+arvadio.serve(track, title="Dispatch", share=False)
+```
+
+## Connect a LangGraph workflow
+
+
 Keep the workflow in main.py and import it from app.py. For an existing compiled graph named app, use:
 
 ```python
@@ -34,7 +68,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Project examples](https://arvadio.github.io/markdown/examples.md): Try a shipment lookup and build it locally with LangGraph.
 - [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
 - [Your first LangGraph app](https://arvadio.github.io/markdown/first-graph.md): Follow one message from START to END and return a reply.
-- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): A Python framework for conversational AI with LangChain and LangGraph. Connect your workflows to a React interface and stream responses with FastAPI.
+- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): Arvadio turns Python functions, LangChain agents and LangGraph workflows into chat apps with streaming replies, saved conversations and human approvals.
 - [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
 - [Interactive responses](https://arvadio.github.io/markdown/interactive.md): Let a chat model choose an editable loan estimate, form, chart or table. Try an offline calculator and learn how permissions and saved values work.
 - [Operate and recover a deployment](https://arvadio.github.io/markdown/operations.md): Run health checks, recover interrupted work, validate backups and interpret Arvadio workload measurements.

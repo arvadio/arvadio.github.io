@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/examples/
 
+Try a shipment lookup and build it locally with LangGraph.
+
 ## Dispatch · Order tracking
 
 A support team needs a reliable answer to “Where is my order?” This workflow looks up an ID in a catalog and returns the recorded status. No model account is required.

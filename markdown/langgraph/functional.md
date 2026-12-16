@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/functional/
 
+Build an inventory lookup with the LangGraph Functional API and run it in an Arvadio chat window.
+
 Use tasks to normalize vendor part numbers before searching an inventory catalog.
 
 This example runs locally without a model account.

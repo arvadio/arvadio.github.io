@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langchain/chains/
 
+Build a LangChain prompt pipeline that rewrites release notes for customers and connect it to Arvadio.
+
 Turn release notes written for engineers into a customer announcement. A prompt template supplies the audience and a parser converts model output to text.
 
 [Configure your provider](https://arvadio.github.io/providers/) first. Set `CHAT_MODEL` in the environment where you launch the server.

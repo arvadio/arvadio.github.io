@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/clients/
 
+Plan client ownership, license obligations, branding, costs, maintenance, data portability and handover.
+
 ## Before the quote
 
 Define the audience, permitted actions, identity provider, data region, retention, escalation owner and recovery objectives. Choose a separate deployment and storage volume for each unrelated customer. Check the [release gates](https://arvadio.github.io/production/) before promising capacity.

@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/operations/
 
+Run health checks, recover interrupted work, validate backups and interpret Arvadio workload measurements.
+
 ## Establish a baseline
 
 This private test service lets you confirm that a writable metadata file survives a restart. Use Python 3.12 with the [0.9.0 package](https://arvadio.github.io/versions/).

@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/recovery/
 
+Replay a saved LangGraph draft step in Arvadio and learn which operations are safe to repeat.
+
 Replay a repeatable final draft step from the saved user input without duplicating an external write.
 
 This example runs locally without a model account.

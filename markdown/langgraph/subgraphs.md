@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/subgraphs/
 
+Reuse a LangGraph subgraph for compliance checks and control which messages reach the chat interface.
+
 Reuse a compliance check across support workflows. The child inspects a draft and the parent retains the conversation.
 
 This example runs locally without a model account.

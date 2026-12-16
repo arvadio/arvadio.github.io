@@ -2,6 +2,8 @@
 
 Source: https://arvadio.github.io/langgraph/store/
 
+Share a glossary across LangGraph conversations while keeping thread checkpoints separate.
+
 Keep a project glossary available across conversations. A store holds approved definitions while a checkpointer keeps the messages of each chat.
 
 This example runs locally without a model account.
