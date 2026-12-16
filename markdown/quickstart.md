@@ -1,60 +1,36 @@
-# Build your first app
+# Build your first chat app
 
 Source: https://arvadio.github.io/quickstart/
 
-Create a small LangChain workflow that prepares a release checklist from a change request. It works without an API key. Follow [installation](https://arvadio.github.io/installation/) first.
+Build a chat that answers “Where is my order?” from two sample records. You'll see exactly what passes from the chat box to your function and back. No model account, API key or Node installation is needed.
 
-## 1. Define your LangChain workflow
+## 1. Install Arvadio
 
-A runnable can wrap ordinary business logic. Here a request mentioning a database migration gets an additional backup check.
+Use Python 3.11–3.14 in a new folder. If you already [installed Arvadio](https://arvadio.github.io/installation/), skip to step 2.
 
-**main.py**
+With a Python environment active, run `pip install arvadio`. With uv, run `uv init --bare` in an empty folder and then `uv add arvadio`. Skip initialization inside an existing uv project.
 
-```python
-from langchain_core.runnables import RunnableLambda
+## 2. Save one file
 
-def checklist(change):
-    items = ["Verify the release owner", "Run regression tests"]
-    if "migration" in change.lower():
-        items.append("Test rollback with a recent backup")
-    return "## Release checklist\n\n" + "\n".join(f"- {item}" for item in items)
-
-workflow = RunnableLambda(checklist)
-```
-
-Verify the Python component independently from the browser.
-
-**pip environment**
-
-```bash
-python -c "from main import workflow; print(workflow.invoke('Schema migration'))"
-```
-
-**uv environment**
-
-```bash
-uv run python -c "from main import workflow; print(workflow.invoke('Schema migration'))"
-```
-
-## 2. Connect Arvadio
-
-Keep the two files in the same directory.
+The function receives a string when you send a message. It removes extra spaces and normalizes the ID so `a104` and `A104` find the same record. The returned text becomes the assistant's reply.
 
 **app.py**
 
 ```python
 import arvadio
-from main import workflow
 
-arvadio.serve(
-    workflow,
-    title="Release desk",
-    description="Prepare the checks for an upcoming change.",
-    suggestions=["Schema migration", "Update the homepage"],
-)
+orders = {"A104": "Packed", "B225": "In transit"}
+
+def track(message: str) -> str:
+    order_id = message.strip().upper()
+    return orders.get(order_id, "Check the order ID on your receipt.")
+
+arvadio.serve(track, title="Dispatch", suggestions=["A104", "B225"])
 ```
 
-## 3. Run and compare
+## 3. Start the chat
+
+In the folder containing `app.py`, run one command using the environment you chose above.
 
 **pip environment**
 
@@ -62,16 +38,33 @@ arvadio.serve(
 arvadio run app.py --no-share
 ```
 
-**uv environment**
+**uv project**
 
 ```bash
 uv run arvadio run app.py --no-share
 ```
 
-For pip environments, run `arvadio run app.py --no-share`. The default address is http://127.0.0.1:8501. Compare both starters. Only the migration should add a rollback check. Stop with Ctrl+C.
+Open the local URL printed by the CLI. The default is [http://127.0.0.1:8501](http://127.0.0.1:8501).
 
-## 4. Replace the workflow
+| Send | Expected reply |
+| --- | --- |
+| `A104` | Packed |
+| `b225` | In transit |
+| `Z999` | Check the order ID on your receipt. |
 
-Import your own runnable or compiled graph in app.py. Keep your existing model and database configuration in main.py. A callable receives only the latest prompt. For multi-turn context, choose a [checkpointed graph](https://arvadio.github.io/langgraph/graphs/).
+Press Ctrl+C to stop. Add `"C310": "Delivered"` to the dictionary, restart and ask about `C310`. This small change lets you check that you're running the file you just edited.
 
-[Try a complete shipment workflow](https://arvadio.github.io/examples/) · [Use an AI model](https://arvadio.github.io/providers/)
+## 4. Connect your own code
+
+Already have a chain or graph called `app` in `main.py`? Replace the contents of `app.py` with the following and run the same command.
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app, title="Support desk")
+```
+
+A plain function sees the latest message. For free-form questions like “Where is B225?”, try [the LangGraph shipment example](https://arvadio.github.io/examples/). For follow-up questions that refer to earlier messages, add a [checkpointer](https://arvadio.github.io/memory/savers/). Before using real customer data, check that the signed-in customer can access each requested order.
+
+[Build a LangChain workflow](https://arvadio.github.io/first-chain/) · [Build a graph](https://arvadio.github.io/first-graph/) · [Troubleshoot startup](https://arvadio.github.io/troubleshooting/)

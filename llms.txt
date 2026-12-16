@@ -40,7 +40,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Deploy on one host](https://arvadio.github.io/markdown/production.md): Connect a FastAPI service to an identity provider, protect a mounted chat app and verify storage and readiness.
 - [HTTP and streaming contracts](https://arvadio.github.io/markdown/protocol.md): Use the Arvadio HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
 - [Choose a model provider](https://arvadio.github.io/markdown/providers.md): Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
-- [Build your first app](https://arvadio.github.io/markdown/quickstart.md): Build your first Arvadio chat app with a Python release checklist workflow. Run it locally without a model API key.
+- [Build your first chat app](https://arvadio.github.io/markdown/quickstart.md): Run a local order lookup in one Python file, test it in the browser and connect an existing LangChain or LangGraph workflow.
 - [Python API](https://arvadio.github.io/markdown/reference.md): Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
 - [Streaming and recovery](https://arvadio.github.io/markdown/streaming.md): Stream only the final LangGraph response in Arvadio and keep intermediate workflow messages out of chat.
 - [Build a support desk with approvals](https://arvadio.github.io/markdown/support-desk.md): Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.

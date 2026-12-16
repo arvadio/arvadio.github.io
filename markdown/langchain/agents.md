@@ -8,7 +8,7 @@ Build a fulfillment assistant that looks up an order before answering. LangChain
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -44,9 +44,9 @@ from main import order_status
 assert order_status.invoke({"order_id": "A104"}) == "Packed, awaiting pickup"
 ```
 
-## 2. Connect Arvadio
+## 2. Stream the support reply
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use `stream_nodes=["model"]` to select tokens from the agent’s model node. The order lookup stays in the Python tool. Save `app.py` beside `main.py`.
 
 **app.py**
 

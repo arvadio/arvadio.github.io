@@ -8,7 +8,7 @@ Turn release notes written for engineers into a customer announcement. A prompt 
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -36,9 +36,9 @@ value = prompt.invoke({"audience": "store owners", "changes": "CSV exports"})
 assert value.messages[-1].content == "CSV exports"
 ```
 
-## 2. Connect Arvadio
+## 2. Supply the audience in Python
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+The chain expects two template variables. Set `audience` once and pass each incoming message as `changes`. Save `app.py` beside `main.py`.
 
 **app.py**
 

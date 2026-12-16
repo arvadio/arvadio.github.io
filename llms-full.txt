@@ -218,7 +218,7 @@ Choose the adapter that matches the input and output of your component.
 
 ## Run the example
 
-Send `red blue`. The two branches return one formatted answer, **2 words · 8 characters**.
+Save both files in the same folder. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `red blue`. The two branches return one formatted answer, **2 words · 8 characters**.
 
 **main.py**
 
@@ -295,7 +295,7 @@ Follow a message from the composer to a Python function and back to the browser.
 
 ## Run the example
 
-After the [quickstart](https://arvadio.github.io/quickstart/), save each guide’s app.py block and run `uv run arvadio run app.py --no-share`. Send `New   York`. The answer is `new york`.
+Save the following function in `app.py`. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `New   York`. The answer is `new york`.
 
 **app.py**
 
@@ -917,6 +917,7 @@ Skip `uv init` in an existing project. The unpinned commands `pip install arvadi
 | --- | --- |
 | `agents` | LangChain create_agent, middleware and init_chat_model |
 | `sqlite` | LangGraph SQLite and async SQLite savers |
+| `oidc` | Verify bearer tokens in a mounted FastAPI service |
 | `telemetry` | OpenTelemetry metrics and traces with your application’s SDK |
 | `agents,sqlite` | Agents with durable personal history |
 
@@ -924,7 +925,7 @@ Skip `uv init` in an existing project. The unpinned commands `pip install arvadi
 uv add "arvadio[agents,sqlite]"
 ```
 
-With pip use `python -m pip install 'arvadio[agents,sqlite]'`. Install your [model provider](https://arvadio.github.io/providers/) separately. For deployment, pin a reviewed Git commit instead of main and check in your lockfile.
+With pip use `python -m pip install 'arvadio[agents,sqlite]'`. Install your [model provider](https://arvadio.github.io/providers/) separately. For deployment, pin the release you tested and check in your lockfile.
 
 ## Verify your environment
 
@@ -955,7 +956,7 @@ Build a fulfillment assistant that looks up an order before answering. LangChain
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -991,9 +992,9 @@ from main import order_status
 assert order_status.invoke({"order_id": "A104"}) == "Packed, awaiting pickup"
 ```
 
-## 2. Connect Arvadio
+## 2. Stream the support reply
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use `stream_nodes=["model"]` to select tokens from the agent’s model node. The order lookup stays in the Python tool. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1044,7 +1045,7 @@ Turn release notes written for engineers into a customer announcement. A prompt 
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1072,9 +1073,9 @@ value = prompt.invoke({"audience": "store owners", "changes": "CSV exports"})
 assert value.messages[-1].content == "CSV exports"
 ```
 
-## 2. Connect Arvadio
+## 2. Supply the audience in Python
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+The chain expects two template variables. Set `audience` once and pass each incoming message as `changes`. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1123,7 +1124,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1145,9 +1146,9 @@ chain = RunnableLambda(primary).with_fallbacks(
 
 
 
-## 2. Connect Arvadio
+## 2. Wait for the successful response
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Set `stream=False` to wait for a complete answer before displaying it. This keeps partial output from the failed attempt out of the chat. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1192,7 +1193,7 @@ Keep a customer reference out of a draft sent to an external model. A before-mod
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1225,9 +1226,9 @@ agent = create_agent(
 
 
 
-## 2. Connect Arvadio
+## 2. Present the finished summary
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Pass the agent with its middleware attached. With `stream=False` the browser waits for the completed response. Check the text sent to the model independently of the displayed answer. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1272,7 +1273,7 @@ A support operator needs a second draft of an email. The model receives the oper
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1298,9 +1299,9 @@ from main import model, draft
 print(model.invoke(draft("Replacement approved. Shipment date unknown.")).text)
 ```
 
-## 2. Connect Arvadio
+## 2. Turn a case into a prompt
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use `input_mapper=draft` so the person answering a case only has to paste the details. The mapper adds your drafting instructions. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1357,7 +1358,7 @@ Standard shipping takes two business days.
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1393,9 +1394,9 @@ chain = (
 
 
 
-## 2. Connect Arvadio
+## 2. Ask about a return policy
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use a question with a known answer in the source document. Compare the answer with that passage before testing questions the policy does not cover. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1440,7 +1441,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1474,9 +1475,9 @@ For a prebuilt vector index, replace the Handbook instance with your own store�
 retriever = vector_store.as_retriever(search_kwargs={"k": 4})
 ```
 
-## 2. Connect Arvadio
+## 2. Show passages from the index
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+A retriever returns documents. Use `output_mapper=excerpts` to choose which fields a reader sees in chat. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1521,7 +1522,7 @@ Convert a free-form help request into a triage card. A Pydantic schema constrain
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1547,9 +1548,9 @@ def present(ticket: Ticket) -> str:
 
 
 
-## 2. Connect Arvadio
+## 2. Format a ticket for the support queue
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Pass the validated result to `present`. To change the layout without changing the classification schema, edit that function. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1594,7 +1595,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1622,9 +1623,9 @@ app = builder.compile()
 
 
 
-## 2. Connect Arvadio
+## 2. Offer delivery choices
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Each suggestion sends its label as a message. Try both options and compare the delivery times returned by the tool. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1779,7 +1780,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1810,9 +1811,9 @@ app = graph.compile()
 
 
 
-## 2. Connect Arvadio
+## 2. Name each destination
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use graph node IDs as the keys in `agent_names`. Give the billing and delivery branches labels a support agent would recognize. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1859,7 +1860,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1888,9 +1889,9 @@ app = graph.compile()
 
 
 
-## 2. Connect Arvadio
+## 2. Choose a return window
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Pass the policy as `context`. Try changing `days=30` to `days=14`, restarting the app and sending `20` to see the effect. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -1936,7 +1937,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -1961,9 +1962,9 @@ def history(state):
 
 
 
-## 2. Connect Arvadio
+## 2. Display the inventory result
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+The entrypoint accepts a SKU string. Use `history_mapper` to present the saved result as a conversation. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2009,7 +2010,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2039,9 +2040,9 @@ result = app.invoke(
 print(result["messages"][-1].text)
 ```
 
-## 2. Connect Arvadio
+## 2. Keep notes in the same chat
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+The compiled graph already has a checkpointer. Reuse it across messages so the second note can appear alongside the first. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2086,7 +2087,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2106,9 +2107,9 @@ app = builder.compile(checkpointer=InMemorySaver())
 
 
 
-## 2. Connect Arvadio
+## 2. Offer a second draft
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Enable `allow_regenerate` for this repeatable drafting step. Check that a new draft starts from the original request. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2153,7 +2154,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2184,9 +2185,9 @@ app = graph.compile()
 
 
 
-## 2. Connect Arvadio
+## 2. Label the parallel checks
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Map `length` and `delivery` to descriptions that explain which parts of the listing each branch checks. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2233,7 +2234,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2268,9 +2269,9 @@ app = graph.compile()
 
 
 
-## 2. Connect Arvadio
+## 2. Submit several SKUs at once
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+The suggestion sends a single comma-separated message. Your graph splits the IDs and gathers the results into one answer. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2315,7 +2316,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2364,9 +2365,9 @@ def build():
 
 
 
-## 2. Connect Arvadio
+## 2. Translate between tickets and chat
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use `input_mapper` for the incoming ticket and `history_mapper` to turn saved classifications back into chat messages. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2417,7 +2418,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2444,9 +2445,9 @@ app = builder.compile(store=store, checkpointer=InMemorySaver())
 
 
 
-## 2. Connect Arvadio
+## 2. Look up a shared term
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Start with the suggested `SLA` query. Open a new chat and repeat it to see which data lives in the shared glossary. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2491,7 +2492,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2516,9 +2517,9 @@ app = parent.compile(checkpointer=InMemorySaver())
 
 
 
-## 2. Connect Arvadio
+## 2. Show the policy check
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Pass the parent graph to Arvadio. Label its `policy` node so someone reading the review can identify the nested check. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2563,7 +2564,7 @@ This example runs locally without a model account. Install the [SQLite extra](ht
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2626,9 +2627,9 @@ def build():
 
 
 
-## 2. Connect Arvadio
+## 2. Keep the database loop alive
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Create the service once, pass its loop with `async_loop` and close it in `finally` so shutdown releases the database connection. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -2682,7 +2683,7 @@ This example runs locally without a model account. Install the [SQLite extra](ht
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -2705,9 +2706,9 @@ app = builder.compile(checkpointer=SqliteSaver(conn))
 
 
 
-## 2. Connect Arvadio
+## 2. Reconnect to the original database
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Pass the connection already used by the graph as `db`. The `storage` path holds Arvadio metadata. Keep both paths consistent across restarts. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -3033,63 +3034,39 @@ Streaming, structured output and tool calling are independent capabilities. Veri
 
 ---
 
-# Build your first app
+# Build your first chat app
 
 Source: https://arvadio.github.io/quickstart/
 
-Create a small LangChain workflow that prepares a release checklist from a change request. It works without an API key. Follow [installation](https://arvadio.github.io/installation/) first.
+Build a chat that answers “Where is my order?” from two sample records. You'll see exactly what passes from the chat box to your function and back. No model account, API key or Node installation is needed.
 
-## 1. Define your LangChain workflow
+## 1. Install Arvadio
 
-A runnable can wrap ordinary business logic. Here a request mentioning a database migration gets an additional backup check.
+Use Python 3.11–3.14 in a new folder. If you already [installed Arvadio](https://arvadio.github.io/installation/), skip to step 2.
 
-**main.py**
+With a Python environment active, run `pip install arvadio`. With uv, run `uv init --bare` in an empty folder and then `uv add arvadio`. Skip initialization inside an existing uv project.
 
-```python
-from langchain_core.runnables import RunnableLambda
+## 2. Save one file
 
-def checklist(change):
-    items = ["Verify the release owner", "Run regression tests"]
-    if "migration" in change.lower():
-        items.append("Test rollback with a recent backup")
-    return "## Release checklist\n\n" + "\n".join(f"- {item}" for item in items)
-
-workflow = RunnableLambda(checklist)
-```
-
-Verify the Python component independently from the browser.
-
-**pip environment**
-
-```bash
-python -c "from main import workflow; print(workflow.invoke('Schema migration'))"
-```
-
-**uv environment**
-
-```bash
-uv run python -c "from main import workflow; print(workflow.invoke('Schema migration'))"
-```
-
-## 2. Connect Arvadio
-
-Keep the two files in the same directory.
+The function receives a string when you send a message. It removes extra spaces and normalizes the ID so `a104` and `A104` find the same record. The returned text becomes the assistant's reply.
 
 **app.py**
 
 ```python
 import arvadio
-from main import workflow
 
-arvadio.serve(
-    workflow,
-    title="Release desk",
-    description="Prepare the checks for an upcoming change.",
-    suggestions=["Schema migration", "Update the homepage"],
-)
+orders = {"A104": "Packed", "B225": "In transit"}
+
+def track(message: str) -> str:
+    order_id = message.strip().upper()
+    return orders.get(order_id, "Check the order ID on your receipt.")
+
+arvadio.serve(track, title="Dispatch", suggestions=["A104", "B225"])
 ```
 
-## 3. Run and compare
+## 3. Start the chat
+
+In the folder containing `app.py`, run one command using the environment you chose above.
 
 **pip environment**
 
@@ -3097,19 +3074,36 @@ arvadio.serve(
 arvadio run app.py --no-share
 ```
 
-**uv environment**
+**uv project**
 
 ```bash
 uv run arvadio run app.py --no-share
 ```
 
-For pip environments, run `arvadio run app.py --no-share`. The default address is http://127.0.0.1:8501. Compare both starters. Only the migration should add a rollback check. Stop with Ctrl+C.
+Open the local URL printed by the CLI. The default is [http://127.0.0.1:8501](http://127.0.0.1:8501).
 
-## 4. Replace the workflow
+| Send | Expected reply |
+| --- | --- |
+| `A104` | Packed |
+| `b225` | In transit |
+| `Z999` | Check the order ID on your receipt. |
 
-Import your own runnable or compiled graph in app.py. Keep your existing model and database configuration in main.py. A callable receives only the latest prompt. For multi-turn context, choose a [checkpointed graph](https://arvadio.github.io/langgraph/graphs/).
+Press Ctrl+C to stop. Add `"C310": "Delivered"` to the dictionary, restart and ask about `C310`. This small change lets you check that you're running the file you just edited.
 
-[Try a complete shipment workflow](https://arvadio.github.io/examples/) · [Use an AI model](https://arvadio.github.io/providers/)
+## 4. Connect your own code
+
+Already have a chain or graph called `app` in `main.py`? Replace the contents of `app.py` with the following and run the same command.
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app, title="Support desk")
+```
+
+A plain function sees the latest message. For free-form questions like “Where is B225?”, try [the LangGraph shipment example](https://arvadio.github.io/examples/). For follow-up questions that refer to earlier messages, add a [checkpointer](https://arvadio.github.io/memory/savers/). Before using real customer data, check that the signed-in customer can access each requested order.
+
+[Build a LangChain workflow](https://arvadio.github.io/first-chain/) · [Build a graph](https://arvadio.github.io/first-graph/) · [Troubleshoot startup](https://arvadio.github.io/troubleshooting/)
 
 ---
 
@@ -3117,11 +3111,11 @@ Import your own runnable or compiled graph in app.py. Keep your existing model a
 
 Source: https://arvadio.github.io/reference/
 
-[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [0.8 release notes](https://arvadio.github.io/versions/)
+[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
 
 ## Minimal call
 
-Save the example as app.py. Send a sentence and confirm that the response shows its length.
+Save this as `app.py` and run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `hello` and expect **5 characters**.
 
 **app.py**
 
@@ -3203,7 +3197,7 @@ Turn a technical incident timeline into a customer update. Show only tokens from
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -3229,9 +3223,9 @@ app = builder.compile(checkpointer=InMemorySaver())
 
 
 
-## 2. Connect Arvadio
+## 2. Stream the customer update
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Set `stream_nodes` to the name of the node that writes the public reply. If your graph calls it `compose`, replace `write` below. Save `app.py` beside `main.py`.
 
 **app.py**
 
@@ -3270,7 +3264,7 @@ Use a provider with token streaming. For a provider that only sends a final mess
 
 Source: https://arvadio.github.io/support-desk/
 
-**20 minutes · source checkout · Python 3.12 · no paid API**. First learn the interrupt locally. Then use the mounted reference to test login, reboot and repeated decisions.
+**20 minutes · Python 3.12 · no paid API**. First learn the interrupt locally. Then use the mounted reference to test login, reboot and repeated decisions.
 
 ## Save a decision across restarts
 
@@ -3316,15 +3310,15 @@ LangGraph re-enters the node when you resume. Put irreversible operations after 
 
 ## Exercise the mounted project
 
-[Download the 0.9 reference files](https://arvadio.github.io/support-desk.zip) or use [the complete repository](https://github.com/arvadio/arvadio/tree/main/examples/company). The archive contains the service, tests, dependency list, environment template and deployment recipe. Overlay it on the matching source checkout.
+[Download the standalone support desk](https://arvadio.github.io/support-desk.zip) and extract it into an empty directory. Open the folder containing `compose.yaml`. These tests run against the installed package with a simulated identity. You can skip Docker and the login provider for this step.
 
 ```bash
 uv venv
-uv pip install -e '.[dev,oidc]'
+uv pip install "arvadio[sqlite,oidc]==0.9.0" pytest httpx
 uv run --no-sync python -m pytest tests/test_company.py tests/test_operations.py
 ```
 
-With pip, activate a virtual environment, run `python -m pip install -e '.[dev,oidc]'` then `python -m pytest tests/test_company.py tests/test_operations.py`.
+With pip, activate a virtual environment, run `python -m pip install "arvadio[sqlite,oidc]==0.9.0" pytest httpx` then `python -m pytest tests/test_company.py tests/test_operations.py`. See the included README for the Docker setup and gateway configuration.
 
 The test identity owns A104. The workflow reads only that tenant and customer, pauses for a manager, then writes a simulated refund once. The same owner needs both roles. Independent supervisor delegation requires a separate domain approval service. No payment API is called. The database record is the source of truth for this demonstration. Real payments require provider idempotency keys, an outbox and reconciliation.
 
@@ -3342,7 +3336,7 @@ Run the same compiled graph in your test suite and browser with deterministic an
 
 ## Run the example
 
-Run the app. Any question should produce **Ready.**
+Save both files in one folder. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Any question should produce **Ready.**
 
 **main.py**
 
@@ -3374,7 +3368,7 @@ arvadio.serve(build())
 
 ## Check the graph and the HTTP app
 
-Save this file next to app.py, then run `uv run --with pytest --with httpx pytest -q`.
+Save this file next to `app.py`. In a pip environment run `python -m pip install pytest httpx` and `python -m pytest -q`. With uv, run `uv run --with pytest --with httpx pytest -q`.
 
 **test_app.py**
 
@@ -3479,7 +3473,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -3520,9 +3514,9 @@ def build():
 
 
 
-## 2. Connect Arvadio
+## 2. Resume a draft review
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Build the graph once at startup. The browser can then submit a decision against the same saved thread that paused for review. Save `app.py` beside `main.py`.
 
 **app.py**
 

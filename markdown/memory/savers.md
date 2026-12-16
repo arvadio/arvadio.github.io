@@ -8,7 +8,7 @@ This example runs locally without a model account. Install the [SQLite extra](ht
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -31,9 +31,9 @@ app = builder.compile(checkpointer=SqliteSaver(conn))
 
 
 
-## 2. Connect Arvadio
+## 2. Reconnect to the original database
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Pass the connection already used by the graph as `db`. The `storage` path holds Arvadio metadata. Keep both paths consistent across restarts. Save `app.py` beside `main.py`.
 
 **app.py**
 

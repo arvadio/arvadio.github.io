@@ -2,11 +2,11 @@
 
 Source: https://arvadio.github.io/reference/
 
-[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [0.8 release notes](https://arvadio.github.io/versions/)
+[Generated 0.9 signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
 
 ## Minimal call
 
-Save the example as app.py. Send a sentence and confirm that the response shows its length.
+Save this as `app.py` and run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `hello` and expect **5 characters**.
 
 **app.py**
 

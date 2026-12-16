@@ -8,7 +8,7 @@ This example runs locally without a model account.
 
 ## 1. Build with LangGraph
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -39,9 +39,9 @@ app = graph.compile()
 
 
 
-## 2. Connect Arvadio
+## 2. Label the parallel checks
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Map `length` and `delivery` to descriptions that explain which parts of the listing each branch checks. Save `app.py` beside `main.py`.
 
 **app.py**
 

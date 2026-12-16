@@ -15,7 +15,7 @@ Standard shipping takes two business days.
 
 ## 1. Build with LangChain
 
-Save the workflow in `main.py`. If your project already exposes an equivalent component, keep your implementation and skip to the connection step.
+Save this as `main.py`.
 
 **main.py**
 
@@ -51,9 +51,9 @@ chain = (
 
 
 
-## 2. Connect Arvadio
+## 2. Ask about a return policy
 
-Create `app.py` in the same directory. This file owns the browser interface and imports the workflow.
+Use a question with a known answer in the source document. Compare the answer with that passage before testing questions the policy does not cover. Save `app.py` beside `main.py`.
 
 **app.py**
 
