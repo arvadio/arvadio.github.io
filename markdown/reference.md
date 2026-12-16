@@ -6,11 +6,11 @@ Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples 
 
 [Follow the full request path](https://arvadio.github.io/runtime/) · [Every Python option](https://arvadio.github.io/api-internals/) · [Every UI component](https://arvadio.github.io/components/) · [Debug a provider failure](https://arvadio.github.io/diagnostics/)
 
-[PyPI 0.10.1 Python signatures](https://arvadio.github.io/releases/0.10.1/signatures.md) · [PyPI 0.10.1 OpenAPI](https://arvadio.github.io/releases/0.10.1/openapi.json)
+[PyPI 0.11.0 Python signatures](https://arvadio.github.io/releases/0.11.0/signatures.md) · [PyPI 0.11.0 OpenAPI](https://arvadio.github.io/releases/0.11.0/openapi.json)
 
 [Source signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
 
-Arvadio 0.10.1 includes [interactive responses](https://arvadio.github.io/interactive/), themes, adapters and `asgi=True`. For older installations see [0.9.0 signatures](https://arvadio.github.io/releases/0.9.0/signatures.md).
+Arvadio 0.11.0 includes [interactive responses](https://arvadio.github.io/interactive/), themes, adapters and `asgi=True`. For older installations see [0.9.0 signatures](https://arvadio.github.io/releases/0.9.0/signatures.md).
 
 ## Minimal call
 
