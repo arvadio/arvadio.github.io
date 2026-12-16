@@ -75,3 +75,9 @@ Send `Replacement approved. Shipment date unknown.` Check that the reply mention
 A direct model receives one prompt per turn. For follow-up questions that rely on earlier turns, [add graph memory](https://arvadio.github.io/langgraph/graphs/). Remove sensitive customer fields before passing notes to a hosted service. Arvadio renders text and output_text blocks, while reasoning blocks and tool calls stay out of chat text.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Ask for a two-line reply confirming a replacement. Check line count.
+2. Include “arrival unknown” and check that the draft avoids promising a date.
+3. Ask a follow-up that omits the original facts. A direct model needs history supplied explicitly to recall them.

@@ -4,11 +4,11 @@ Source: https://arvadio.github.io/reference/
 
 Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
 
-[PyPI 0.10.0 Python signatures](https://arvadio.github.io/releases/0.10.0/signatures.md) · [PyPI 0.10.0 OpenAPI](https://arvadio.github.io/releases/0.10.0/openapi.json)
+[PyPI 0.10.1 Python signatures](https://arvadio.github.io/releases/0.10.1/signatures.md) · [PyPI 0.10.1 OpenAPI](https://arvadio.github.io/releases/0.10.1/openapi.json)
 
 [Source signatures and defaults](https://arvadio.github.io/signatures.md) · [OpenAPI](https://arvadio.github.io/openapi.json) · [HTTP and SSE](https://arvadio.github.io/protocol/) · [Version changes](https://arvadio.github.io/versions/)
 
-Arvadio 0.10.0 includes [interactive responses](https://arvadio.github.io/interactive/), themes, adapters and `asgi=True`. For older installations see [0.9.0 signatures](https://arvadio.github.io/releases/0.9.0/signatures.md).
+Arvadio 0.10.1 includes [interactive responses](https://arvadio.github.io/interactive/), themes, adapters and `asgi=True`. For older installations see [0.9.0 signatures](https://arvadio.github.io/releases/0.9.0/signatures.md).
 
 ## Minimal call
 
@@ -81,3 +81,9 @@ Use a graph history mapper for saved state instead of an output mapper. See the 
 ## Document input
 
 Pass `file_mapper(question, files)` to either entry point to enable [PDF and text uploads](https://arvadio.github.io/langchain/uploads/). It receives a tuple of `arvadio.UploadedFile` objects and returns the runnable input or graph update. With no attachment the usual `input_mapper` is used. Disable regeneration for file-based inputs because the original bytes are not saved.
+
+## Three examples to try
+
+1. Use a string function for a fixed FAQ. Check that its return value appears as one assistant reply.
+2. Pass an existing graph to serve and set a title. The node code stays unchanged.
+3. Use create_app when your ASGI host owns the server lifecycle. Exercise the returned app with a test client.

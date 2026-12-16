@@ -99,3 +99,9 @@ Enter `Please correct my invoice`, then `My parcel is missing`. Expect Billing f
 A reducer appends each new request and classification. The history mapper handles an unmatched question while the graph is paused. Return only public user and assistant rows. Turn off live streaming if intermediate model output includes private routing details.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Send invoice. The first result should be Billing.
+2. Send a shipping question. Expect Support and check that the earlier pair remains visible.
+3. Open a new thread and submit a third request. Confirm that its first result aligns with its first input.

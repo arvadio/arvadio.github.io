@@ -2,7 +2,13 @@
 
 Source: https://arvadio.github.io/examples/
 
-Try a shipment lookup and build it locally with LangGraph.
+Build a revenue dashboard, loan calculator and order lookup with Python and LangGraph.
+
+## Meridian · Interactive finance workspace
+
+[Download the two-file LangGraph example](https://arvadio.github.io/meridian.zip) and [follow the walkthrough](https://arvadio.github.io/meridian/). Try a revenue chart, a loan payment or an investment projection. All three work with sample data offline.
+
+![Filtering a year of revenue to December](https://arvadio.github.io/meridian.gif)
 
 ## Dispatch · Order tracking
 

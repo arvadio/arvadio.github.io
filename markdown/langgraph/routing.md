@@ -77,3 +77,9 @@ Enter `Canvas tote bag`. Add `Free shipping` and compare the results. Open Activ
 Each parallel node writes a different key. When several branches write the same field, use a reducer. To run just one branch, use conditional edges. The keyword check is an example policy and should be replaced by validation of actual delivery terms.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Send “Free shipping”. Both checks pass.
+2. Send “Blue cotton shirt”. The text is short but lacks shipping details.
+3. Send a listing longer than 160 characters that includes shipping. Only the length check should fail.

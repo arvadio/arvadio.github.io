@@ -36,3 +36,9 @@ The sidebar stores conversation metadata. A function receives just the latest pr
 ## Next steps
 
 [Choose a saver](https://arvadio.github.io/memory/savers/) or [connect a chain](https://arvadio.github.io/langchain/chains/).
+
+## Three examples to try
+
+1. Type “HELLO” and expect lowercase output.
+2. Type “A   B” with extra spaces and expect one space.
+3. Type a second sentence and observe that a stateless function transforms only that sentence.

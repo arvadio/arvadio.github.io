@@ -76,3 +76,9 @@ Send `v2.8 adds weekly CSV exports. Existing exports still work.` Check that the
 Validate template keys before deployment. The input mapper runs once for each prompt. For parsers that emit progressively larger dictionaries, [format the completed result](https://arvadio.github.io/langchain/structured-output/) to avoid duplicated output.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Send “v2.8 adds CSV downloads.” Verify the version survives the rewrite.
+2. Send “Export limit changed from 50 to 75.” Check both numbers and their direction.
+3. Remove the launch date from a draft. Reject any generated announcement that invents one.

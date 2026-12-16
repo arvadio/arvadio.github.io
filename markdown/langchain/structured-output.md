@@ -70,3 +70,9 @@ Send `The same invoice was charged twice yesterday.` Expect a Billing card with 
 Choose a model with schema or tool support. Validate the result before routing a real ticket. A create_agent response_format lives in graph state under `structured_response`. For graphs, expose selected public fields with [history_mapper](https://arvadio.github.io/langgraph/state/).
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Report a duplicate charge. Compare the assigned queue with Billing.
+2. Send a one-sentence issue and compare the displayed priority with the validated object.
+3. Test the presenter with a long summary. Check wrapping on a phone before enabling automatic routing.

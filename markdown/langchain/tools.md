@@ -72,3 +72,9 @@ Select **Express**. The result should be 1–2 business days. Open **Activity** 
 Keep tool details disabled unless a reviewed redaction function strips private fields. If your shipping service is remote, add a timeout and handle unknown services explicitly.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Select Express to see 1–2 business days.
+2. Type standard with a trailing space. Normalization should match the Standard suggestion.
+3. Type overnight. Check the list of supported services before adding a new dictionary entry.

@@ -70,3 +70,9 @@ Send `09:10 checkout errors increased. 09:18 rollback started.` Reload the tab d
 Use a provider with token streaming. For a provider that only sends a final message, the UI displays a waiting indicator. Disable buffering for `/api/events` on reverse proxies. Stop requests are cooperative and a blocking tool may finish first. A model output limit is different from a dropped connection. See [diagnostics](https://arvadio.github.io/errors/).
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Ask for a one-line answer to measure the delay before the first text.
+2. Ask for a numbered list of ten items. Check the last number after the stream finishes.
+3. Stop a long answer and send a new message. Check whether the underlying provider also stops generating.

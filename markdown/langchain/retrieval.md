@@ -78,3 +78,9 @@ Enter `shipping`, then `warranty`. The first answer contains a source and a poli
 Apply access restrictions before retrieval. Index documents outside the request path. Use [retrieval-augmented generation](https://arvadio.github.io/langchain/rag/) when readers need synthesized answers.
 
 [Browse project examples](https://arvadio.github.io/examples/) · [Find an error](https://arvadio.github.io/errors/) · [Python reference](https://arvadio.github.io/reference/)
+
+## Three examples to try
+
+1. Enter shipping to find the matching policy sentence.
+2. Enter SHIPPING to check case normalization.
+3. Enter a made-up word such as zqx. Inspect the empty match path before adding any generative model.
