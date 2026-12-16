@@ -68,6 +68,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 ## Arvadio
 
 - [Python API and implementation guide](https://arvadio.github.io/markdown/api-internals.md): Trace every public Arvadio Python entry point, application option and production callback from configuration through execution, storage and rendering.
+- [AI application benchmarks](https://arvadio.github.io/markdown/benchmarks.md): Reproduce Arvadio 0.11.0 load, spike, recovery and real CPU inference tests. Download latency distributions, failure counts and resource measurements.
 - [Reopen existing conversations](https://arvadio.github.io/markdown/chat-history.md): Connect an existing SQLite checkpointer without copying messages or changing thread IDs.
 - [Command line](https://arvadio.github.io/markdown/cli.md): Run a Python file with project-specific server settings.
 - [Deliver a client application](https://arvadio.github.io/markdown/clients.md): Plan client ownership, license obligations, branding, costs, maintenance, data portability and handover.
