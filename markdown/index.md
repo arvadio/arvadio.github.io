@@ -2,16 +2,7 @@
 
 Source: https://arvadio.github.io/
 
-Build chat apps in Python with Arvadio, LangChain and LangGraph. Stream replies, save conversations and let models build interactive charts, forms and custom browser apps.
-
-Two-hour load test
-  26,058 conversations
-  130,290 requests
-  0 recorded failures
-  590 ms request p95
-
-
-32 simulated users on one host with synthetic replies. Complete streaming responses took 1.5 seconds at p95. [See the setup, earlier failures and recovery results](https://arvadio.github.io/operations/#postgresql-load-and-recovery-exercise).
+Test Python agents locally with Arvadio. Inspect LangChain tool calls, stream replies, resume LangGraph conversations and review human approvals.
 
 ## Install Arvadio
 
@@ -35,6 +26,25 @@ uv add arvadio
 [Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
 
 The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.11.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
+
+## Connect your agent
+
+If `main.py` already exports a compiled LangGraph workflow named `app`, save this beside it.
+
+**playground.py**
+
+```python
+import arvadio
+from main import app
+
+arvadio.serve(app)
+```
+
+```bash
+arvadio run playground.py --no-share
+```
+
+Send a question, open Activity and compare the visible steps with your graph. Start a new chat to test [thread isolation](https://arvadio.github.io/chat-history/). If the response stalls, use the [streaming guide](https://arvadio.github.io/streaming/) and [error codes](https://arvadio.github.io/errors/).
 
 ## See what you can build
 
@@ -161,3 +171,17 @@ Read https://arvadio.github.io/llms.txt and check my installed version.
 For 0.11.0, use https://arvadio.github.io/releases/0.11.0/signatures.md.
 Connect my existing Python workflow in app.py and show how to run it locally.
 ```
+
+## Measured limits
+
+
+  Two-hour load test
+  26,058 conversations
+  130,290 requests
+  0 recorded failures
+  590 ms request p95
+
+
+32 simulated users on one host with synthetic replies. Complete streaming responses took 1.5 seconds at p95. [See the setup, earlier failures and recovery results](https://arvadio.github.io/operations/#postgresql-load-and-recovery-exercise).
+
+[Compare concurrency, failures and inference results](https://arvadio.github.io/benchmarks/).

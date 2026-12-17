@@ -1,6 +1,6 @@
 # Arvadio
 
-> Arvadio — Build beyond the prototype. A Python framework for conversational AI with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.11.0.
+> Arvadio — Build beyond the prototype. A local development playground for Python agents with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.11.0.
 
 ## Install and verify
 
@@ -21,7 +21,7 @@ Arvadio 0.11.0 includes PostgreSQL worker coordination, generative UI and agent 
 
 - [PyPI 0.11.0 Python signatures and defaults](https://arvadio.github.io/releases/0.11.0/signatures.md)
 - [PyPI 0.11.0 OpenAPI contract](https://arvadio.github.io/releases/0.11.0/openapi.json)
-- [Development branch signatures including generative_ui, ui_model, get_tools and ui](https://arvadio.github.io/signatures.md)
+- [Development branch signatures including Display, ComponentRegistry and Playground. Check the installed version first](https://arvadio.github.io/signatures.md)
 - [LangGraph UI binding and fallback](https://arvadio.github.io/markdown/first-graph.md)
 - [Configuration and runtime errors](https://arvadio.github.io/markdown/errors.md)
 
@@ -83,7 +83,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Project examples](https://arvadio.github.io/markdown/examples.md): Run three Python projects with LangGraph and Arvadio. Look up orders, pause for refund approval and explore revenue with a filterable chart.
 - [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
 - [Your first LangGraph app](https://arvadio.github.io/markdown/first-graph.md): Follow one message from START to END and return a reply.
-- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): Build chat apps in Python with Arvadio, LangChain and LangGraph. Stream replies, save conversations and let models build interactive charts, forms and custom browser apps.
+- [Arvadio - Build beyond the prototype.](https://arvadio.github.io/markdown/index.md): Test Python agents locally with Arvadio. Inspect LangChain tool calls, stream replies, resume LangGraph conversations and review human approvals.
 - [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
 - [Interactive responses](https://arvadio.github.io/markdown/interactive.md): Let a chat model choose an editable loan estimate, form, chart or table. Build custom HTML, CSS and JavaScript previews in isolated frames.
 - [Build a finance dashboard with LangGraph](https://arvadio.github.io/markdown/meridian.md): Run an offline Python chat dashboard with an interactive revenue chart, a searchable table and two calculators. Then connect your own LangChain model.
