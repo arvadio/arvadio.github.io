@@ -765,6 +765,19 @@ The launcher reads the `[server]` section in `arvadio.toml` beside the script. I
 
 The terminal prints a [bug report link](https://github.com/arvadio/arvadio/issues/new?template=bug.yml) above the Ctrl+C shortcut. Include the output of `arvadio --version`, a small example, the expected result and what happened. Remove tokens, share URLs and customer data. For a failed preview include the browser version, UI mode and any Activity code.
 
+## Understand startup on the development branch
+
+The launcher obtains effective persistence settings after creating the app. **History** describes the audience for conversations. **Chat storage** identifies where Arvadio keeps thread metadata. **Checkpoints** describes the graph saver. A persistent metadata file alone cannot reconstruct an expired in-memory graph. The terminal omits storage paths, credentials and connection strings.
+
+```bash
+arvadio docs streaming
+arvadio docs threads
+arvadio docs generative-ui
+arvadio docs errors
+```
+
+The first command opens the streaming guide. The next two are shortcuts for chat history and interactive responses. If browser access is unavailable, use `arvadio docs --export guide.md` with a new filename.
+
 ---
 
 # Deliver a client application
@@ -1173,7 +1186,7 @@ Add the following markup to an HTML page served by the same origin as your assis
 
 The embedded frame uses the mounted application's session and theme. Keep credentials on the server. Cross-origin embedding is blocked. The host can change the launcher color with `--arvadio-color` and inline height with `--arvadio-height`.
 
-For a custom React layout, copy both files from [integrations/react](https://github.com/arvadio/arvadio/tree/main/integrations/react) into your project. Call `useArvadio("/assistant/")` inside a component and render `chat?.history` and `chat?.partial`. Send a question with `submit({prompt: "Track A104"})`. The hook polls the HTTP API and exposes open, stop, newChat and submit. It is a source example for text and decisions. For streaming use the [SSE protocol](https://arvadio.github.io/protocol/).
+For a custom React layout, copy the hook and response renderer from [integrations/react](https://github.com/arvadio/arvadio/tree/main/integrations/react) into your project. Call `useArvadio("/assistant/")` inside a component and render `chat?.history` and `chat?.partial`. Send a question with `submit({prompt: "Track A104"})`. The hook polls the HTTP API and exposes open, stop, newChat and submit. It is a source example for text and decisions. For streaming use the [SSE protocol](https://arvadio.github.io/protocol/).
 
 ## Render a custom KPI in your React app
 
@@ -1209,6 +1222,53 @@ The hook uses browser APIs and requires a client-side React environment. Treat t
 1. Choose Outline a report and inspect the heading above the prompt.
 2. Replace the first suggestion with a real research question. Restart and check what reaches Python.
 3. Open the longest suggestion on a narrow screen and confirm it remains readable with your theme.
+
+## Try the inventory workflow in two interfaces
+
+This example requires the development branch. In a checkout, run the commands below with Python 3.11–3.14. The stock records are synthetic and no provider key is needed.
+
+```bash
+python -m pip install -e .
+arvadio run examples/inventory.py --no-share
+```
+
+Choose **A104**. The lookup returns 48 units on hand and 17 reserved. The Python renderer subtracts reservations and shows 31 available. Choose **B225** to check zero availability. **Z999** has no record and should display a message without a new card.
+
+In [inventory.py](https://github.com/arvadio/arvadio/blob/main/examples/inventory.py), the LangChain tool looks up a single SKU. A Pydantic model rejects negative counts and excessive reservations. The LangGraph node adds the result and a text alternative to the message history. Change the lookup to call your own authorized data service, keeping validation and arithmetic in Python.
+
+To render the same data in a trusted React application, mount the graph in your FastAPI service. Place this file in the repository root.
+
+**inventory_service.py**
+
+```python
+from fastapi import FastAPI
+import arvadio
+from examples.inventory import build, options
+
+app = FastAPI()
+app.mount("/assistant", arvadio.create_app(build(), **options()))
+```
+
+Run `uvicorn inventory_service:app`. Serve your React build on the same origin or proxy the mounted path during development. Copy [Inventory.tsx, Response.tsx and useArvadio.ts](https://github.com/arvadio/arvadio/tree/main/integrations/react) into one directory in your React application.
+
+```tsx
+import { Inventory } from "./Inventory"
+
+export default function App() {
+  return <Inventory endpoint="/assistant/" />
+}
+```
+
+The host explicitly provides renderers for `card`, `kpi` and `text`. The server lowers the custom component to those primitives. If the registration disappears or its version changes, Arvadio withholds the saved widget and retains its text alternative. The sample hook polls snapshots and handles prompts and approvals. It has no form submission API or third-party code loader. **Clear view** starts a fresh view and leaves stored records intact.
+
+For a local integration test in the checkout, install the frontend dependencies and Chromium, then run the isolated test host.
+
+```bash
+npm ci --prefix web
+python -m pip install playwright
+python -m playwright install chromium
+python -m scripts.inventory_smoke
+```
 
 ---
 
@@ -1663,6 +1723,16 @@ Include the error code, run ID, Arvadio and Python versions, and a small example
 1. A launch fails before a URL appears. Check the configuration and filename first.
 2. A chat fails after submission. Match its run ID to Activity before changing the model.
 3. A chart becomes text. Check UI01 and the provider’s tool support before retrying the same request.
+
+## Inspect a run locally on the development branch
+
+Run `arvadio run examples/interactive.py --debug --no-share` from a checkout. Send **Sales dashboard**. Open **Developer trace** and filter by a step name or status. The drawer shows the latest execution, measured timing, available token counts, display permissions and storage configuration. If the model omits usage, the drawer reports it as unavailable. Counts can be partial when several calls use different providers.
+
+Open **Check a display specification** and select **Validate only**. In the sample chart change the number `4` to the string `"four"`. Look for the row path `spec.props.data[0]`. Restore a numeric value and check again. This calls `POST /api/validate-display?id=…` for your own conversation. It validates a normalized v1 tree against the allowed built-in components. It never invokes the model, runs a business tool, executes a preview or saves the edited JSON.
+
+Open **Shareable report** and review its contents before downloading. The report excludes message bodies, labels, source locations and exception prose. It still contains the run identifier and available counts. Keep it private if those details are sensitive. Closing the drawer restores focus to the trigger.
+
+Local trace diagnostics are held in a bounded process buffer. A restart, eviction or newer execution can remove these details. The local inspector requires SQLite metadata and loopback developer access. A production trace requires separate server authorization.
 
 ---
 
@@ -2523,6 +2593,54 @@ def reservation_node(state):
 ```
 
 Call `components.preview("stay.summary", {"nights": 3})` in a unit test. Changing the number to a string should fail before the renderer runs. The graph stores a text alternative plus display metadata. The browser receives validated built-in primitives. Preserve message metadata if your state mapper reconstructs messages.
+
+## Edit a generated preview locally on the development branch
+
+Run the offline demo and send **custom workshop**. Choose **View source**. Use **Copy source** or **Download text** to inspect a separate copy. The download uses a text extension to avoid launching a document by accident.
+
+Replace the contents with `<output>Local draft</output>`. Editing stops the previous frame. Select **Run preview** to start a new one. **Reset source** restores the model output, and reload discards unsaved edits. Empty source and edits exceeding 30,000 UTF-16 code units or 32 KiB are blocked. These checks do not verify program correctness.
+
+Runtime errors can produce a line number in the preview panel. Review the script near that line and restart manually. The frame communicates an error signal, never an authorization decision. It runs without same-origin privileges. Browser sandbox controls do not guarantee resource isolation, so previews remain experimental. Do not enter secrets or use untrusted generated code for sensitive work.
+
+### Keep display requests out of the business tool node
+
+On the development branch, wrap your already configured model once in the graph node. Your graph still owns tool execution, approvals and retries.
+
+```python
+from langgraph.prebuilt import ToolNode, tools_condition
+import arvadio
+
+# lookup_stock is your read-only LangChain tool.
+configured = llm.bind_tools([lookup_stock]).with_config(tags=["stock"])
+assistant = arvadio.ui(configured)
+
+def answer(state):
+    return {"messages": [assistant.invoke(state["messages"])]}
+
+builder.add_node("assistant", answer)
+builder.add_node("tools", ToolNode([lookup_stock]))
+builder.add_conditional_edges("assistant", tools_condition)
+builder.add_edge("tools", "assistant")
+```
+
+Use a messages state, connect START to assistant and compile the graph. When the model returns both a stock lookup and a chart in one response, the wrapper keeps the lookup with its original call ID and skips the chart. This prevents ToolNode from trying to execute a display. Ask the model to wait for confirmed stock before drawing a chart on the next turn. A display-only reply keeps the validated presentation in response metadata. Return the complete message so the frontend can recover it. A model invoked directly outside the wrapper needs its own routing logic.
+
+A tool request is never evidence of permission. Check authorization in the business tool and use persistent idempotency keys for writes. The wrapper cannot deduplicate two independent requests from your agent.
+
+### Recover redundant chart settings on a table
+
+With the development version, you can opt in to one narrow correction for models using the flat schema.
+
+```python
+display = arvadio.Display(
+    mode="components",
+    tool_schema="simple",
+    drop_table_chart_hints=True,
+)
+arvadio.serve(llm, generative_ui=display)
+```
+
+Suppose the model sends a table with rows plus `kind="table"` and `xKey="branch"`. Strict validation rejects this combination. With this option, Arvadio removes only short string values for `kind`, `xKey` and `yKey` on a single table call, then validates the remaining object and its rows. No provider retry occurs. Activity records UI01 for a recovered table. Unknown keys, empty rows and mixed calls are ineligible. This preserves what the model supplied. Compare every value against your source of truth before relying on it.
 
 ---
 
