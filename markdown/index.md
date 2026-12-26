@@ -1,8 +1,8 @@
-# Arvadio - Build beyond the prototype.
+# Arvadio — AI Agent Development Toolkit
 
 Source: https://arvadio.github.io/
 
-Test Python agents locally with Arvadio. Inspect LangChain tool calls, stream replies, resume LangGraph conversations and review human approvals.
+Arvadio is an open-source Python toolkit for developing, visualizing, testing and debugging AI agents, with generative UI, interactive components and developer tools.
 
 ## Install Arvadio
 

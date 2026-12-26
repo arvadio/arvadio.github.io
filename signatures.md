@@ -15,7 +15,7 @@ create_app(
     assets: dict[str, str] | None = None,
     font: Literal['system', 'inter', 'serif', 'mono'] = 'inter',
     custom_css: str | None = None,
-    adapter: Union[collections.abc.Callable[[Any], Any], Literal['crewai', 'autogen', 'pydantic_ai', 'pydantic_ai_stream', 'llama_index', 'openai_agents'], NoneType] = None,
+    adapter: Union[collections.abc.Callable[[Any], Any], Literal['crewai', 'autogen', 'pydantic_ai', 'pydantic_ai_stream', 'llama_index', 'llama_index_stream', 'openai_agents_stream', 'openai_agents'], NoneType] = None,
     production: arvadio.policy.Production | None = None,
     brand: str = 'Arvadio',
     logo: str = './logo.png',
@@ -71,7 +71,7 @@ serve(
     assets: dict[str, str] | None = None,
     font: Literal['system', 'inter', 'serif', 'mono'] = 'inter',
     custom_css: str | None = None,
-    adapter: Union[collections.abc.Callable[[Any], Any], Literal['crewai', 'autogen', 'pydantic_ai', 'pydantic_ai_stream', 'llama_index', 'openai_agents'], NoneType] = None,
+    adapter: Union[collections.abc.Callable[[Any], Any], Literal['crewai', 'autogen', 'pydantic_ai', 'pydantic_ai_stream', 'llama_index', 'llama_index_stream', 'openai_agents_stream', 'openai_agents'], NoneType] = None,
     asgi: bool = False,
     production: arvadio.policy.Production | None = None,
     title: str = 'Arvadio',
@@ -134,7 +134,7 @@ ui(
 
 ## arvadio.invoke_ui
 
-Call one unbound chat model in a graph node. Retry rejected UI only as text.
+Call one unbound chat model in a graph node. Preserve developer messages exactly.
 
 ```python
 invoke_ui(
@@ -158,7 +158,7 @@ Display(
     exclude: list[str] = <factory>,
     tool_schema: Literal['compact', 'typed', 'simple'] = 'compact',
     drop_table_chart_hints: bool = False,
-    instructions: Annotated[str, MaxLen(max_length=2000)] = '',
+    retry_without_ui: bool = False,
     intent: Union[Literal['auto', 'always', 'explicit'], collections.abc.Callable[[str], bool]] = 'auto',
     repair: collections.abc.Callable[[dict, str], dict] | None = None,
     project: collections.abc.Callable[[str, str], str] | None = None,

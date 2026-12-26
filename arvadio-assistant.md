@@ -1,6 +1,6 @@
 # Arvadio
 
-> Arvadio — Build beyond the prototype. A local development playground for Python agents with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.11.0.
+> Arvadio — AI Agent Development Toolkit. Build beyond the prototype. A local development playground for Python agents with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.11.0.
 
 ## Install and verify
 
@@ -1069,6 +1069,22 @@ Local trace diagnostics are held in a bounded process buffer. A restart, evictio
 
 A custom `Display.project` callback must return a complete string of 1 to 6,000 characters containing more than whitespace. Serialize approved records with `json.dumps`. A dictionary is invalid. If no records are approved for the current user, keep the primary text response and skip visualization. The warning explains when Arvadio skipped the optional model. A different UI03 warning indicates that the default prompt or answer excerpt was truncated. [Control the data sent to the second model](https://arvadio.github.io/interactive/#control-what-reaches-a-second-model).
 
+## UI02
+
+The development Inspector records UI02 when the configured intent policy skips display tools. With `intent="explicit"`, prefix a visualization request with `/ui `. If a custom policy returns false, inspect its decision for the exact user request. A text response to an ordinary question is expected. [Review the available tools](https://arvadio.github.io/interactive/#components-mode).
+
+## UI03
+
+Use the [projection checks](#ui03-when-preparing-a-secondary-display) to distinguish invalid input from a truncated excerpt. A separate display model must receive only approved data.
+
+## Searching a traceback
+
+Open Search and choose **Paste an error or traceback**. Remove credentials first. The lookup runs in your browser. It matches known error codes, tool names and message fragments. The spelling option expands likely matches. If the result is ambiguous, compare the last exception, failing operation, installed version and provider before changing configuration.
+
+For example, `tool_use_failed`, `render_ui` and `/spec/schema_version` together point to [UI validation](#ui01). Inspect the exact schema sent and the returned arguments. The local Groq SDK regression simulates a provider rejection. It does not establish which hosted model versions reject the schema. HTTP 400 alone cannot identify this failure.
+
+A service response of 401 or 403 can indicate [access problems](#model01), while 429 may indicate [rate limiting](#model02). For timeouts and 5xx responses, check [connectivity](#net01) and confirm whether a business action already ran before retrying. A browser receiving 403 from Arvadio itself needs a separate check of its session and origin.
+
 ---
 
 # Project examples
@@ -1292,7 +1308,7 @@ Ask “Show a loan calculator for $12,000 at 5% over two years.” Change `gener
 
 `arvadio.ui` binds the permitted definitions and preserves a validated result in the returned AIMessage metadata. Return the entire message in state. Converting it to `answer.content` loses the widget. On the next turn the provider sees a normal assistant message with no outstanding display tool request. The server checks the component types again before emitting UI events. One valid answer takes one model call.
 
-A rejected schema or malformed arguments can trigger one additional text-only call if no usable text exists. The helper retries only the model. A completed graph or business action is never repeated for rendering. Open Activity for `UI01`. For debugging, run locally with `arvadio run app.py --debug --no-share`. See [UI fallback](https://arvadio.github.io/errors/#ui01).
+In 0.11.0 a rejected schema or malformed arguments can trigger one additional text-only call if no usable text exists. In development this requires explicit [retry consent](https://arvadio.github.io/interactive/#recovery-and-migration). The helper retries only the model. A completed graph or business action is never repeated for rendering. Open Activity for `UI01`. For debugging, run locally with `arvadio run app.py --debug --no-share`. See [UI fallback](https://arvadio.github.io/errors/#ui01).
 
 ### Example with ChatGroq
 
