@@ -23,15 +23,9 @@ uv add arvadio
 
 
 
-[Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
+If your `main.py` exports a compiled LangGraph workflow as `app`, save this as `app.py` beside it. Keep terminal input loops under a main guard.
 
-The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.11.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
-
-## Connect your agent
-
-If `main.py` already exports a compiled LangGraph workflow named `app`, save this beside it.
-
-**playground.py**
+**app.py**
 
 ```python
 import arvadio
@@ -41,10 +35,33 @@ arvadio.serve(app)
 ```
 
 ```bash
-arvadio run playground.py --no-share
+arvadio run app.py --no-share
 ```
 
-Send a question, open Activity and compare the visible steps with your graph. Start a new chat to test [thread isolation](https://arvadio.github.io/chat-history/). If the response stalls, use the [streaming guide](https://arvadio.github.io/streaming/) and [error codes](https://arvadio.github.io/errors/).
+[Connect an existing agent](https://arvadio.github.io/quickstart/existing/) · [Start with ChatOpenAI](https://arvadio.github.io/quickstart/openai/) · [Build a graph](https://arvadio.github.io/quickstart/langgraph/)
+
+[Five-minute offline quickstart](https://arvadio.github.io/quickstart/) · [Installation options](https://arvadio.github.io/installation/) · [Upgrade guide](https://arvadio.github.io/versions/)
+
+The [arvadio package on PyPI](https://pypi.org/project/arvadio/) includes the React interface and FastAPI server. Version 0.11.0 starts privately. On 0.8.0, use `--no-share` to disable automatic sharing.
+
+## Follow a tool call
+
+![Warehouse answer alongside Developer trace, showing the stock node, inventory tool and streamed model output](https://arvadio.github.io/warehouse-trace.png)
+
+[Warehouse example](https://github.com/arvadio/arvadio/blob/main/examples/warehouse.py) · Development build 0.12.0.dev0 · LangGraph with an offline LangChain model fixture.
+
+From the source checkout, run `arvadio run examples/warehouse.py --debug --no-share`. Ask **How many T12 units are available?** and open **Developer trace**. Look for one inventory call and one model call. The example streams a fixed response based on a real local lookup. Its timing does not predict hosted performance.
+
+## Explore the playground
+
+
+- [Streaming](https://arvadio.github.io/streaming/): Choose the graph node your users hear from.
+- [Threads](https://arvadio.github.io/threads/): Reopen a chat and check what the agent remembers.
+- [Generative UI](https://arvadio.github.io/interactive/): Turn a model tool call into an interactive view.
+- [Tools and approvals](https://arvadio.github.io/workflows/): Pause before a tool changes a record.
+- [Debugging](https://arvadio.github.io/debugging/): Trace a failed turn from browser to model.
+- [Customization](https://arvadio.github.io/customize/): Change the welcome screen, colors and prompts.
+
 
 ## See what you can build
 
@@ -113,21 +130,6 @@ arvadio run kyoto.py
 
 
 
-## Already have a graph?
-
-If `main.py` exports a compiled graph called `app`, add this file beside it.
-
-**app.py**
-
-```python
-import arvadio
-from main import app
-
-arvadio.serve(app, title="Support desk")
-```
-
-[Install Arvadio](https://arvadio.github.io/installation/), then run `uv run arvadio run app.py --no-share`. The Python package includes the browser client.
-
 ## Find your integration
 
 
@@ -172,16 +174,6 @@ For 0.11.0, use https://arvadio.github.io/releases/0.11.0/signatures.md.
 Connect my existing Python workflow in app.py and show how to run it locally.
 ```
 
-## Measured limits
+## Project resources
 
-
-  Two-hour load test
-  26,058 conversations
-  130,290 requests
-  0 recorded failures
-  590 ms request p95
-
-
-32 simulated users on one host with synthetic replies. Complete streaming responses took 1.5 seconds at p95. [See the setup, earlier failures and recovery results](https://arvadio.github.io/operations/#postgresql-load-and-recovery-exercise).
-
-[Compare concurrency, failures and inference results](https://arvadio.github.io/benchmarks/).
+[Benchmarks and limitations](https://arvadio.github.io/benchmarks/) · [Versions](https://arvadio.github.io/versions/) · [Support](https://github.com/arvadio/arvadio/blob/main/SUPPORT.md) · [Contributing](https://github.com/arvadio/arvadio/blob/main/CONTRIBUTING.md) · [Security](https://github.com/arvadio/arvadio/security/policy) · [Apache 2.0](https://github.com/arvadio/arvadio/blob/main/LICENSE)

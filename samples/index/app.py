@@ -1,4 +1,4 @@
 import arvadio
 from main import app
 
-arvadio.serve(app, title="Support desk")
+arvadio.serve(app)

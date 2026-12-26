@@ -1,0 +1,4 @@
+from main import llm
+import arvadio
+
+arvadio.serve(llm, generative_ui="full")

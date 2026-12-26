@@ -75,29 +75,59 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Component compatibility](https://arvadio.github.io/markdown/compatibility.md): Choose the adapter that matches the input and output of your component.
 - [Interactive component reference](https://arvadio.github.io/markdown/components.md): Understand every Arvadio UI type, model tool arguments, client rendering, editable fields, formulas, charts, media, actions and validation limits.
 - [How a turn works](https://arvadio.github.io/markdown/concepts.md): Follow a message from the composer to a Python function and back to the browser.
+- [Playground configuration](https://arvadio.github.io/markdown/configuration.md): Choose which settings belong in Python, which belong to the launcher and which change the workflow.
+- [Branding and welcome screen](https://arvadio.github.io/markdown/customization/branding.md): Distinguish your support desk from the agent that answers questions.
+- [Custom CSS and localization](https://arvadio.github.io/markdown/customization/css-localization.md): Localize the welcome copy and scope a visual change to the welcome heading.
+- [Custom panels and renderers](https://arvadio.github.io/markdown/customization/extensions.md): Choose a supported extension point before forking the frontend.
+- [Sidebar and layout](https://arvadio.github.io/markdown/customization/layout.md): Make a single-purpose lookup screen without a conversation picker.
+- [Composer and messages](https://arvadio.github.io/markdown/customization/messages.md): Give people a useful example before they send a message and bound input size.
+- [Theme and design tokens](https://arvadio.github.io/markdown/customization/theme.md): Match the interface to the operating system and set an accent color.
 - [Customize the chat](https://arvadio.github.io/markdown/customize.md): Customize an Arvadio chat app with welcome text, starter prompts, accent colors and a tailored message composer.
+- [Developer Inspector](https://arvadio.github.io/markdown/debugging.md): Trace a timeout with a controlled example before debugging a real provider.
+- [Export a debug report](https://arvadio.github.io/markdown/debugging/reports.md): Collect reproducible version information without exporting prompts, keys or checkpoint contents.
+- [Streaming and history failures](https://arvadio.github.io/markdown/debugging/streaming-history.md): Compare terminal and browser answers using the same input history and observe where output diverges.
+- [Tool and graph failures](https://arvadio.github.io/markdown/debugging/tools-graphs.md): Locate a graph failure without running a side-effecting tool twice.
 - [Run and deploy](https://arvadio.github.io/markdown/deployment.md): Run Arvadio locally or mount its FastAPI app on an ASGI server. Configure sharing, storage and deployment safeguards.
 - [Debug a failed model or tool call](https://arvadio.github.io/markdown/diagnostics.md): Reproduce a Groq tool rejection, read sanitized Arvadio diagnostics, distinguish a UI fallback from a fatal failure, and check streaming and SQLite history.
 - [PostgreSQL workers and failover](https://arvadio.github.io/markdown/distributed.md): Run stateless API replicas and PostgreSQL workers, choose a retry policy and test recovery under load.
 - [Error reference](https://arvadio.github.io/markdown/errors.md): Match a failed chat to its server log and resolve provider, graph, database and tool failures.
 - [Project examples](https://arvadio.github.io/markdown/examples.md): Run three Python projects with LangGraph and Arvadio. Look up orders, pause for refund approval and explore revenue with a filterable chart.
+- [Recipes for existing projects](https://arvadio.github.io/markdown/examples/recipes.md): Turn a Python lookup into a small service directory with typed input and formatted output.
 - [Your first LangChain app](https://arvadio.github.io/markdown/first-chain.md): Learn how a prompt, a model and an output parser work together.
 - [Your first LangGraph app](https://arvadio.github.io/markdown/first-graph.md): Follow one message from START to END and return a reply.
+- [Model compatibility](https://arvadio.github.io/markdown/generative-ui/compatibility.md): Check tool availability, first-pass validity and interaction success separately before choosing a model.
+- [Generated HTML apps](https://arvadio.github.io/markdown/generative-ui/custom-apps.md): Try a self-contained interactive preview when a fixed display cannot express the requested behavior.
+- [Register a custom component](https://arvadio.github.io/markdown/generative-ui/custom-components.md): Define an application-owned data contract and preview its renderer without calling a model.
+- [Custom display tools](https://arvadio.github.io/markdown/generative-ui/custom-tools.md): Inspect the display functions before combining them with business tools.
+- [Debug a missing display](https://arvadio.github.io/markdown/generative-ui/debugging.md): Reproduce a rejected display without rerunning a production workflow.
+- [Use UI inside LangGraph](https://arvadio.github.io/markdown/generative-ui/langgraph.md): Bind display tools at the model call inside an existing graph and keep a single model invocation.
+- [Connect a model](https://arvadio.github.io/markdown/generative-ui/models.md): Offer a model display tools while keeping ordinary questions conversational.
+- [State, events and submissions](https://arvadio.github.io/markdown/generative-ui/state-events.md): Trace the difference between editing a form, submitting it and authorizing a business action.
 - [Arvadio — AI Agent Development Toolkit](https://arvadio.github.io/markdown/index.md): Arvadio is an open-source Python toolkit for developing, visualizing, testing and debugging AI agents, with generative UI, interactive components and developer tools.
 - [Installation](https://arvadio.github.io/markdown/installation.md): Install Python dependencies with pip or uv and verify the CLI.
 - [Interactive responses](https://arvadio.github.io/markdown/interactive.md): Let a chat model choose an editable loan estimate, form, chart or table. Build custom HTML, CSS and JavaScript previews in isolated frames.
 - [Build a finance dashboard with LangGraph](https://arvadio.github.io/markdown/meridian.md): Run an offline Python chat dashboard with an interactive revenue chart, a searchable table and two calculators. Then connect your own LangChain model.
 - [Operate and recover a deployment](https://arvadio.github.io/markdown/operations.md): Run health checks, recover interrupted work, validate backups and interpret Arvadio workload measurements.
+- [What is Arvadio?](https://arvadio.github.io/markdown/overview.md): Choose a starting point for an existing Python agent, a new LangGraph workflow or an offline chat. Trace the first request from browser to Python.
+- [Persistence and storage](https://arvadio.github.io/markdown/persistence.md): Decide where to store UI history, graph checkpoints and facts shared across conversations.
 - [Deploy on one host](https://arvadio.github.io/markdown/production.md): Connect a FastAPI service to an identity provider, protect a mounted chat app and verify storage and readiness.
 - [HTTP and streaming contracts](https://arvadio.github.io/markdown/protocol.md): Use the Arvadio HTTP API with owner-scoped threads, idempotent submissions, replay cursors, export and cooperative stop.
 - [Choose a model provider](https://arvadio.github.io/markdown/providers.md): Connect Arvadio to hosted or local models through LangChain, including OpenAI, Anthropic, Gemini, Groq and Ollama.
 - [Build your first chat app](https://arvadio.github.io/markdown/quickstart.md): Run a local order lookup in one Python file, test it in the browser and connect an existing LangChain or LangGraph workflow.
+- [Connect an existing agent](https://arvadio.github.io/markdown/quickstart/existing.md): Keep your agent code in its current module and launch Arvadio from a separate entry point.
+- [Quickstart with LangGraph](https://arvadio.github.io/markdown/quickstart/langgraph.md): Watch a compiled graph remember earlier turns without sending messages to a provider.
+- [Quickstart with ChatOpenAI](https://arvadio.github.io/markdown/quickstart/openai.md): Connect a chat model directly and check a streamed answer before adding a graph.
 - [Python API](https://arvadio.github.io/markdown/reference.md): Explore arvadio.serve, arvadio.create_app and UploadedFile with Python examples for chat, storage, callbacks and uploads.
+- [Stop, regenerate and continue](https://arvadio.github.io/markdown/run-controls.md): Cancel an unfinished reply and decide when repeating a turn is safe.
 - [From a message to a streamed reply](https://arvadio.github.io/markdown/runtime.md): Trace a Python or LangGraph turn from the React composer through FastAPI, worker execution, SSE replay, checkpoint reads and the final chat snapshot.
-- [Streaming and recovery](https://arvadio.github.io/markdown/streaming.md): Stream only the final LangGraph response in Arvadio and keep intermediate workflow messages out of chat.
+- [Sharing and privacy](https://arvadio.github.io/markdown/sharing.md): Move a local demo onto a private network without exposing the developer’s checkpoint history.
+- [Streaming](https://arvadio.github.io/markdown/streaming.md): Stream only the final LangGraph response in Arvadio and keep intermediate workflow messages out of chat.
 - [Build a support desk with approvals](https://arvadio.github.io/markdown/support-desk.md): Follow a test refund through LangGraph state, checkpoint recovery, role checks and an idempotent ledger.
 - [Test without a provider](https://arvadio.github.io/markdown/testing.md): Run the same compiled graph in your test suite and browser with deterministic answers.
+- [Threads and chat history](https://arvadio.github.io/markdown/threads.md): Separate the conversation picker from the memory used by your agent.
+- [Tools and activity](https://arvadio.github.io/markdown/tool-activity.md): Follow a read-only tool call from a user question to its result without opening up sensitive arguments.
 - [Troubleshooting](https://arvadio.github.io/markdown/troubleshooting.md): Diagnose Arvadio startup issues, missing conversations and interrupted replies with practical troubleshooting steps.
+- [File uploads](https://arvadio.github.io/markdown/uploads.md): Accept a CSV attachment in Python without hardcoding a local path or sending the file to a model.
 - [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare Arvadio releases through 0.11.0 and migrate sharing and persistence.
 - [Interrupts and human approval](https://arvadio.github.io/markdown/workflows.md): Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
 
