@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/customization/messages/
 
 Give people a useful example before they send a message and bound input size.
 
-Give people a useful example before they send a message and bound input size.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

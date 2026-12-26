@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/customization/theme/
 
 Match the interface to the operating system and set an accent color.
 
-Match the interface to the operating system and set an accent color.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/threads/
 
 Separate the conversation picker from the memory used by your agent.
 
-Separate the conversation picker from the memory used by your agent.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

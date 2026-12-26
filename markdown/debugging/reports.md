@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/debugging/reports/
 
 Collect reproducible version information without exporting prompts, keys or checkpoint contents.
 
-Collect reproducible version information without exporting prompts, keys or checkpoint contents.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

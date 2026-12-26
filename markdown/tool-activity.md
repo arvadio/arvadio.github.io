@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/tool-activity/
 
 Follow a read-only tool call from a user question to its result without opening up sensitive arguments.
 
-Follow a read-only tool call from a user question to its result without opening up sensitive arguments.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

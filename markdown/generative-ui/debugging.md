@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/generative-ui/debugging/
 
 Reproduce a rejected display without rerunning a production workflow.
 
-Reproduce a rejected display without rerunning a production workflow.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

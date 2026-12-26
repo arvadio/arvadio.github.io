@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/quickstart/langgraph/
 
 Watch a compiled graph remember earlier turns without sending messages to a provider.
 
-Watch a compiled graph remember earlier turns without sending messages to a provider.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

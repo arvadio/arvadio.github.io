@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/quickstart/existing/
 
 Keep your agent code in its current module and launch Arvadio from a separate entry point.
 
-Keep your agent code in its current module and launch Arvadio from a separate entry point.
-
 ## Try it locally
 
 Install Arvadio in the same environment as your project. Export your existing callable, runnable or compiled graph as `app`. For a working offline example, copy the [counting graph](https://arvadio.github.io/quickstart/langgraph/) into `main.py` without its last serve call. Keep this file beside `main.py`.

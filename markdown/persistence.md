@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/persistence/
 
 Decide where to store UI history, graph checkpoints and facts shared across conversations.
 
-Decide where to store UI history, graph checkpoints and facts shared across conversations.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/quickstart/openai/
 
 Connect a chat model directly and check a streamed answer before adding a graph.
 
-Connect a chat model directly and check a streamed answer before adding a graph.
-
 ## Try it locally
 
 This example can incur provider charges. For a free local walkthrough use the [offline quickstart](https://arvadio.github.io/quickstart/). Install `pip install arvadio langchain langchain-openai` or `uv add arvadio langchain langchain-openai`. Set `OPENAI_API_KEY` through your secret manager and `OPENAI_MODEL` to a chat model available to your account.

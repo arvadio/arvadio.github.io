@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/customization/layout/
 
 Make a single-purpose lookup screen without a conversation picker.
 
-Make a single-purpose lookup screen without a conversation picker.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

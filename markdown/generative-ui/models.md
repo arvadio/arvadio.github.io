@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/generative-ui/models/
 
 Offer a model display tools while keeping ordinary questions conversational.
 
-Offer a model display tools while keeping ordinary questions conversational.
-
 ## Try it locally
 
 If you have a tool-capable model called `llm` in `main.py`, keep it. Otherwise install `arvadio`, `langchain` and your [provider package](https://arvadio.github.io/providers/). Configure its credentials and set `CHAT_MODEL` to the provider and model ID, for example `openai:gpt-4.1-mini`. Model requests can incur charges.

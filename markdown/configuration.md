@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/configuration/
 
 Choose which settings belong in Python, which belong to the launcher and which change the workflow.
 
-Choose which settings belong in Python, which belong to the launcher and which change the workflow.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/generative-ui/custom-tools/
 
 Inspect the display functions before combining them with business tools.
 
-Inspect the display functions before combining them with business tools.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

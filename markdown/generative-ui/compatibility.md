@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/generative-ui/compatibility/
 
 Check tool availability, first-pass validity and interaction success separately before choosing a model.
 
-Check tool availability, first-pass validity and interaction success separately before choosing a model.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

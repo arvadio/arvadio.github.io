@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/customization/branding/
 
 Distinguish your support desk from the agent that answers questions.
 
-Distinguish your support desk from the agent that answers questions.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

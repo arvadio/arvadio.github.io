@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/run-controls/
 
 Cancel an unfinished reply and decide when repeating a turn is safe.
 
-Cancel an unfinished reply and decide when repeating a turn is safe.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

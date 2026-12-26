@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/customization/extensions/
 
 Choose a supported extension point before forking the frontend.
 
-Choose a supported extension point before forking the frontend.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

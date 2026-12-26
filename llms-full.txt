@@ -689,8 +689,6 @@ Source: https://arvadio.github.io/cli/
 
 Run a Python file with project-specific server settings.
 
-Run a Python file with project-specific server settings.
-
 ## Run the example
 
 From the project directory, run `uv run arvadio run app.py --no-share --port 8700 --no-browser` and open http://127.0.0.1:8700.
@@ -855,8 +853,6 @@ For recurring invoices, [export run usage](https://arvadio.github.io/protocol/#u
 # Component compatibility
 
 Source: https://arvadio.github.io/compatibility/
-
-Choose the adapter that matches the input and output of your component.
 
 Choose the adapter that matches the input and output of your component.
 
@@ -1132,8 +1128,6 @@ Source: https://arvadio.github.io/concepts/
 
 Follow a message from the composer to a Python function and back to the browser.
 
-Follow a message from the composer to a Python function and back to the browser.
-
 ## Run the example
 
 Save the following function in `app.py`. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Send `New   York`. The answer is `new york`.
@@ -1176,8 +1170,6 @@ The sidebar stores conversation metadata. A function receives just the latest pr
 # Playground configuration
 
 Source: https://arvadio.github.io/configuration/
-
-Choose which settings belong in Python, which belong to the launcher and which change the workflow.
 
 Choose which settings belong in Python, which belong to the launcher and which change the workflow.
 
@@ -1235,8 +1227,6 @@ Source: https://arvadio.github.io/customization/branding/
 
 Distinguish your support desk from the agent that answers questions.
 
-Distinguish your support desk from the agent that answers questions.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -1278,8 +1268,6 @@ Use at most four short suggestions. Avoid patient identifiers, customer names or
 # Custom CSS and localization
 
 Source: https://arvadio.github.io/customization/css-localization/
-
-Localize the welcome copy and scope a visual change to the welcome heading.
 
 Localize the welcome copy and scope a visual change to the welcome heading.
 
@@ -1327,8 +1315,6 @@ Source: https://arvadio.github.io/customization/extensions/
 
 Choose a supported extension point before forking the frontend.
 
-Choose a supported extension point before forking the frontend.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -1370,8 +1356,6 @@ Avoid importing internal client modules as a stable SDK. Keep business actions i
 # Sidebar and layout
 
 Source: https://arvadio.github.io/customization/layout/
-
-Make a single-purpose lookup screen without a conversation picker.
 
 Make a single-purpose lookup screen without a conversation picker.
 
@@ -1419,8 +1403,6 @@ Source: https://arvadio.github.io/customization/messages/
 
 Give people a useful example before they send a message and bound input size.
 
-Give people a useful example before they send a message and bound input size.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -1462,8 +1444,6 @@ For truncated answers inspect the finish reason. Changing the composer limit can
 # Theme and design tokens
 
 Source: https://arvadio.github.io/customization/theme/
-
-Match the interface to the operating system and set an accent color.
 
 Match the interface to the operating system and set an accent color.
 
@@ -1665,8 +1645,6 @@ Source: https://arvadio.github.io/debugging/
 
 Trace a timeout with a controlled example before debugging a real provider.
 
-Trace a timeout with a controlled example before debugging a real provider.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -1709,8 +1687,6 @@ Keep debug sessions on loopback. If the trace is unavailable check the installed
 # Export a debug report
 
 Source: https://arvadio.github.io/debugging/reports/
-
-Collect reproducible version information without exporting prompts, keys or checkpoint contents.
 
 Collect reproducible version information without exporting prompts, keys or checkpoint contents.
 
@@ -1766,8 +1742,6 @@ Source: https://arvadio.github.io/debugging/streaming-history/
 
 Compare terminal and browser answers using the same input history and observe where output diverges.
 
-Compare terminal and browser answers using the same input history and observe where output diverges.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -1816,8 +1790,6 @@ If the final state is complete but the browser text is short, inspect SSE reconn
 # Tool and graph failures
 
 Source: https://arvadio.github.io/debugging/tools-graphs/
-
-Locate a graph failure without running a side-effecting tool twice.
 
 Locate a graph failure without running a side-effecting tool twice.
 
@@ -2555,8 +2527,6 @@ Source: https://arvadio.github.io/examples/recipes/
 
 Turn a Python lookup into a small service directory with typed input and formatted output.
 
-Turn a Python lookup into a small service directory with typed input and formatted output.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -2841,8 +2811,6 @@ Source: https://arvadio.github.io/generative-ui/compatibility/
 
 Check tool availability, first-pass validity and interaction success separately before choosing a model.
 
-Check tool availability, first-pass validity and interaction success separately before choosing a model.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -2896,8 +2864,6 @@ Source: https://arvadio.github.io/generative-ui/custom-apps/
 
 Try a self-contained interactive preview when a fixed display cannot express the requested behavior.
 
-Try a self-contained interactive preview when a fixed display cannot express the requested behavior.
-
 ## Try it locally
 
 If you have a tool-capable model called `llm` in `main.py`, keep it. Otherwise install `arvadio`, `langchain` and your [provider package](https://arvadio.github.io/providers/). Configure its credentials and set `CHAT_MODEL` to the provider and model ID, for example `openai:gpt-4.1-mini`. Model requests can incur charges.
@@ -2947,8 +2913,6 @@ Do not type secrets into generated forms. Sandboxing cannot guarantee correct ca
 # Register a custom component
 
 Source: https://arvadio.github.io/generative-ui/custom-components/
-
-Define an application-owned data contract and preview its renderer without calling a model.
 
 Define an application-owned data contract and preview its renderer without calling a model.
 
@@ -3008,8 +2972,6 @@ Source: https://arvadio.github.io/generative-ui/custom-tools/
 
 Inspect the display functions before combining them with business tools.
 
-Inspect the display functions before combining them with business tools.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -3060,8 +3022,6 @@ Source: https://arvadio.github.io/generative-ui/debugging/
 
 Reproduce a rejected display without rerunning a production workflow.
 
-Reproduce a rejected display without rerunning a production workflow.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -3103,8 +3063,6 @@ Check the configured mode, supported client, provider response and field path. F
 # Use UI inside LangGraph
 
 Source: https://arvadio.github.io/generative-ui/langgraph/
-
-Bind display tools at the model call inside an existing graph and keep a single model invocation.
 
 Bind display tools at the model call inside an existing graph and keep a single model invocation.
 
@@ -3170,8 +3128,6 @@ Source: https://arvadio.github.io/generative-ui/models/
 
 Offer a model display tools while keeping ordinary questions conversational.
 
-Offer a model display tools while keeping ordinary questions conversational.
-
 ## Try it locally
 
 If you have a tool-capable model called `llm` in `main.py`, keep it. Otherwise install `arvadio`, `langchain` and your [provider package](https://arvadio.github.io/providers/). Configure its credentials and set `CHAT_MODEL` to the provider and model ID, for example `openai:gpt-4.1-mini`. Model requests can incur charges.
@@ -3221,8 +3177,6 @@ If the model prints source code, verify that the active model accepts tool defin
 # State, events and submissions
 
 Source: https://arvadio.github.io/generative-ui/state-events/
-
-Trace the difference between editing a form, submitting it and authorizing a business action.
 
 Trace the difference between editing a form, submitting it and authorizing a business action.
 
@@ -6160,8 +6114,6 @@ Source: https://arvadio.github.io/persistence/
 
 Decide where to store UI history, graph checkpoints and facts shared across conversations.
 
-Decide where to store UI history, graph checkpoints and facts shared across conversations.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -6568,8 +6520,6 @@ Source: https://arvadio.github.io/quickstart/existing/
 
 Keep your agent code in its current module and launch Arvadio from a separate entry point.
 
-Keep your agent code in its current module and launch Arvadio from a separate entry point.
-
 ## Try it locally
 
 Install Arvadio in the same environment as your project. Export your existing callable, runnable or compiled graph as `app`. For a working offline example, copy the [counting graph](https://arvadio.github.io/quickstart/langgraph/) into `main.py` without its last serve call. Keep this file beside `main.py`.
@@ -6622,8 +6572,6 @@ Source: https://arvadio.github.io/quickstart/langgraph/
 
 Watch a compiled graph remember earlier turns without sending messages to a provider.
 
-Watch a compiled graph remember earlier turns without sending messages to a provider.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -6672,8 +6620,6 @@ If the count keeps restarting, check that you reuse one compiled graph and one s
 # Quickstart with ChatOpenAI
 
 Source: https://arvadio.github.io/quickstart/openai/
-
-Connect a chat model directly and check a streamed answer before adding a graph.
 
 Connect a chat model directly and check a streamed answer before adding a graph.
 
@@ -6811,8 +6757,6 @@ Pass `file_mapper(question, files)` to either entry point to enable [PDF and tex
 # Stop, regenerate and continue
 
 Source: https://arvadio.github.io/run-controls/
-
-Cancel an unfinished reply and decide when repeating a turn is safe.
 
 Cancel an unfinished reply and decide when repeating a turn is safe.
 
@@ -6964,8 +6908,6 @@ Continue with [saved conversation discovery](https://arvadio.github.io/chat-hist
 # Sharing and privacy
 
 Source: https://arvadio.github.io/sharing/
-
-Move a local demo onto a private network without exposing the developer’s checkpoint history.
 
 Move a local demo onto a private network without exposing the developer’s checkpoint history.
 
@@ -7245,8 +7187,6 @@ Source: https://arvadio.github.io/testing/
 
 Run the same compiled graph in your test suite and browser with deterministic answers.
 
-Run the same compiled graph in your test suite and browser with deterministic answers.
-
 ## Run the example
 
 Save both files in one folder. Run `arvadio run app.py --no-share` or `uv run arvadio run app.py --no-share`. Any question should produce **Ready.**
@@ -7318,8 +7258,6 @@ Source: https://arvadio.github.io/threads/
 
 Separate the conversation picker from the memory used by your agent.
 
-Separate the conversation picker from the memory used by your agent.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
@@ -7368,8 +7306,6 @@ A different browser profile, origin or cleared site data can change the visible 
 # Tools and activity
 
 Source: https://arvadio.github.io/tool-activity/
-
-Follow a read-only tool call from a user question to its result without opening up sensitive arguments.
 
 Follow a read-only tool call from a user question to its result without opening up sensitive arguments.
 
@@ -7470,8 +7406,6 @@ Check provider credentials on the server, model availability and request quota. 
 # File uploads
 
 Source: https://arvadio.github.io/uploads/
-
-Accept a CSV attachment in Python without hardcoding a local path or sending the file to a model.
 
 Accept a CSV attachment in Python without hardcoding a local path or sending the file to a model.
 

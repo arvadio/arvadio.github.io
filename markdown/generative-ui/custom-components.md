@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/generative-ui/custom-components/
 
 Define an application-owned data contract and preview its renderer without calling a model.
 
-Define an application-owned data contract and preview its renderer without calling a model.
-
 ## Try it locally
 
 :::caution[Development branch]

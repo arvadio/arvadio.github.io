@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/uploads/
 
 Accept a CSV attachment in Python without hardcoding a local path or sending the file to a model.
 
-Accept a CSV attachment in Python without hardcoding a local path or sending the file to a model.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

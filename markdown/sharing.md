@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/sharing/
 
 Move a local demo onto a private network without exposing the developer’s checkpoint history.
 
-Move a local demo onto a private network without exposing the developer’s checkpoint history.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

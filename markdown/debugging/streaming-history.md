@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/debugging/streaming-history/
 
 Compare terminal and browser answers using the same input history and observe where output diverges.
 
-Compare terminal and browser answers using the same input history and observe where output diverges.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

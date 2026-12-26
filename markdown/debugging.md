@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/debugging/
 
 Trace a timeout with a controlled example before debugging a real provider.
 
-Trace a timeout with a controlled example before debugging a real provider.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.

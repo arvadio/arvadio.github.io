@@ -4,8 +4,6 @@ Source: https://arvadio.github.io/debugging/tools-graphs/
 
 Locate a graph failure without running a side-effecting tool twice.
 
-Locate a graph failure without running a side-effecting tool twice.
-
 ## Try it locally
 
 Use [Python 3.11–3.14 with Arvadio installed](https://arvadio.github.io/installation/). This example runs locally without a provider account.
