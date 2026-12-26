@@ -49,4 +49,4 @@ arvadio run app.py --no-share
 | Why did a chart become text? | [Display diagnostics](https://arvadio.github.io/generative-ui/debugging/) |
 | Can I open it on a phone? | [Sharing and privacy](https://arvadio.github.io/sharing/) |
 
-Check [your installed version](https://arvadio.github.io/versions/) before using development-only examples. Keep the local server private while testing with customer data.
+Check [your installed version](https://arvadio.github.io/versions/) before using examples added in 0.11.1. Keep the local server private while testing with customer data.

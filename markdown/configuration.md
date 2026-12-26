@@ -48,4 +48,4 @@ For an unexpected keyword error, run `python -c "import arvadio; print(arvadio._
 
 ## Next steps
 
-[All settings and defaults](https://arvadio.github.io/api-internals/) · [Release signature](https://arvadio.github.io/releases/0.11.0/signatures.md) · [CLI flags](https://arvadio.github.io/cli/)
+[All settings and defaults](https://arvadio.github.io/api-internals/) · [Release signature](https://arvadio.github.io/releases/0.11.1/signatures.md) · [CLI flags](https://arvadio.github.io/cli/)

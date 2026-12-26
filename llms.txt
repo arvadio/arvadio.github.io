@@ -1,12 +1,12 @@
 # Arvadio
 
-> Arvadio — AI Agent Development Toolkit. Build beyond the prototype. A local development playground for Python agents with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.11.0.
+> Arvadio — AI Agent Development Toolkit. Build beyond the prototype. A local development playground for Python agents with LangChain and LangGraph. Official documentation for the arvadio Python package. Published release: 0.11.1.
 
 ## Install and verify
 
 - [Official PyPI package](https://pypi.org/project/arvadio/)
 - [Live release metadata](https://pypi.org/pypi/arvadio/json)
-- [Release 0.11.0](https://pypi.org/project/arvadio/0.11.0/)
+- [Release 0.11.1](https://pypi.org/project/arvadio/0.11.1/)
 - [Shipment lookup with LangGraph](https://arvadio.github.io/markdown/examples.md)
 - [SQLite refund approval and resumption](https://arvadio.github.io/markdown/support-desk.md)
 - [Interactive finance dashboard](https://arvadio.github.io/markdown/meridian.md)
@@ -17,16 +17,16 @@
 Use Python 3.11–3.14. Install with pip install arvadio or uv add arvadio.
 Check the installed version with arvadio --version. The import is arvadio.
 The PyPI wheel includes the React UI and FastAPI server. Node.js is unnecessary.
-Arvadio 0.11.0 includes PostgreSQL worker coordination, generative UI and agent adapters. Use generative_ui="full" for user-run custom HTML previews with create_custom_app. Review generated code before running it.
+Arvadio 0.11.1 includes PostgreSQL worker coordination, generative UI and agent adapters. Use generative_ui="full" for user-run custom HTML previews with create_custom_app. Review generated code before running it.
 
-- [PyPI 0.11.0 Python signatures and defaults](https://arvadio.github.io/releases/0.11.0/signatures.md)
-- [PyPI 0.11.0 OpenAPI contract](https://arvadio.github.io/releases/0.11.0/openapi.json)
-- [Development branch signatures including Display, ComponentRegistry and Playground. Check the installed version first](https://arvadio.github.io/signatures.md)
+- [PyPI 0.11.1 Python signatures and defaults](https://arvadio.github.io/releases/0.11.1/signatures.md)
+- [PyPI 0.11.1 OpenAPI contract](https://arvadio.github.io/releases/0.11.1/openapi.json)
+- [Current Python signatures including Display, ComponentRegistry and Playground. Check the installed version first](https://arvadio.github.io/signatures.md)
 - [LangGraph UI binding and fallback](https://arvadio.github.io/markdown/first-graph.md)
 - [Configuration and runtime errors](https://arvadio.github.io/markdown/errors.md)
 
 For interactive UI install the PyPI release:
-python -m pip install -U "arvadio==0.11.0"
+python -m pip install -U "arvadio==0.11.1"
 Wrap your chat model once with model = arvadio.ui(llm). Inside the graph call model.invoke(state["messages"]).
 Pass the entire AIMessage through state and serve the graph with generative_ui="components".
 The separate ui_model is optional. For manual binding inside a served node use llm.bind_tools(arvadio.get_tools()).
@@ -128,7 +128,7 @@ For FastAPI integration, use arvadio.create_app(app). Keep model keys on the ser
 - [Tools and activity](https://arvadio.github.io/markdown/tool-activity.md): Follow a read-only tool call from a user question to its result without opening up sensitive arguments.
 - [Troubleshooting](https://arvadio.github.io/markdown/troubleshooting.md): Diagnose Arvadio startup issues, missing conversations and interrupted replies with practical troubleshooting steps.
 - [File uploads](https://arvadio.github.io/markdown/uploads.md): Accept a CSV attachment in Python without hardcoding a local path or sending the file to a model.
-- [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare Arvadio releases through 0.11.0 and migrate sharing and persistence.
+- [Versions and migration](https://arvadio.github.io/markdown/versions.md): Compare Arvadio releases through 0.11.1 and migrate sharing and persistence.
 - [Interrupts and human approval](https://arvadio.github.io/markdown/workflows.md): Pause a LangGraph workflow for human review, collect decisions in Arvadio and resume from a checkpoint.
 
 ## LangChain
